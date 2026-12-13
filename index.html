@@ -1,246 +1,320 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peno AI Video & Recap</title>
-  <style>
-    :root { --bg:#0b0f19; --card:#151c2c; --box:#0b0f19; --txt:#f8fafc; --sub:#94a3b8; --brd:#293548; --acc:#f97316; }
-    body.light { --bg:#f1f5f9; --card:#ffffff; --box:#f8fafc; --txt:#0f172a; --sub:#475569; --brd:#cbd5e1; --acc:#ea580c; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 14px; background: var(--bg); color: var(--txt); display: flex; justify-content: center; transition: 0.2s; }
-    .card { width: 100%; max-width: 460px; background: var(--card); border-radius: 18px; padding: 18px; border: 1px solid var(--brd); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .brand { font-size: 18px; font-weight: 800; color: var(--acc); }
-    .icon-btn { background: var(--box); border: 1px solid var(--brd); color: var(--txt); border-radius: 10px; padding: 7px 11px; cursor: pointer; font-size: 14px; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--box); padding: 5px; border-radius: 12px; border: 1px solid var(--brd); }
-    .tab { flex: 1; padding: 9px 6px; border-radius: 8px; border: none; background: transparent; color: var(--sub); font-weight: bold; cursor: pointer; font-size: 13px; }
-    .tab.active { background: var(--acc); color: #fff; }
-    label { display: block; font-size: 12.5px; color: var(--sub); margin: 11px 0 5px; font-weight: 600; }
-    input, textarea, select { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid var(--brd); background: var(--box); color: var(--txt); font-size: 14px; }
-    textarea { min-height: 90px; resize: vertical; }
-    .btn { width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 12px; background: var(--acc); color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
-    .btn:disabled { background: #64748b; cursor: not-allowed; }
-    .btn-sec { width: 100%; margin-top: 10px; padding: 11px; border: 1px solid var(--brd); border-radius: 10px; background: var(--box); color: var(--txt); font-size: 14px; font-weight: 600; cursor: pointer; }
-    .status { margin-top: 14px; font-size: 13.5px; text-align: center; color: #f59e0b; word-break: break-word; }
-    video { width: 100%; margin-top: 16px; border-radius: 12px; background: #000; display: none; }
-    .dl { display: none; margin-top: 10px; text-align: center; padding: 12px; background: #16a34a; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; }
-    .hint { font-size: 11.5px; color: var(--sub); margin-top: 4px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PENO AI STUDIO</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --card: #131a2a;
+    --border: #232d42;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --input-bg: #0f1523;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --input-bg: #f8fafc;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .card {
+    max-width: 480px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--border); border-radius: 18px; padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .brand { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: 0.4px; }
+  .theme-btn {
+    background: var(--input-bg); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 6px 10px; font-size: 16px; cursor: pointer;
+  }
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: var(--input-bg); padding: 5px; border-radius: 12px;
+    border: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .tab {
+    border: none; background: transparent; color: var(--muted);
+    padding: 10px 4px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: #fff; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+  select, input[type="text"], input[type="password"], textarea {
+    width: 100%; background: var(--input-bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    font-size: 14px; outline: none;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  .btn {
+    width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 12px;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-secondary {
+    background: var(--input-bg); color: var(--text); border: 1px solid var(--border);
+  }
+  .check-box {
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; margin-top: 12px;
+  }
+  .check-row {
+    display: flex; align-items: center; gap: 10px; padding: 6px 0;
+    font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer;
+  }
+  .check-row input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  .status { margin-top: 12px; font-size: 13px; text-align: center; color: var(--muted); white-space: pre-line; }
+  .result { margin-top: 14px; display: none; }
+  video { width: 100%; border-radius: 12px; background: #000; }
+  .dl-btn {
+    display: block; text-align: center; text-decoration: none; margin-top: 10px;
+    padding: 12px; border-radius: 12px; background: #16a34a; color: #fff; font-weight: 700;
+  }
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="topbar">
-      <div class="brand">🎬 PENO AI STUDIO</div>
-      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
-    </div>
-
-    <div class="tabs">
-      <button id="t_gen" class="tab active" onclick="switchTab('gen')">✨ AI ဗီဒီယို</button>
-      <button id="t_recap" class="tab" onclick="switchTab('recap')">🎥 Recap</button>
-      <button id="t_set" class="tab" onclick="switchTab('set')">⚙️ Settings</button>
-    </div>
-
-    <div id="commonOpts">
-      <label>အသံရွေးချယ်ရန် (Voice)</label>
-      <select id="voice">
-        <option value="nilar_normal">👩 နီလာ (ပုံမှန် မိန်းကလေးသံ)</option>
-        <option value="nilar_fast">😄 နီလာ (ခပ်သွက်သွက် ဟာသ/သတင်းသံ)</option>
-        <option value="thiha_normal">👨 သီဟ (ပုံမှန် ယောက်ျားလေးသံ)</option>
-        <option value="thiha_deep">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
-        <option value="kid">🧒 ကလေး / ဇာတ်ကောင်သံ</option>
-        <option value="elder">👴 လူကြီး / အဘိုးအိုသံ</option>
-      </select>
-    </div>
-
-    <div id="genBox">
-      <label>ဗီဒီယို Size (TikTok / YouTube / Facebook)</label>
-      <select id="ratio">
-        <option value="9:16">📱 9:16 (TikTok / Reels / Shorts)</option>
-        <option value="16:9">📺 16:9 (YouTube Landscape)</option>
-        <option value="1:1">🟦 1:1 (Facebook Square)</option>
-      </select>
-
-      <label>လိုချင်တဲ့ ဇာတ်လမ်း / အကြောင်းအရာ</label>
-      <textarea id="prompt" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
-    </div>
-
-    <div id="recapBox" style="display:none;">
-      <label>Recap လုပ်မည့် Video ဖိုင်ရွေးပါ (20 MB အောက်)</label>
-      <input id="vidFile" type="file" accept="video/*" />
-      <div class="hint">TikTok / RedNote / Shorts ၁-၂ မိနစ်စာ Clip များ အကောင်းဆုံးဖြစ်ပါတယ်</div>
-
-      <label>Recap ပုံစံ</label>
-      <select id="recapStyle">
-        <option value="recap">🎬 Movie Recap (ဇာတ်ကြောင်းပြန်ပုံစံ)</option>
-        <option value="translate">🗣️ Dubbing / ဘာသာပြန်ပုံစံ</option>
-      </select>
-    </div>
-
-    <div id="setBox" style="display:none;">
-      <label>Gemini API Key (မဖြစ်မနေထည့်ရန်)</label>
-      <input id="apiKey" type="password" placeholder="AQ... သို့မဟုတ် AIza..." onchange="saveSettings()" />
-      <div class="hint">aistudio.google.com/apikey မှ အခမဲ့ယူနိုင်ပါတယ်</div>
-
-      <label>Pollinations Key (AI ပုံ ၁၀၀% ထွက်ရန်)</label>
-      <input id="polKey" type="password" placeholder="sk_... (enter.pollinations.ai)" onchange="saveSettings()" />
-      <div class="hint">enter.pollinations.ai မှာ GitHub ဖြင့်ဝင်ပြီး Free Key ယူနိုင်ပါတယ်</div>
-
-      <button class="btn" onclick="saveSettings(); alert('✅ Settings သိမ်းပြီးပါပြီ!')">💾 Settings သိမ်းမည်</button>
-      <button class="btn-sec" onclick="pingServer()">⚡ Server နှိုးမည် (Wake Server)</button>
-    </div>
-
-    <button id="goBtn" class="btn" onclick="runTask()">✨ ဗီဒီယို ဖန်တီးမည်</button>
-    <div id="status" class="status"></div>
-    <video id="player" controls playsinline></video>
-    <a id="dlLink" class="dl" download="myanmar_video.mp4">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
+<div class="card">
+  <div class="header">
+    <div class="brand">🎬 PENO AI STUDIO</div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
   </div>
 
-  <script>
-    const BASE_URL = "https://movie-recap-api-zqk9.onrender.com";
-    let mode = "gen";
-    const keyInput = document.getElementById("apiKey");
-    const polInput = document.getElementById("polKey");
-    const ratioSelect = document.getElementById("ratio");
-    const voiceSelect = document.getElementById("voice");
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('ai', this)">✨ AI ဗီဒီယို</button>
+    <button class="tab" onclick="switchTab('recap', this)">🎥 Recap</button>
+    <button class="tab" onclick="switchTab('settings', this)">⚙️ Settings</button>
+  </div>
 
-    keyInput.value = localStorage.getItem("gemini_api_key") || "";
-    polInput.value = localStorage.getItem("pollinations_key") || "";
-    ratioSelect.value = localStorage.getItem("selected_ratio") || "9:16";
-    voiceSelect.value = localStorage.getItem("selected_voice") || "nilar_normal";
-    if (localStorage.getItem("theme") === "light") {
-      document.body.classList.add("light");
-      document.getElementById("themeBtn").textContent = "🌙";
+  <div id="tab-ai" class="panel active">
+    <label>အသံရွေးချယ်ရန် (Voice)</label>
+    <select id="aiVoice">
+      <option value="thiha_normal">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
+      <option value="thiha_deep">🦁 သီဟ (အသံနက်/လေးနက်သံ)</option>
+      <option value="nilar_normal">👩 နီလာ (ပုံမှန်ကြည်လင်သံ)</option>
+      <option value="nilar_fast">⚡ နီလာ (သွက်လက် Recap သံ)</option>
+      <option value="kid">🐣 ကလေးအသံ (ချစ်စရာအသံ)</option>
+      <option value="elder">👴 လူကြီး/ပုံပြောအသံ</option>
+    </select>
+
+    <label>ဗီဒီယို Size (TikTok / YouTube / Facebook)</label>
+    <select id="aiAspect">
+      <option value="9:16">📱 9:16 (TikTok / Reels / Shorts)</option>
+      <option value="16:9">📺 16:9 (YouTube Landscape)</option>
+      <option value="1:1">🟦 1:1 (Facebook Square)</option>
+    </select>
+
+    <label>လိုချင်တဲ့ ဇာတ်လမ်း / အကြောင်းအရာ</label>
+    <textarea id="aiPrompt" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
+
+    <button class="btn" id="aiBtn" onclick="generateVideo()">✨ ဗီဒီယို ဖန်တီးမည်</button>
+  </div>
+
+  <div id="tab-recap" class="panel">
+    <label>ဗီဒီယို ဖိုင်ရွေးပါ (20MB အောက်)</label>
+    <input type="file" id="recapFile" accept="video/*" style="width:100%;color:var(--text);">
+
+    <label>Recap ပုံစံ</label>
+    <select id="recapMode">
+      <option value="recap">🎬 ဇာတ်လမ်း Recap ပြောမည်</option>
+      <option value="dub">🗣️ ဗီဒီယိုအတိုင်း Dubbing ပြောမည်</option>
+    </select>
+
+    <label>အသံရွေးချယ်ရန် (Voice)</label>
+    <select id="recapVoice">
+      <option value="nilar_fast">⚡ နီလာ (သွက်လက် Recap သံ)</option>
+      <option value="thiha_normal">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
+      <option value="thiha_deep">🦁 သီဟ (အသံနက်/လေးနက်သံ)</option>
+      <option value="nilar_normal">👩 နီလာ (ပုံမှန်ကြည်လင်သံ)</option>
+      <option value="kid">🐣 ကလေးအသံ</option>
+      <option value="elder">👴 လူကြီး/ပုံပြောအသံ</option>
+    </select>
+
+    <div class="check-box">
+      <label class="check-row">
+        <input type="checkbox" id="optMirror" checked>
+        <span>🪞 Mirror (ဘယ်/ညာ ပြောင်းပြန်လှန်)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="optAntiCopy" checked>
+        <span>🛡️ Anti-Copy (Zoom + Color ချိန်)</span>
+      </label>
+    </div>
+
+    <label>🏷️ Channel Watermark (ထောင့်မှာ စာထည့်ရန်)</label>
+    <input type="text" id="recapWatermark" placeholder="ဥပမာ - @PenoMovieRecap (မထည့်ချင်ရင် ဗလာထားပါ)">
+
+    <button class="btn" id="recapBtn" onclick="recapVideo()">🎥 Recap ဖန်တီးမည်</button>
+  </div>
+
+  <div id="tab-settings" class="panel">
+    <label>🔑 Gemini API Key (မဖြစ်မနေ လိုအပ်သည်)</label>
+    <input type="password" id="geminiKey" placeholder="AIzaSy...">
+
+    <label>🎨 Pollinations API Key (AI ပုံထုတ်ရန် - Optional)</label>
+    <input type="password" id="polliKey" placeholder="plln_pk_... သို့မဟုတ် sk_...">
+
+    <button class="btn" onclick="saveKeys()">💾 Settings သိမ်းဆည်းမည်</button>
+    <button class="btn btn-secondary" onclick="wakeServer()">⚡ Wake Server (စက်နှိုးရန်)</button>
+  </div>
+
+  <div class="status" id="status"></div>
+  <div class="result" id="resultBox">
+    <video id="videoPlayer" controls playsinline></video>
+    <a id="downloadLink" class="dl-btn" download="peno_video.mp4">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
+  </div>
+</div>
+
+<script>
+const API_BASE = "https://movie-recap-api-zqk9.onrender.com";
+
+window.onload = () => {
+  document.getElementById("geminiKey").value = localStorage.getItem("peno_gemini_key") || "";
+  document.getElementById("polliKey").value = localStorage.getItem("peno_polli_key") || "";
+  if (localStorage.getItem("peno_theme") === "light") {
+    document.body.classList.add("light");
+    document.getElementById("themeBtn").innerText = "🌙";
+  }
+};
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle("light");
+  localStorage.setItem("peno_theme", isLight ? "light" : "dark");
+  document.getElementById("themeBtn").innerText = isLight ? "🌙" : "☀️";
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("tab-" + name).classList.add("active");
+  document.getElementById("status").innerText = "";
+}
+
+function saveKeys() {
+  localStorage.setItem("peno_gemini_key", document.getElementById("geminiKey").value.trim());
+  localStorage.setItem("peno_polli_key", document.getElementById("polliKey").value.trim());
+  document.getElementById("status").innerText = "✅ Settings သိမ်းပြီးပါပြီ!";
+}
+
+async function wakeServer() {
+  const st = document.getElementById("status");
+  st.innerText = "⏳ Server ကို နှိုးနေပါတယ် (၁ မိနစ်ခန့် စောင့်ပါ)...";
+  try {
+    const res = await fetch(API_BASE + "/");
+    if (res.ok) st.innerText = "✅ Server အသင့်ဖြစ်ပါပြီ!";
+    else st.innerText = "⚠️ Server Error: " + res.status;
+  } catch (e) {
+    st.innerText = "❌ ချိတ်ဆက်မရပါ: " + e.message;
+  }
+}
+
+function showVideo(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const player = document.getElementById("videoPlayer");
+  const dl = document.getElementById("downloadLink");
+  player.src = url;
+  dl.href = url;
+  dl.download = filename;
+  document.getElementById("resultBox").style.display = "block";
+}
+
+async function generateVideo() {
+  const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
+  const pollinations_key = localStorage.getItem("peno_polli_key") || document.getElementById("polliKey").value.trim();
+  const prompt = document.getElementById("aiPrompt").value.trim();
+  const voice = document.getElementById("aiVoice").value;
+  const aspect_ratio = document.getElementById("aiAspect").value;
+  const st = document.getElementById("status");
+  const btn = document.getElementById("aiBtn");
+
+  if (!gemini_key) { st.innerText = "⚠️ ⚙️ Settings ထဲမှာ Gemini API Key အရင်ထည့်ပါ။"; return; }
+  if (!prompt) { st.innerText = "⚠️ ဇာတ်လမ်း/အကြောင်းအရာ ရေးပေးပါ။"; return; }
+
+  btn.disabled = true;
+  document.getElementById("resultBox").style.display = "none";
+  st.innerText = "⏳ AI ဗီဒီယို ဖန်တီးနေပါတယ် (၁-၂ မိနစ်ခန့် ကြာနိုင်ပါတယ်)...";
+
+  try {
+    const res = await fetch(API_BASE + "/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt, gemini_key, pollinations_key, voice, aspect_ratio })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || res.statusText);
     }
+    const blob = await res.blob();
+    showVideo(blob, "peno_ai_video.mp4");
+    st.innerText = "✅ ဗီဒီယို ဖန်တီးပြီးပါပြီ!";
+  } catch (e) {
+    st.innerText = "❌ Error: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
 
-    function toggleTheme() {
-      const isLight = document.body.classList.toggle("light");
-      localStorage.setItem("theme", isLight ? "light" : "dark");
-      document.getElementById("themeBtn").textContent = isLight ? "🌙" : "☀️";
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function recapVideo() {
+  const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
+  const file = document.getElementById("recapFile").files[0];
+  const st = document.getElementById("status");
+  const btn = document.getElementById("recapBtn");
+
+  if (!gemini_key) { st.innerText = "⚠️ ⚙️ Settings ထဲမှာ Gemini API Key အရင်ထည့်ပါ။"; return; }
+  if (!file) { st.innerText = "⚠️ ဗီဒီယို ဖိုင်အရင်ရွေးပါ။"; return; }
+  if (file.size > 20 * 1024 * 1024) { st.innerText = "⚠️ ဗီဒီယိုဖိုင် 20MB ထက် မကျော်ရပါ။"; return; }
+
+  btn.disabled = true;
+  document.getElementById("resultBox").style.display = "none";
+  st.innerText = "⏳ ဗီဒီယိုကို AI ဖြင့် Recap + Anti-Copy ပြုလုပ်နေပါတယ်...";
+
+  try {
+    const video_base64 = await fileToBase64(file);
+    const res = await fetch(API_BASE + "/recap", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        video_base64,
+        mime_type: file.type || "video/mp4",
+        gemini_key,
+        voice: document.getElementById("recapVoice").value,
+        mode: document.getElementById("recapMode").value,
+        anti_copy: document.getElementById("optAntiCopy").checked,
+        mirror: document.getElementById("optMirror").checked,
+        watermark: document.getElementById("recapWatermark").value.trim()
+      })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || res.statusText);
     }
-
-    function saveSettings() {
-      localStorage.setItem("gemini_api_key", keyInput.value.trim());
-      localStorage.setItem("pollinations_key", polInput.value.trim());
-      localStorage.setItem("selected_ratio", ratioSelect.value);
-      localStorage.setItem("selected_voice", voiceSelect.value);
-    }
-
-    function switchTab(m) {
-      mode = m;
-      ["gen", "recap", "set"].forEach(x => document.getElementById("t_" + x).classList.toggle("active", x === m));
-      document.getElementById("commonOpts").style.display = m === "set" ? "none" : "block";
-      document.getElementById("genBox").style.display = m === "gen" ? "block" : "none";
-      document.getElementById("recapBox").style.display = m === "recap" ? "block" : "none";
-      document.getElementById("setBox").style.display = m === "set" ? "block" : "none";
-      document.getElementById("goBtn").style.display = m === "set" ? "none" : "block";
-      if (m !== "set") {
-        document.getElementById("goBtn").textContent = m === "gen" ? "✨ ဗီဒီယို ဖန်တီးမည်" : "🎥 Video Recap ထုတ်မည်";
-      }
-      document.getElementById("status").textContent = "";
-    }
-
-    async function pingServer() {
-      const st = document.getElementById("status");
-      st.textContent = "⏳ Server နှိုးနေပါတယ်...";
-      try {
-        const r = await fetch(BASE_URL + "/");
-        const j = await r.json();
-        st.textContent = "✅ Server အဆင်သင့်ဖြစ်ပါပြီ (" + j.status + ")";
-      } catch (e) {
-        st.textContent = "❌ Server မနိုးသေးပါ - ခဏနေ ထပ်နှိပ်ကြည့်ပါ";
-      }
-    }
-
-    function readAsDataURL(file) {
-      return new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = rej;
-        r.readAsDataURL(file);
-      });
-    }
-
-    async function runTask() {
-      saveSettings();
-      const apiKey = keyInput.value.trim();
-      const voice = voiceSelect.value;
-      const btn = document.getElementById("goBtn");
-      const status = document.getElementById("status");
-      const player = document.getElementById("player");
-      const dlLink = document.getElementById("dlLink");
-
-      if (!apiKey) {
-        status.textContent = "⚠️ ⚙️ Settings ထဲမှာ Gemini API Key အရင်ထည့်ပေးပါ။";
-        return;
-      }
-
-      let endpoint = "/generate";
-      let payload = {};
-
-      if (mode === "gen") {
-        const prompt = document.getElementById("prompt").value.trim();
-        if (!prompt) {
-          status.textContent = "⚠️ ဇာတ်လမ်း / အကြောင်းအရာ ထည့်ပေးပါ။";
-          return;
-        }
-        payload = {
-          api_key: apiKey,
-          prompt,
-          voice,
-          ratio: ratioSelect.value,
-          pollinations_key: polInput.value.trim()
-        };
-      } else {
-        const file = document.getElementById("vidFile").files[0];
-        if (!file) {
-          status.textContent = "⚠️ Recap လုပ်မည့် Video ဖိုင်ကို ရွေးပေးပါ။";
-          return;
-        }
-        if (file.size > 20 * 1024 * 1024) {
-          status.textContent = "⚠️ ဖိုင်ဆိုဒ် 20 MB အောက် Video ကို ရွေးပေးပါ။";
-          return;
-        }
-        endpoint = "/recap";
-        status.textContent = "📤 Video ဖိုင်ကို Server သို့ ပို့နေပါတယ်...";
-        const video_b64 = await readAsDataURL(file);
-        payload = {
-          api_key: apiKey,
-          video_b64,
-          voice,
-          style: document.getElementById("recapStyle").value
-        };
-      }
-
-      btn.disabled = true;
-      player.style.display = "none";
-      dlLink.style.display = "none";
-      status.textContent = "⏳ Server နှိုးပြီး AI ဗီဒီယို ဖန်တီးနေပါတယ်... (၁-၂ မိနစ်ခန့် စောင့်ပါ)";
-
-      try {
-        const res = await fetch(BASE_URL + endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(errText || "Server error");
-        }
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        player.src = url;
-        player.style.display = "block";
-        dlLink.href = url;
-        dlLink.download = mode === "gen" ? "myanmar_ai_video.mp4" : "myanmar_recap_video.mp4";
-        dlLink.style.display = "block";
-        status.textContent = "✅ ဗီဒီယို ဖန်တီးပြီးပါပြီ!";
-      } catch (e) {
-        status.textContent = "❌ Error: " + e.message;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-  </script>
+    const blob = await res.blob();
+    showVideo(blob, "peno_recap_video.mp4");
+    st.innerText = "✅ Recap ဗီဒီယို ဖန်တီးပြီးပါပြီ!";
+  } catch (e) {
+    st.innerText = "❌ Error: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+</script>
 </body>
 </html>
