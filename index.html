@@ -111,4 +111,516 @@
     font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 6px;
   }
   .progress-wrap {
-    width
+    width: 100%; height: 8px; background: var(--input-bg); border-radius: 99px;
+    overflow: hidden; margin-top: 10px; display: none; border: 1px solid var(--border);
+  }
+  .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s; }
+  .status { margin-top: 10px; font-size: 13px; text-align: center; color: var(--muted); white-space: pre-line; }
+  .result { margin-top: 12px; display: none; }
+  video { width: 100%; border-radius: 12px; background: #000; }
+  .dl-btn {
+    display: block; text-align: center; text-decoration: none; margin-top: 10px;
+    padding: 12px; border-radius: 12px; background: #16a34a; color: #fff; font-weight: 700;
+  }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: var(--card); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
+  }
+  .nav-item {
+    border: none; background: transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 6px 2px; border-radius: 14px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .nav-item span.ico { font-size: 18px; }
+  .nav-item.active { background: var(--text); color: var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand-wrap">
+    <div class="logo-box">🎬</div>
+    <div>
+      <div class="brand-title">PENO AI<br>STUDIO</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
+    <button class="icon-btn" onclick="switchNav('engine')">👤</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="banner">
+    <div class="banner-icon">🚀</div>
+    <div class="banner-text">
+      <h3>PENO AI RECAPPING &amp; DUB</h3>
+      <p>TT / YT / FB အတွက် Recap အရှည် + Anti-Copy</p>
+    </div>
+  </div>
+
+  <!-- TAB 1: VIDEOS -->
+  <div id="panel-videos" class="panel active">
+    <div class="link-bar">
+      <input type="text" id="urlInput" placeholder="Paste a link (TikTok / YT / FB / RedNote)">
+      <button class="circle-btn" onclick="importFromUrl()" title="Download Link">⬇️</button>
+      <button class="circle-btn alt" onclick="document.getElementById('fileInput').click()" title="Pick Video">📁</button>
+      <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="uploadLocalFile(this.files[0])">
+    </div>
+    <div id="projectList"></div>
+  </div>
+
+  <!-- TAB 2: VOICE -->
+  <div id="panel-voice" class="panel">
+    <div class="box">
+      <div id="voiceProjInfo" style="font-size:13px;font-weight:700;color:var(--accent);">⚠️ Videos Tab မှာ ဗီဒီယို အရင်ရွေးပါ</div>
+      <label>Recap ပုံစံ</label>
+      <select id="recapMode">
+        <option value="recap">🎬 ဇာတ်လမ်း Recap ပြောမည်</option>
+        <option value="dub">🗣️ ဗီဒီယိုအတိုင်း Dubbing ပြောမည်</option>
+      </select>
+
+      <label>အသံရွေးချယ်ရန် (Voice)</label>
+      <select id="recapVoice">
+        <option value="nilar_fast">⚡ နီလာ (သွက်လက် Recap သံ)</option>
+        <option value="thiha_normal">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
+        <option value="thiha_deep">🦁 သီဟ (အသံနက်/လေးနက်သံ)</option>
+        <option value="nilar_normal">👩 နီလာ (ပုံမှန်ကြည်လင်သံ)</option>
+        <option value="kid">🐣 ကလေးအသံ</option>
+        <option value="elder">👴 လူကြီး/ပုံပြောအသံ</option>
+      </select>
+
+      <button class="btn" id="analyzeBtn" onclick="analyzeProject()">🤖 AI ဖြင့် စာသား (Lines) ထုတ်မည်</button>
+    </div>
+
+    <div class="box" id="linesEditorBox" style="display:none;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">📝 စာသားများ စစ်ဆေး/ပြင်ဆင်ရန်</div>
+      <div id="linesContainer"></div>
+      <button class="btn btn-sec" onclick="switchNav('export')">➡️ Export Tab သို့ ဆက်သွားမည်</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: EXPORT -->
+  <div id="panel-export" class="panel">
+    <div class="box">
+      <div id="exportProjInfo" style="font-size:13px;font-weight:700;color:var(--accent);">⚠️ Videos Tab မှာ ဗီဒီယို အရင်ရွေးပါ</div>
+
+      <label>တင်မယ့် Platform / Size (TT / YT / FB)</label>
+      <select id="recapAspect">
+        <option value="9:16">📱 9:16 (TikTok / FB Reels / YT Shorts)</option>
+        <option value="16:9">📺 16:9 (YouTube / FB Video)</option>
+        <option value="1:1">🟦 1:1 (Facebook Square)</option>
+        <option value="original">🎞️ မူရင်း Size အတိုင်း</option>
+      </select>
+
+      <label>🔊 မူရင်းဗီဒီယို အသံ (Copyright ကာကွယ်ရန်)</label>
+      <select id="recapOrigAudio">
+        <option value="mute">🔇 မူရင်းအသံ ပိတ်မည် (အလုံခြုံဆုံး)</option>
+        <option value="low">🔉 မူရင်းအသံ တိုးတိုးလေးထားမည် (Pitch ပြောင်း)</option>
+      </select>
+
+      <label>Copyright ကာကွယ်မှု Setting များ</label>
+      <label class="check-row"><input type="checkbox" id="optSmartCut" checked><span>✂️ Smart Cut (အပိုင်းတို ဖြတ်ဆက်)</span></label>
+      <label class="check-row"><input type="checkbox" id="optMirror" checked><span>🪞 Mirror (ဘယ်/ညာ ပြောင်းပြန်လှန်)</span></label>
+      <label class="check-row"><input type="checkbox" id="optAntiCopy" checked><span>🛡️ Anti-Copy (Zoom + Color + Speed 1.05x)</span></label>
+
+      <label>🏷️ Channel Watermark</label>
+      <input type="text" id="recapWatermark" placeholder="ဥပမာ - @PenoMovieRecap">
+
+      <button class="btn" id="exportBtn" onclick="exportProject()">🎥 Video Export ထုတ်မည်</button>
+    </div>
+  </div>
+
+  <!-- TAB 4: ENGINE (AI VIDEO + API KEYS) -->
+  <div id="panel-engine" class="panel">
+    <div class="box">
+      <div style="font-size:14px;font-weight:800;margin-bottom:6px;">✨ AI ဗီဒီယို ဖန်တီးစက်</div>
+      <label>အသံရွေးချယ်ရန် (Voice)</label>
+      <select id="aiVoice">
+        <option value="thiha_normal">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
+        <option value="thiha_deep">🦁 သီဟ (အသံနက်/လေးနက်သံ)</option>
+        <option value="nilar_normal">👩 နီလာ (ပုံမှန်ကြည်လင်သံ)</option>
+        <option value="nilar_fast">⚡ နီလာ (သွက်လက် Recap သံ)</option>
+        <option value="kid">🐣 ကလေးအသံ</option>
+        <option value="elder">👴 လူကြီး/ပုံပြောအသံ</option>
+      </select>
+      <label>Size (TT / YT / FB)</label>
+      <select id="aiAspect">
+        <option value="9:16">📱 9:16 (TikTok / Reels / Shorts)</option>
+        <option value="16:9">📺 16:9 (YouTube Landscape)</option>
+        <option value="1:1">🟦 1:1 (Facebook Square)</option>
+      </select>
+      <label>ဗီဒီယို အရှည်</label>
+      <select id="aiScenes">
+        <option value="4">⚡ Short (၄ ခန်း)</option>
+        <option value="8" selected>🎬 Medium (၈ ခန်း)</option>
+        <option value="12">📽️ Long (၁၂ ခန်း)</option>
+      </select>
+      <label>🏷️ Watermark</label>
+      <input type="text" id="aiWatermark" placeholder="ဥပမာ - @PenoMovieRecap">
+      <label>ဇာတ်လမ်း / အကြောင်းအရာ</label>
+      <textarea id="aiPrompt" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
+      <button class="btn" id="aiBtn" onclick="generateVideo()">✨ AI ဗီဒီယို ဖန်တီးမည်</button>
+    </div>
+
+    <div class="box">
+      <div style="font-size:14px;font-weight:800;margin-bottom:6px;">⚙️ API Engine Settings</div>
+      <label>🔑 Gemini API Key (မဖြစ်မနေ လိုအပ်သည်)</label>
+      <input type="password" id="geminiKey" placeholder="AIzaSy...">
+      <label>🎨 Pollinations API Key (Optional)</label>
+      <input type="password" id="polliKey" placeholder="plln_pk_... / sk_...">
+      <button class="btn" onclick="saveKeys()">💾 Settings သိမ်းဆည်းမည်</button>
+      <button class="btn btn-sec" onclick="wakeServer()">⚡ Wake Server (စက်နှိုးရန်)</button>
+    </div>
+  </div>
+
+  <!-- TAB 5: HELP -->
+  <div id="panel-help" class="panel">
+    <div class="box" style="font-size:13px;line-height:1.6;">
+      <div style="font-size:15px;font-weight:800;color:var(--accent);margin-bottom:8px;">📖 အသုံးပြုနည်း အဆင့်ဆင့်</div>
+      <p><b>၁။ Videos Tab:</b> Link ထည့်ပြီး ⬇️ နှိပ်ပါ (သို့မဟုတ် 📁 နှိပ်ပြီး 500MB အထိ ဖိုင်ရွေးပါ)။</p>
+      <p><b>၂။ Voice Tab:</b> 🤖 AI ဖြင့် စာသားထုတ်ပြီး မြန်မာစာသားတွေကို စိတ်ကြိုက်ပြင်ပါ။</p>
+      <p><b>၃။ Export Tab:</b> TT/YT/FB Size ရွေးပြီး Smart Cut + Mirror + Anti-Copy ဖွင့်ကာ Export နှိပ်ပါ။</p>
+      <p><b>၄။ Engine Tab:</b> Gemini API Key ထည့်ခြင်း၊ Server နှိုးခြင်းနဲ့ AI Video ထုတ်ခြင်းတို့ကို လုပ်နိုင်ပါတယ်။</p>
+    </div>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="status" id="status"></div>
+  <div class="result" id="resultBox">
+    <video id="videoPlayer" controls playsinline></video>
+    <a id="downloadLink" class="dl-btn" download="peno_video.mp4">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item active" id="nav-videos" onclick="switchNav('videos')"><span class="ico">🎞️</span><span>Videos</span></button>
+  <button class="nav-item" id="nav-voice" onclick="switchNav('voice')"><span class="ico">🎙️</span><span>Voice</span></button>
+  <button class="nav-item" id="nav-export" onclick="switchNav('export')"><span class="ico">📤</span><span>Export</span></button>
+  <button class="nav-item" id="nav-engine" onclick="switchNav('engine')"><span class="ico">⚙️</span><span>Engine</span></button>
+  <button class="nav-item" id="nav-help" onclick="switchNav('help')"><span class="ico">❓</span><span>Help</span></button>
+</div>
+
+<script>
+const API_BASE = "https://movie-recap-api-zqk9.onrender.com";
+let projects = [];
+let activeProjId = null;
+
+window.onload = () => {
+  document.getElementById("geminiKey").value = localStorage.getItem("peno_gemini_key") || "";
+  document.getElementById("polliKey").value = localStorage.getItem("peno_polli_key") || "";
+  if (localStorage.getItem("peno_theme") === "light") {
+    document.body.classList.add("light");
+    document.getElementById("themeBtn").innerText = "🌙";
+  }
+  renderProjects();
+};
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle("light");
+  localStorage.setItem("peno_theme", isLight ? "light" : "dark");
+  document.getElementById("themeBtn").innerText = isLight ? "🌙" : "☀️";
+}
+
+function switchNav(name) {
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("nav-" + name).classList.add("active");
+  document.getElementById("panel-" + name).classList.add("active");
+  document.getElementById("status").innerText = "";
+}
+
+function saveKeys() {
+  localStorage.setItem("peno_gemini_key", document.getElementById("geminiKey").value.trim());
+  localStorage.setItem("peno_polli_key", document.getElementById("polliKey").value.trim());
+  document.getElementById("status").innerText = "✅ Settings သိမ်းပြီးပါပြီ!";
+}
+
+async function wakeServer() {
+  const st = document.getElementById("status");
+  st.innerText = "⏳ Server ကို နှိုးနေပါတယ် (၁ မိနစ်ခန့် စောင့်ပါ)...";
+  try {
+    const res = await fetch(API_BASE + "/");
+    st.innerText = res.ok ? "✅ Server အသင့်ဖြစ်ပါပြီ!" : "⚠️ Server Error: " + res.status;
+  } catch (e) {
+    st.innerText = "❌ ချိတ်ဆက်မရပါ: " + e.message;
+  }
+}
+
+function getActiveProj() {
+  return projects.find(p => p.id === activeProjId) || null;
+}
+
+function selectProject(id) {
+  activeProjId = id;
+  renderProjects();
+  const p = getActiveProj();
+  const info = p ? `🎬 ${p.title} (${p.duration}s)` : "⚠️ Videos Tab မှာ ဗီဒီယို အရင်ရွေးပါ";
+  document.getElementById("voiceProjInfo").innerText = info;
+  document.getElementById("exportProjInfo").innerText = info;
+  renderLinesEditor();
+}
+
+function deleteProject(e, id) {
+  e.stopPropagation();
+  projects = projects.filter(p => p.id !== id);
+  if (activeProjId === id) activeProjId = projects[0]?.id || null;
+  selectProject(activeProjId);
+}
+
+function renderProjects() {
+  const el = document.getElementById("projectList");
+  if (!projects.length) {
+    el.innerHTML = `<div class="box" style="text-align:center;color:var(--muted);font-size:13px;">ဗီဒီယို မရှိသေးပါ—အပေါ်မှာ Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။</div>`;
+    return;
+  }
+  el.innerHTML = projects.map(p => `
+    <div class="vid-card ${p.id === activeProjId ? 'selected' : ''}" onclick="selectProject('${p.id}')">
+      <div class="vid-thumb">🎬</div>
+      <div class="vid-meta">
+        <div class="vid-title">${p.title}</div>
+        <div class="badges">
+          <span class="badge">${p.duration}s</span>
+          <span class="badge cc">CC MY</span>
+          <span class="badge">🎙️ ${p.lines.length}/${p.lines.length}</span>
+        </div>
+      </div>
+      <button class="del-btn" onclick="deleteProject(event, '${p.id}')">🗑️</button>
+    </div>
+  `).join("");
+}
+
+function renderLinesEditor() {
+  const p = getActiveProj();
+  const box = document.getElementById("linesEditorBox");
+  const cont = document.getElementById("linesContainer");
+  if (!p || !p.lines.length) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  cont.innerHTML = p.lines.map((txt, idx) => `
+    <div class="line-item">
+      <div class="line-num">${idx + 1}</div>
+      <textarea oninput="updateLine(${idx}, this.value)">${txt}</textarea>
+    </div>
+  `).join("");
+}
+
+function updateLine(idx, val) {
+  const p = getActiveProj();
+  if (p) p.lines[idx] = val;
+}
+
+async function importFromUrl() {
+  const url = document.getElementById("urlInput").value.trim();
+  const st = document.getElementById("status");
+  if (!url) { st.innerText = "⚠️ Video Link ထည့်ပေးပါ။"; return; }
+  st.innerText = "⏳ Link မှ ဗီဒီယိုကို Server ဆီ ယူနေပါတယ်...";
+  try {
+    const res = await fetch(API_BASE + "/project_import_url", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || res.statusText);
+    }
+    const data = await res.json();
+    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [] });
+    selectProject(data.project_id);
+    document.getElementById("urlInput").value = "";
+    st.innerText = "✅ ဗီဒီယို ထည့်ပြီးပါပြီ! Voice Tab ကို သွားပါ။";
+  } catch (e) {
+    st.innerText = "❌ " + e.message;
+  }
+}
+
+async function uploadLocalFile(file) {
+  if (!file) return;
+  const st = document.getElementById("status");
+  const pWrap = document.getElementById("progressWrap");
+  const pBar = document.getElementById("progressBar");
+  if (file.size > 500 * 1024 * 1024) { st.innerText = "⚠️ 500MB ထက် မကျော်ရပါ။"; return; }
+
+  pWrap.style.display = "block";
+  pBar.style.width = "0%";
+  st.innerText = "⏳ ဗီဒီယို တင်နေပါတယ် (0%)...";
+  try {
+    const initRes = await fetch(API_BASE + "/recap_upload_init", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ filename: file.name, total_size: file.size })
+    });
+    if (!initRes.ok) throw new Error("Upload Init Error");
+    const { upload_id } = await initRes.json();
+
+    const CHUNK = 4 * 1024 * 1024;
+    let offset = 0;
+    while (offset < file.size) {
+      const slice = file.slice(offset, offset + CHUNK);
+      const upRes = await fetch(API_BASE + "/recap_upload_chunk/" + upload_id, {
+        method: "POST",
+        headers: { "Content-Type": "application/octet-stream" },
+        body: slice
+      });
+      if (!upRes.ok) throw new Error("Chunk Upload Error");
+      offset += slice.size;
+      const pct = Math.min(100, Math.round((offset / file.size) * 100));
+      pBar.style.width = pct + "%";
+      st.innerText = `⏳ ဗီဒီယို တင်နေပါတယ် (${pct}%)...`;
+    }
+    const comRes = await fetch(API_BASE + "/project_upload_commit/" + upload_id, { method: "POST" });
+    if (!comRes.ok) throw new Error("Commit Error");
+    const data = await comRes.json();
+    pWrap.style.display = "none";
+    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [] });
+    selectProject(data.project_id);
+    st.innerText = "✅ ဗီဒီယို တင်ပြီးပါပြီ! Voice Tab ကို သွားပါ။";
+  } catch (e) {
+    pWrap.style.display = "none";
+    st.innerText = "❌ Error: " + e.message;
+  }
+}
+
+async function analyzeProject() {
+  const p = getActiveProj();
+  const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
+  const st = document.getElementById("status");
+  const btn = document.getElementById("analyzeBtn");
+  if (!p) { st.innerText = "⚠️ Videos Tab မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
+  if (!gemini_key) { st.innerText = "⚠️ Engine Tab ထဲမှာ Gemini API Key အရင်ထည့်ပါ။"; return; }
+
+  btn.disabled = true;
+  st.innerText = "🤖 AI က ဗီဒီယိုတစ်ခုလုံးကို ကြည့်ရှုပြီး မြန်မာစာသား ရေးနေပါတယ်...";
+  try {
+    const res = await fetch(API_BASE + "/project_analyze/" + p.id, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ gemini_key, mode: document.getElementById("recapMode").value })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || res.statusText);
+    }
+    const data = await res.json();
+    p.lines = data.lines || [];
+    renderProjects();
+    renderLinesEditor();
+    st.innerText = `✅ စာသား ${p.lines.length} ပိုင်း ထုတ်ပြီးပါပြီ! စိတ်ကြိုက်ပြင်ပြီး Export Tab သို့ သွားပါ။`;
+  } catch (e) {
+    st.innerText = "❌ Error: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function showVideo(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const player = document.getElementById("videoPlayer");
+  const dl = document.getElementById("downloadLink");
+  player.src = url;
+  dl.href = url;
+  dl.download = filename;
+  document.getElementById("resultBox").style.display = "block";
+}
+
+async function exportProject() {
+  const p = getActiveProj();
+  const st = document.getElementById("status");
+  const btn = document.getElementById("exportBtn");
+  if (!p) { st.innerText = "⚠️ Videos Tab မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
+  if (!p.lines.length) { st.innerText = "⚠️ Voice Tab ထဲမှာ AI ဖြင့် စာသားအရင်ထုတ်ပါ။"; return; }
+
+  btn.disabled = true;
+  document.getElementById("resultBox").style.display = "none";
+  st.innerText = "⏳ Export စတင်နေပါတယ်...";
+  try {
+    const res = await fetch(API_BASE + "/project_export/" + p.id, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        voice: document.getElementById("recapVoice").value,
+        aspect_ratio: document.getElementById("recapAspect").value,
+        anti_copy: document.getElementById("optAntiCopy").checked,
+        mirror: document.getElementById("optMirror").checked,
+        smart_cut: document.getElementById("optSmartCut").checked,
+        orig_audio: document.getElementById("recapOrigAudio").value,
+        watermark: document.getElementById("recapWatermark").value.trim(),
+        lines: p.lines
+      })
+    });
+    if (!res.ok) throw new Error("Export Start Error");
+    const { job_id } = await res.json();
+
+    while (true) {
+      await new Promise(r => setTimeout(r, 4000));
+      const stRes = await fetch(API_BASE + "/recap_status/" + job_id);
+      const stData = await stRes.json();
+      st.innerText = stData.message;
+      if (stData.status === "done") break;
+      if (stData.status === "error") throw new Error(stData.message);
+    }
+
+    st.innerText = "⬇️ ဗီဒီယို Download ဆွဲနေပါတယ်...";
+    const dlRes = await fetch(API_BASE + "/recap_download/" + job_id);
+    if (!dlRes.ok) throw new Error("Download Error");
+    const blob = await dlRes.blob();
+    showVideo(blob, "peno_recap_video.mp4");
+    st.innerText = "✅ Export ပြီးပါပြီ!";
+  } catch (e) {
+    st.innerText = "❌ Error: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function generateVideo() {
+  const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
+  const pollinations_key = localStorage.getItem("peno_polli_key") || document.getElementById("polliKey").value.trim();
+  const prompt = document.getElementById("aiPrompt").value.trim();
+  const st = document.getElementById("status");
+  const btn = document.getElementById("aiBtn");
+  if (!gemini_key) { st.innerText = "⚠️ Gemini API Key ထည့်ပါ။"; return; }
+  if (!prompt) { st.innerText = "⚠️ ဇာတ်လမ်း ရေးပေးပါ။"; return; }
+
+  btn.disabled = true;
+  document.getElementById("resultBox").style.display = "none";
+  st.innerText = "⏳ AI ဗီဒီယို စတင်နေပါတယ်...";
+  try {
+    const startRes = await fetch(API_BASE + "/generate_start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt, gemini_key, pollinations_key,
+        voice: document.getElementById("aiVoice").value,
+        aspect_ratio: document.getElementById("aiAspect").value,
+        scene_count: parseInt(document.getElementById("aiScenes").value, 10),
+        watermark: document.getElementById("aiWatermark").value.trim()
+      })
+    });
+    if (!startRes.ok) throw new Error("Generate Start Error");
+    const { job_id } = await startRes.json();
+
+    while (true) {
+      await new Promise(r => setTimeout(r, 3500));
+      const stRes = await fetch(API_BASE + "/generate_status/" + job_id);
+      const stData = await stRes.json();
+      st.innerText = stData.message;
+      if (stData.status === "done") break;
+      if (stData.status === "error") throw new Error(stData.message);
+    }
+
+    st.innerText = "⬇️ ဗီဒီယို Download ဆွဲနေပါတယ်...";
+    const dlRes = await fetch(API_BASE + "/generate_download/" + job_id);
+    const blob = await dlRes.blob();
+    showVideo(blob, "peno_ai_video.mp4");
+    st.innerText = "✅ AI ဗီဒီယို ဖန်တီးပြီးပါပြီ!";
+  } catch (e) {
+    st.innerText = "❌ Error: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
