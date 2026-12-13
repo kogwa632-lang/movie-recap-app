@@ -3,70 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>မြန်မာ AI Video ထုတ်စက်</title>
+  <title>Peno AI Video & Recap</title>
   <style>
+    :root { --bg:#0b0f19; --card:#151c2c; --box:#0b0f19; --txt:#f8fafc; --sub:#94a3b8; --brd:#293548; --acc:#f97316; }
+    body.light { --bg:#f1f5f9; --card:#ffffff; --box:#f8fafc; --txt:#0f172a; --sub:#475569; --brd:#cbd5e1; --acc:#ea580c; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 18px; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; }
-    .card { width: 100%; max-width: 460px; background: #1e293b; border-radius: 16px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-    h1 { font-size: 20px; text-align: center; margin: 0 0 16px; color: #38bdf8; }
-    label { display: block; font-size: 13px; color: #cbd5e1; margin: 12px 0 6px; }
-    input, textarea, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 15px; }
-    textarea { min-height: 95px; resize: vertical; }
-    button { width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 12px; background: #0284c7; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
-    button:disabled { background: #475569; cursor: not-allowed; }
-    .status { margin-top: 14px; font-size: 14px; text-align: center; color: #fbbf24; word-break: break-word; }
+    body { margin: 0; padding: 14px; background: var(--bg); color: var(--txt); display: flex; justify-content: center; transition: 0.2s; }
+    .card { width: 100%; max-width: 460px; background: var(--card); border-radius: 18px; padding: 18px; border: 1px solid var(--brd); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { font-size: 18px; font-weight: 800; color: var(--acc); }
+    .icon-btn { background: var(--box); border: 1px solid var(--brd); color: var(--txt); border-radius: 10px; padding: 7px 11px; cursor: pointer; font-size: 14px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--box); padding: 5px; border-radius: 12px; border: 1px solid var(--brd); }
+    .tab { flex: 1; padding: 9px 6px; border-radius: 8px; border: none; background: transparent; color: var(--sub); font-weight: bold; cursor: pointer; font-size: 13px; }
+    .tab.active { background: var(--acc); color: #fff; }
+    label { display: block; font-size: 12.5px; color: var(--sub); margin: 11px 0 5px; font-weight: 600; }
+    input, textarea, select { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid var(--brd); background: var(--box); color: var(--txt); font-size: 14px; }
+    textarea { min-height: 90px; resize: vertical; }
+    .btn { width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 12px; background: var(--acc); color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .btn:disabled { background: #64748b; cursor: not-allowed; }
+    .btn-sec { width: 100%; margin-top: 10px; padding: 11px; border: 1px solid var(--brd); border-radius: 10px; background: var(--box); color: var(--txt); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .status { margin-top: 14px; font-size: 13.5px; text-align: center; color: #f59e0b; word-break: break-word; }
     video { width: 100%; margin-top: 16px; border-radius: 12px; background: #000; display: none; }
     .dl { display: none; margin-top: 10px; text-align: center; padding: 12px; background: #16a34a; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; }
+    .hint { font-size: 11.5px; color: var(--sub); margin-top: 4px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>🎬 မြန်မာ AI Video ထုတ်စက်</h1>
+    <div class="topbar">
+      <div class="brand">🎬 PENO AI STUDIO</div>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
+    </div>
 
-    <label>Gemini API Key (တစ်ခါထည့်ထားရုံပါ)</label>
-    <input id="apiKey" type="password" placeholder="AQ... သို့မဟုတ် AIza..." />
+    <div class="tabs">
+      <button id="t_gen" class="tab active" onclick="switchTab('gen')">✨ AI ဗီဒီယို</button>
+      <button id="t_recap" class="tab" onclick="switchTab('recap')">🎥 Recap</button>
+      <button id="t_set" class="tab" onclick="switchTab('set')">⚙️ Settings</button>
+    </div>
 
-    <label>အသံရွေးချယ်ရန် (Voice)</label>
-    <select id="voice">
-      <option value="nilar_normal">👩 နီလာ (ပုံမှန် မိန်းကလေးသံ)</option>
-      <option value="nilar_fast">😄 နီလာ (ခပ်သွက်သွက် ဟာသ/သတင်းသံ)</option>
-      <option value="thiha_normal">👨 သီဟ (ပုံမှန် ယောက်ျားလေးသံ)</option>
-      <option value="thiha_deep">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
-      <option value="kid">🧒 ကလေး / ဇာတ်ကောင်သံ</option>
-      <option value="elder">👴 လူကြီး / အဘိုးအိုသံ</option>
-    </select>
+    <div id="commonOpts">
+      <label>အသံရွေးချယ်ရန် (Voice)</label>
+      <select id="voice">
+        <option value="nilar_normal">👩 နီလာ (ပုံမှန် မိန်းကလေးသံ)</option>
+        <option value="nilar_fast">😄 နီလာ (ခပ်သွက်သွက် ဟာသ/သတင်းသံ)</option>
+        <option value="thiha_normal">👨 သီဟ (ပုံမှန် ယောက်ျားလေးသံ)</option>
+        <option value="thiha_deep">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
+        <option value="kid">🧒 ကလေး / ဇာတ်ကောင်သံ</option>
+        <option value="elder">👴 လူကြီး / အဘိုးအိုသံ</option>
+      </select>
+    </div>
 
-    <label>လိုချင်တဲ့ ဇာတ်လမ်း / အကြောင်းအရာ</label>
-    <textarea id="prompt" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
+    <div id="genBox">
+      <label>ဗီဒီယို Size (TikTok / YouTube / Facebook)</label>
+      <select id="ratio">
+        <option value="9:16">📱 9:16 (TikTok / Reels / Shorts)</option>
+        <option value="16:9">📺 16:9 (YouTube Landscape)</option>
+        <option value="1:1">🟦 1:1 (Facebook Square)</option>
+      </select>
 
-    <button id="genBtn" onclick="generateVideo()">✨ ဗီဒီယို ဖန်တီးမည်</button>
+      <label>လိုချင်တဲ့ ဇာတ်လမ်း / အကြောင်းအရာ</label>
+      <textarea id="prompt" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
+    </div>
+
+    <div id="recapBox" style="display:none;">
+      <label>Recap လုပ်မည့် Video ဖိုင်ရွေးပါ (20 MB အောက်)</label>
+      <input id="vidFile" type="file" accept="video/*" />
+      <div class="hint">TikTok / RedNote / Shorts ၁-၂ မိနစ်စာ Clip များ အကောင်းဆုံးဖြစ်ပါတယ်</div>
+
+      <label>Recap ပုံစံ</label>
+      <select id="recapStyle">
+        <option value="recap">🎬 Movie Recap (ဇာတ်ကြောင်းပြန်ပုံစံ)</option>
+        <option value="translate">🗣️ Dubbing / ဘာသာပြန်ပုံစံ</option>
+      </select>
+    </div>
+
+    <div id="setBox" style="display:none;">
+      <label>Gemini API Key (မဖြစ်မနေထည့်ရန်)</label>
+      <input id="apiKey" type="password" placeholder="AQ... သို့မဟုတ် AIza..." onchange="saveSettings()" />
+      <div class="hint">aistudio.google.com/apikey မှ အခမဲ့ယူနိုင်ပါတယ်</div>
+
+      <label>Pollinations Key (AI ပုံ ၁၀၀% ထွက်ရန်)</label>
+      <input id="polKey" type="password" placeholder="sk_... (enter.pollinations.ai)" onchange="saveSettings()" />
+      <div class="hint">enter.pollinations.ai မှာ GitHub ဖြင့်ဝင်ပြီး Free Key ယူနိုင်ပါတယ်</div>
+
+      <button class="btn" onclick="saveSettings(); alert('✅ Settings သိမ်းပြီးပါပြီ!')">💾 Settings သိမ်းမည်</button>
+      <button class="btn-sec" onclick="pingServer()">⚡ Server နှိုးမည် (Wake Server)</button>
+    </div>
+
+    <button id="goBtn" class="btn" onclick="runTask()">✨ ဗီဒီယို ဖန်တီးမည်</button>
     <div id="status" class="status"></div>
     <video id="player" controls playsinline></video>
-    <a id="dlLink" class="dl" download="myanmar_ai_video.mp4">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
+    <a id="dlLink" class="dl" download="myanmar_video.mp4">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
   </div>
 
   <script>
-    const API_URL = "https://movie-recap-api-zqk9.onrender.com/generate";
+    const BASE_URL = "https://movie-recap-api-zqk9.onrender.com";
+    let mode = "gen";
     const keyInput = document.getElementById("apiKey");
+    const polInput = document.getElementById("polKey");
+    const ratioSelect = document.getElementById("ratio");
     const voiceSelect = document.getElementById("voice");
-    keyInput.value = localStorage.getItem("gemini_api_key") || "";
-    voiceSelect.value = localStorage.getItem("selected_voice") || "nilar_normal";
 
-    async function generateVideo() {
+    keyInput.value = localStorage.getItem("gemini_api_key") || "";
+    polInput.value = localStorage.getItem("pollinations_key") || "";
+    ratioSelect.value = localStorage.getItem("selected_ratio") || "9:16";
+    voiceSelect.value = localStorage.getItem("selected_voice") || "nilar_normal";
+    if (localStorage.getItem("theme") === "light") {
+      document.body.classList.add("light");
+      document.getElementById("themeBtn").textContent = "🌙";
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light");
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+      document.getElementById("themeBtn").textContent = isLight ? "🌙" : "☀️";
+    }
+
+    function saveSettings() {
+      localStorage.setItem("gemini_api_key", keyInput.value.trim());
+      localStorage.setItem("pollinations_key", polInput.value.trim());
+      localStorage.setItem("selected_ratio", ratioSelect.value);
+      localStorage.setItem("selected_voice", voiceSelect.value);
+    }
+
+    function switchTab(m) {
+      mode = m;
+      ["gen", "recap", "set"].forEach(x => document.getElementById("t_" + x).classList.toggle("active", x === m));
+      document.getElementById("commonOpts").style.display = m === "set" ? "none" : "block";
+      document.getElementById("genBox").style.display = m === "gen" ? "block" : "none";
+      document.getElementById("recapBox").style.display = m === "recap" ? "block" : "none";
+      document.getElementById("setBox").style.display = m === "set" ? "block" : "none";
+      document.getElementById("goBtn").style.display = m === "set" ? "none" : "block";
+      if (m !== "set") {
+        document.getElementById("goBtn").textContent = m === "gen" ? "✨ ဗီဒီယို ဖန်တီးမည်" : "🎥 Video Recap ထုတ်မည်";
+      }
+      document.getElementById("status").textContent = "";
+    }
+
+    async function pingServer() {
+      const st = document.getElementById("status");
+      st.textContent = "⏳ Server နှိုးနေပါတယ်...";
+      try {
+        const r = await fetch(BASE_URL + "/");
+        const j = await r.json();
+        st.textContent = "✅ Server အဆင်သင့်ဖြစ်ပါပြီ (" + j.status + ")";
+      } catch (e) {
+        st.textContent = "❌ Server မနိုးသေးပါ - ခဏနေ ထပ်နှိပ်ကြည့်ပါ";
+      }
+    }
+
+    function readAsDataURL(file) {
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function runTask() {
+      saveSettings();
       const apiKey = keyInput.value.trim();
-      const prompt = document.getElementById("prompt").value.trim();
       const voice = voiceSelect.value;
-      const btn = document.getElementById("genBtn");
+      const btn = document.getElementById("goBtn");
       const status = document.getElementById("status");
       const player = document.getElementById("player");
       const dlLink = document.getElementById("dlLink");
 
-      if (!apiKey || !prompt) {
-        status.textContent = "⚠️ API Key နဲ့ ဇာတ်လမ်း နှစ်ခုလုံး ထည့်ပေးပါ။";
+      if (!apiKey) {
+        status.textContent = "⚠️ ⚙️ Settings ထဲမှာ Gemini API Key အရင်ထည့်ပေးပါ။";
         return;
       }
-      localStorage.setItem("gemini_api_key", apiKey);
-      localStorage.setItem("selected_voice", voice);
+
+      let endpoint = "/generate";
+      let payload = {};
+
+      if (mode === "gen") {
+        const prompt = document.getElementById("prompt").value.trim();
+        if (!prompt) {
+          status.textContent = "⚠️ ဇာတ်လမ်း / အကြောင်းအရာ ထည့်ပေးပါ။";
+          return;
+        }
+        payload = {
+          api_key: apiKey,
+          prompt,
+          voice,
+          ratio: ratioSelect.value,
+          pollinations_key: polInput.value.trim()
+        };
+      } else {
+        const file = document.getElementById("vidFile").files[0];
+        if (!file) {
+          status.textContent = "⚠️ Recap လုပ်မည့် Video ဖိုင်ကို ရွေးပေးပါ။";
+          return;
+        }
+        if (file.size > 20 * 1024 * 1024) {
+          status.textContent = "⚠️ ဖိုင်ဆိုဒ် 20 MB အောက် Video ကို ရွေးပေးပါ။";
+          return;
+        }
+        endpoint = "/recap";
+        status.textContent = "📤 Video ဖိုင်ကို Server သို့ ပို့နေပါတယ်...";
+        const video_b64 = await readAsDataURL(file);
+        payload = {
+          api_key: apiKey,
+          video_b64,
+          voice,
+          style: document.getElementById("recapStyle").value
+        };
+      }
 
       btn.disabled = true;
       player.style.display = "none";
@@ -74,10 +218,10 @@
       status.textContent = "⏳ Server နှိုးပြီး AI ဗီဒီယို ဖန်တီးနေပါတယ်... (၁-၂ မိနစ်ခန့် စောင့်ပါ)";
 
       try {
-        const res = await fetch(API_URL, {
+        const res = await fetch(BASE_URL + endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ api_key: apiKey, prompt: prompt, voice: voice })
+          body: JSON.stringify(payload)
         });
         if (!res.ok) {
           const errText = await res.text();
@@ -88,6 +232,7 @@
         player.src = url;
         player.style.display = "block";
         dlLink.href = url;
+        dlLink.download = mode === "gen" ? "myanmar_ai_video.mp4" : "myanmar_recap_video.mp4";
         dlLink.style.display = "block";
         status.textContent = "✅ ဗီဒီယို ဖန်တီးပြီးပါပြီ!";
       } catch (e) {
