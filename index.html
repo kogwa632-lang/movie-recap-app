@@ -3,68 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Video Generator</title>
+  <title>မြန်မာ AI Video ထုတ်စက်</title>
   <style>
-    body { font-family: sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    .card { max-width: 480px; margin: 0 auto; background: #1e293b; padding: 20px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-    h2 { margin-top: 0; color: #38bdf8; text-align: center; font-size: 20px; }
-    label { display: block; margin: 14px 0 6px; font-size: 14px; color: #cbd5e1; }
-    input, textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 15px; }
-    button { width: 100%; margin-top: 18px; padding: 14px; border: none; border-radius: 10px; background: #0284c7; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 18px; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; }
+    .card { width: 100%; max-width: 460px; background: #1e293b; border-radius: 16px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    h1 { font-size: 20px; text-align: center; margin: 0 0 16px; color: #38bdf8; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin: 12px 0 6px; }
+    input, textarea, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 15px; }
+    textarea { min-height: 95px; resize: vertical; }
+    button { width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 12px; background: #0284c7; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
     button:disabled { background: #475569; cursor: not-allowed; }
-    .status { margin-top: 14px; text-align: center; font-size: 14px; color: #fbbf24; min-height: 20px; }
-    video { width: 100%; margin-top: 16px; border-radius: 12px; display: none; background: #000; }
-    .dl-btn { display: none; text-align: center; margin-top: 12px; padding: 12px; background: #16a34a; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; }
+    .status { margin-top: 14px; font-size: 14px; text-align: center; color: #fbbf24; word-break: break-word; }
+    video { width: 100%; margin-top: 16px; border-radius: 12px; background: #000; display: none; }
+    .dl { display: none; margin-top: 10px; text-align: center; padding: 12px; background: #16a34a; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>🎬 မြန်မာ AI Video ထုတ်စက်</h2>
+    <h1>🎬 မြန်မာ AI Video ထုတ်စက်</h1>
+
     <label>Gemini API Key (တစ်ခါထည့်ထားရုံပါ)</label>
     <input id="apiKey" type="password" placeholder="AQ... သို့မဟုတ် AIza..." />
 
+    <label>အသံရွေးချယ်ရန် (Voice)</label>
+    <select id="voice">
+      <option value="nilar_normal">👩 နီလာ (ပုံမှန် မိန်းကလေးသံ)</option>
+      <option value="nilar_fast">😄 နီလာ (ခပ်သွက်သွက် ဟာသ/သတင်းသံ)</option>
+      <option value="thiha_normal">👨 သီဟ (ပုံမှန် ယောက်ျားလေးသံ)</option>
+      <option value="thiha_deep">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
+      <option value="kid">🧒 ကလေး / ဇာတ်ကောင်သံ</option>
+      <option value="elder">👴 လူကြီး / အဘိုးအိုသံ</option>
+    </select>
+
     <label>လိုချင်တဲ့ ဇာတ်လမ်း / အကြောင်းအရာ</label>
-    <textarea id="prompt" rows="4" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
+    <textarea id="prompt" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
 
     <button id="genBtn" onclick="generateVideo()">✨ ဗီဒီယို ဖန်တီးမည်</button>
     <div id="status" class="status"></div>
     <video id="player" controls playsinline></video>
-    <a id="dlLink" class="dl-btn" download="my_ai_video.mp4">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
+    <a id="dlLink" class="dl" download="myanmar_ai_video.mp4">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
   </div>
 
   <script>
     const API_URL = "https://movie-recap-api-zqk9.onrender.com/generate";
     const keyInput = document.getElementById("apiKey");
+    const voiceSelect = document.getElementById("voice");
     keyInput.value = localStorage.getItem("gemini_api_key") || "";
+    voiceSelect.value = localStorage.getItem("selected_voice") || "nilar_normal";
 
     async function generateVideo() {
-      const api_key = keyInput.value.trim();
+      const apiKey = keyInput.value.trim();
       const prompt = document.getElementById("prompt").value.trim();
+      const voice = voiceSelect.value;
       const btn = document.getElementById("genBtn");
       const status = document.getElementById("status");
       const player = document.getElementById("player");
       const dlLink = document.getElementById("dlLink");
 
-      if (!api_key || !prompt) {
-        status.textContent = "API Key နဲ့ ဇာတ်လမ်းအကြောင်းအရာ ဖြည့်ပေးပါ။";
+      if (!apiKey || !prompt) {
+        status.textContent = "⚠️ API Key နဲ့ ဇာတ်လမ်း နှစ်ခုလုံး ထည့်ပေးပါ။";
         return;
       }
-      localStorage.setItem("gemini_api_key", api_key);
+      localStorage.setItem("gemini_api_key", apiKey);
+      localStorage.setItem("selected_voice", voice);
 
       btn.disabled = true;
       player.style.display = "none";
       dlLink.style.display = "none";
-      status.textContent = "⏳ Server နှိုးပြီး AI ဗီဒီယို ဖန်တီးနေပါတယ်... (၁–၂ မိနစ်ခန့် စောင့်ပါ)";
+      status.textContent = "⏳ Server နှိုးပြီး AI ဗီဒီယို ဖန်တီးနေပါတယ်... (၁-၂ မိနစ်ခန့် စောင့်ပါ)";
 
       try {
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ api_key, prompt })
+          body: JSON.stringify({ api_key: apiKey, prompt: prompt, voice: voice })
         });
         if (!res.ok) {
-          const err = await res.text();
-          throw new Error(err);
+          const errText = await res.text();
+          throw new Error(errText || "Server error");
         }
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
