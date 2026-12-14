@@ -629,6 +629,7 @@
       </div>
       
       <button class="btn btn-sec" type="button" onclick="openEditorForActive()" style="margin-top:0;">✂️ Pro Editor</button>
+      <div id="exportInlineStatus" style="display:none;margin:8px 0 6px;padding:7px 10px;border-radius:10px;background:rgba(37,99,235,0.14);border:1px solid var(--accent);font-size:11.5px;color:var(--accent-cyan);text-align:center;font-weight:600;"></div>
       <button class="btn" id="exportBtn" onclick="exportProject()">🎥 Export ထုတ်မည်</button>
     </div>
   </div>
@@ -2061,7 +2062,7 @@ window.onload = () => {
   document.getElementById("apkAutoWake").checked = (localStorage.getItem("peno_apk_autowake") !== "0");
   if (document.getElementById("apkAutoWake").checked) { checkServerPill(); }
   initEditorDraggables();
-  enhanceAllSelects(); restoreAppState(); syncAllPickerTriggers();
+  enhanceAllSelects(); restoreAppState(); syncAllPickerTriggers(); if (getActiveProj()) restoreLocalPreviewForProject(getActiveProj());
   renderSavedVoiceBar();
   renderProjects();
   renderLinesEditor();
@@ -2496,7 +2497,7 @@ async function importFromUrl() {
       throw new Error(err.detail || res.statusText);
     }
     const data = await res.json();
-    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl: "" });
+    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl: "", sourceUrl: url });
     selectProject(data.project_id);
     document.getElementById("urlInput").value = "";
     st.innerText = "✅ ဗီဒီယို ထည့်ပြီးပါပြီ!";
@@ -2546,7 +2547,12 @@ async function uploadLocalFile(file) {
     const data = await comRes.json();
     pWrap.style.display = "none";
     const localUrl = URL.createObjectURL(file);
-    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl });
+    try {
+      if (file.size <= 350 * 1024 * 1024) {
+        await idbPutVideo("proj_video_" + data.project_id, file);
+      }
+    } catch (_) {}
+    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl, fileName: file.name });
     selectProject(data.project_id);
     st.innerText = "✅ ဗီဒီယို တင်ပြီးပါပြီ!";
     showToast("✅ ဗီဒီယို တင်ပြီးပါပြီ!");
@@ -2555,6 +2561,81 @@ async function uploadLocalFile(file) {
     st.innerText = "❌ Error: " + e.message;
     showAlertBox(e.message, "error");
   }
+}
+
+
+async function restoreLocalPreviewForProject(p) {
+  if (!p) return;
+  try {
+    const blob = await idbGetVideo("proj_video_" + p.id);
+    if (blob && blob.size > 0) {
+      p.localUrl = URL.createObjectURL(blob);
+      const vidEl = document.getElementById("livePreviewVideo");
+      if (vidEl && getActiveProj()?.id === p.id) {
+        vidEl.src = p.localUrl;
+        vidEl.style.display = "block";
+        const emp = document.getElementById("livePreviewEmpty");
+        if (emp) emp.style.display = "none";
+      }
+    }
+  } catch (_) {}
+}
+
+async function rehydrateServerProject(p) {
+  if (!p) return false;
+  const oldId = p.id;
+  showToast("🔄 Server ပြန်ချိတ်ပြီး ဗီဒီယို ပြန်တင်နေပါတယ်...");
+  const blob = await idbGetVideo("proj_video_" + oldId).catch(() => null);
+  if (blob && blob.size > 0) {
+    const fname = p.fileName || (p.title ? p.title + ".mp4" : "video.mp4");
+    const initRes = await fetch(getApiBase() + "/recap_upload_init", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ filename: fname, total_size: blob.size })
+    });
+    if (!initRes.ok) return false;
+    const { upload_id } = await initRes.json();
+    const CHUNK = 4 * 1024 * 1024;
+    let offset = 0;
+    while (offset < blob.size) {
+      const slice = blob.slice(offset, offset + CHUNK);
+      const upRes = await fetch(getApiBase() + "/recap_upload_chunk/" + upload_id, {
+        method: "POST",
+        headers: { "Content-Type": "application/octet-stream" },
+        body: slice
+      });
+      if (!upRes.ok) return false;
+      offset += slice.size;
+    }
+    const comRes = await fetch(getApiBase() + "/project_upload_commit/" + upload_id, { method: "POST" });
+    if (!comRes.ok) return false;
+    const data = await comRes.json();
+    p.id = data.project_id;
+    p._audioUploaded = false;
+    p._logoUploaded = false;
+    if (activeProjId === oldId) activeProjId = p.id;
+    try { await idbPutVideo("proj_video_" + p.id, blob); } catch (_) {}
+    saveAppState();
+    renderProjects();
+    return true;
+  }
+  if (p.sourceUrl) {
+    const res = await fetch(getApiBase() + "/project_import_url", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: p.sourceUrl })
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    p.id = data.project_id;
+    p._audioUploaded = false;
+    p._logoUploaded = false;
+    if (activeProjId === oldId) activeProjId = p.id;
+    saveAppState();
+    renderProjects();
+    return true;
+  }
+  return false;
 }
 
 async function extractTranscript() {
@@ -2572,11 +2653,18 @@ async function extractTranscript() {
   st.innerText = "📜 ဗီဒီယိုမှ Transcript ထုတ်နေပါတယ်...";
   showToast("📜 Transcript ထုတ်နေပါတယ်...");
   try {
-    const res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
+    let res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ gemini_key, language: document.getElementById("recapLang").value })
     });
+    if (res.status === 404 && await rehydrateServerProject(p)) {
+      res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ gemini_key, language: document.getElementById("recapLang").value })
+      });
+    }
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: res.statusText }));
       throw new Error(err.detail || res.statusText);
@@ -2698,9 +2786,18 @@ async function ensureCustomAudioUploaded(projId) {
   const blob = await idbGetVideo(SAVED_VOICE_KEY);
   if (!blob) return false;
   const name = localStorage.getItem("peno_saved_voice_name") || "my_voice.webm";
-  const fd = new FormData();
-  fd.append("file", blob, name);
-  const res = await fetch(getApiBase() + "/project_upload_audio/" + projId, { method: "POST", body: fd });
+  const sendAud = async (pid) => {
+    const fd = new FormData();
+    fd.append("file", blob, name);
+    return fetch(getApiBase() + "/project_upload_audio/" + pid, { method: "POST", body: fd });
+  };
+  let res = await sendAud(projId);
+  if (res.status === 404) {
+    const p = getActiveProj();
+    if (p && await rehydrateServerProject(p)) {
+      res = await sendAud(p.id);
+    }
+  }
   return res.ok;
 }
 
@@ -2761,6 +2858,8 @@ async function pollAnalyze(jobId, proj) {
     }
     const stData = await stRes.json();
     st.innerText = stData.message;
+    const _exSt = document.getElementById("exportInlineStatus");
+    if (_exSt) _exSt.innerText = stData.message;
     if (stData.status === "done") {
       if (proj) {
         proj.lines = stData.lines || [];
@@ -2803,7 +2902,7 @@ async function analyzeProject() {
   st.innerText = "⏳ Background မှာ စာသားထုတ်ခြင်း စတင်နေပါတယ်...";
   showToast("🤖 AI စာသားထုတ်နေပါတယ်...");
   try {
-    const res = await fetch(getApiBase() + "/project_analyze_start/" + p.id, {
+    let res = await fetch(getApiBase() + "/project_analyze_start/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -2813,6 +2912,18 @@ async function analyzeProject() {
         script_text
       })
     });
+    if (res.status === 404 && await rehydrateServerProject(p)) {
+      res = await fetch(getApiBase() + "/project_analyze_start/" + p.id, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          gemini_key, openai_key, ai_provider,
+          mode: document.getElementById("recapMode").value,
+          language: document.getElementById("recapLang").value,
+          script_text
+        })
+      });
+    }
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: res.statusText }));
       throw new Error(err.detail || res.statusText);
@@ -3025,6 +3136,8 @@ async function pollExport(jobId, isAi) {
   const streamUrl = base + dlEp + jobId;
   showVideo(streamUrl, fname, "🎬 ထွက်လာသော ဗီဒီယို (နှိပ်ပြီး ကြည့်နိုင်ပါပြီ)");
   st.innerText = "✅ ပြီးပါပြီ! အောက်က Player မှာ နှိပ်ကြည့်ပြီး Download ဆွဲနိုင်ပါပြီ။";
+  const _exDone = document.getElementById("exportInlineStatus");
+  if (_exDone) _exDone.innerText = "✅ Export ပြီးပါပြီ! အောက်က Player မှာ ကြည့်နိုင်ပါပြီ။";
   showToast("🎉 ဗီဒီယို Export ပြီးပါပြီ!");
 }
 
@@ -3057,6 +3170,9 @@ async function exportProject() {
   }
 
   btn.disabled = true;
+  btn.innerText = "⏳ Export လုပ်နေပါတယ်...";
+  const exSt = document.getElementById("exportInlineStatus");
+  if (exSt) { exSt.style.display = "block"; exSt.innerText = "⏳ Export စတင်နေပါတယ်..."; }
   document.getElementById("resultBox").style.display = "none";
   st.innerText = "⏳ Background မှာ Pro Export စတင်နေပါတယ်...";
   showToast("🎬 Export စတင်နေပါပြီ...");
@@ -3068,7 +3184,7 @@ async function exportProject() {
       }
       if (okAud) p._audioUploaded = true;
     }
-    const res = await fetch(getApiBase() + "/project_export/" + p.id, {
+    const _doExportFetch = () => fetch(getApiBase() + "/project_export/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -3114,6 +3230,11 @@ async function exportProject() {
         lines: p.lines
       })
     });
+    let res = await _doExportFetch();
+    if (res.status === 404 && await rehydrateServerProject(p)) {
+      if (useCustom) await ensureCustomAudioUploaded(p.id);
+      res = await _doExportFetch();
+    }
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: res.statusText }));
       throw new Error(err.detail || "Export Start Error");
@@ -3126,6 +3247,7 @@ async function exportProject() {
     showAlertBox(e.message, "error");
   } finally {
     btn.disabled = false;
+    btn.innerText = "🎥 Export ထုတ်မည်";
   }
 }
 
