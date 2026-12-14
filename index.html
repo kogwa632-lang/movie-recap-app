@@ -103,7 +103,7 @@
   label { display: block; font-size: 11px; color: var(--muted); margin: 6px 0 3px; font-weight: 700; }
   select, input[type="text"], input[type="number"], input[type="password"], textarea {
     width: 100%; background: var(--input-bg); color: var(--text);
-    border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; outline: none;
+    border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none;
   }
   input[type="range"] { width: 100%; accent-color: var(--accent); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -138,7 +138,7 @@
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
     background: var(--card); border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
+    display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 4px;
   }
   .nav-item {
     border: none; background: transparent; color: var(--muted);
@@ -184,6 +184,14 @@
 
   button, .btn, .circle-btn, .tab, .chip, .nav-btn, .box-title { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   #status:empty, #uploadStatus:empty { display: none; }
+
+  .toast-pop {
+    position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+    background: #16a34a; color: #fff; padding: 10px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; z-index: 999; display: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4); white-space: nowrap;
+  }
+
 </style>
 </head>
 <body>
@@ -203,13 +211,7 @@
 </div>
 
 <div class="container">
-  <div class="banner">
-    <div class="banner-icon">🚀</div>
-    <div class="banner-text">
-      <h3>ALL-IN-ONE RECAP &amp; TRANSLATOR</h3>
-      <p>Transcript • ChatGPT/Gemini • Natural Voice • Background Run</p>
-    </div>
-  </div>
+
 
   <div class="status" id="status" style="margin:0 0 10px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);empty-cells:hide;"></div>
   <div id="adBannerWrap" style="display:flex;justify-content:center;align-items:center;margin:0 auto 10px;height:52px;max-height:52px;overflow:hidden;border-radius:10px;">
@@ -291,7 +293,7 @@
       <div id="manualPromptBox" style="display:none;margin-top:10px;">
         <label>📋 ChatGPT / Gemini မှာ သွားထုတ်ရန် Prompt (Copy ယူပါ)</label>
         <textarea id="manualPromptText" readonly style="min-height:90px;font-size:12px;"></textarea>
-        <button class="btn btn-sec" onclick="copyManualPrompt()">📋 Copy Prompt</button>
+        <button class="btn btn-sec" id="copyPromptBtn" onclick="copyManualPrompt()">📋 Copy Prompt</button>
       </div>
 
       <label>📝 စာသားမှ Recap ထုတ်ရန် (ChatGPT / Gemini မှ ရလာတဲ့ စာသား Paste ချပါ)</label>
@@ -306,10 +308,10 @@
 
       <label>🎙️ အသံရွေးချယ်ရန် (နူးညံ့အသက်ပါသော လူ့အသံ)</label>
       <select id="recapVoice">
-        <option value="nilar_soft">🌸 နီလာ (နူးညံ့အသက်ပါ Storyteller)</option>
-        <option value="thiha_soft">🎙️ သီဟ (နူးညံ့တည်ငြိမ် Storyteller)</option>
-        <option value="nilar_normal">👩 နီလာ (ပုံမှန်ကြည်လင်သံ)</option>
-        <option value="nilar_fast">⚡ နီလာ (သွက်လက် Recap သံ)</option>
+        <option value="nilar_soft">🌸 နီလာ (နူးညံ့သံ)</option>
+        <option value="thiha_soft">🎙️ သီဟ (တည်ငြိမ်သံ)</option>
+        <option value="nilar_normal">👩 နီလာ (ပုံမှန်သံ)</option>
+        <option value="nilar_fast">⚡ နီလာ (သွက်လက်သံ)</option>
         <option value="thiha_normal">🎬 သီဟ (Trailer သံ)</option>
         <option value="thiha_deep">🦁 သီဟ (အသံနက်)</option>
         <option value="kid">🐣 ကလေးအသံ</option>
@@ -572,6 +574,36 @@
     </div>
   </div>
 
+  
+  <!-- TAB 2B: LIVE SPORTS (FOOTBALL & BOXING) -->
+  <div id="panel-live" class="panel">
+    <div class="box">
+      <div class="box-title">⚽ ဘောလုံး &amp; လက်ဝှေ့ Live ကြည့်ရန်</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        တိုက်ရိုက်ပွဲစဉ်များ ရှာဖွေကြည့်ရှုခြင်း (သို့) Live Stream Link (`.m3u8` / YouTube) ထည့်ပြီး App ထဲမှာ တိုက်ရိုက်ကြည့်နိုင်ပါတယ်။
+      </div>
+      <div class="chip-row">
+        <button type="button" class="chip" onclick="searchLiveSports('football live match today')">⚽ ဘောလုံး Live</button>
+        <button type="button" class="chip" onclick="searchLiveSports('ONE Championship boxing live')">🥊 ONE လက်ဝှေ့</button>
+        <button type="button" class="chip" onclick="searchLiveSports('Myanmar Lethwei live')">🇲🇲 မြန်မာ့လက်ဝှေ့</button>
+        <button type="button" class="chip" onclick="searchLiveSports('Premier League highlights today')">🏆 EPL Highlights</button>
+      </div>
+      <div class="link-bar" style="margin-top:8px;">
+        <input type="text" id="liveStreamInput" placeholder="Live Link (m3u8 / mp4 / YouTube) ထည့်ပါ">
+        <button class="circle-btn" onclick="playCustomLiveStream()" title="Play Live">▶️</button>
+      </div>
+      <div class="row2" style="margin-bottom:8px;">
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:12px;" href="https://www.livescore.com/" target="_blank" rel="noopener">📊 LiveScore (ရလဒ်)</a>
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:12px;" href="https://www.youtube.com/@ONEChampionship/streams" target="_blank" rel="noopener">🥊 ONE Official Live</a>
+      </div>
+      <div id="liveVideoWrap" style="display:none;margin-bottom:10px;">
+        <video id="liveVideoPlayer" controls playsinline autoplay style="width:100%;border-radius:12px;background:#000;max-height:260px;"></video>
+      </div>
+      <div id="liveSearchStatus" style="font-size:12px;color:var(--muted);margin-bottom:6px;"></div>
+      <div id="liveResultsList" style="display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
   <!-- TAB 3: ENGINE (API KEYS) -->
   <div id="panel-engine" class="panel">
     <div class="box">
@@ -584,22 +616,12 @@
       <input type="password" id="elevenKey" placeholder="xi-api-key (Optional)...">
       <label>🎨 Pollinations API Key (Optional)</label>
       <input type="password" id="polliKey" placeholder="plln_pk_... / sk_...">
+      <label>🌐 Cloudflare Proxy URL (Optional - VPN မလိုဘဲ ချိတ်ရန်)</label>
+      <input type="text" id="proxyUrl" placeholder="https://peno-api.yourname.workers.dev">
       <button class="btn" onclick="saveKeys()">💾 Settings သိမ်းဆည်းမည်</button>
       <button class="btn btn-sec" onclick="wakeServer()">⚡ Wake Server (စက်နှိုးရန်)</button>
     </div>
   </div>
-
-  
-    <div class="box">
-      <div class="box-title">🛡️ မြန်မာနိုင်ငံသုံး Free VPN &amp; Proxy အကူ</div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:8px;">
-        AI တွက်ချက်မှုအားလုံးက Server ပေါ်မှာ အလုပ်လုပ်တာမို့ ပုံမှန်အားဖြင့် VPN မလိုပါ။ တကယ်လို့ လိုင်းပိတ်နေရင် အောက်က Free VPN (တရားဝင် App) ကို ဖွင့်ပြီး သုံးနိုင်ပါတယ် —
-      </div>
-      <div class="row2">
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;" href="https://one.one.one.one/" target="_blank" rel="noopener">⚡ 1.1.1.1 WARP (Free)</a>
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;" href="https://protonvpn.com/free-vpn" target="_blank" rel="noopener">🛡️ Proton VPN (Free)</a>
-      </div>
-    </div>
 
   <!-- TAB 4: HELP -->
   <div id="panel-help" class="panel">
@@ -620,6 +642,9 @@
       <button class="btn btn-sec" type="button" onclick="shareResultVideo()" style="margin-top:0;padding:12px;">📤 Share</button>
     </div>
     <div id="savedExportsList" style="margin-top:10px;"></div>
+  </div>
+  <div id="adBannerWrap2" style="display:flex;justify-content:center;align-items:center;margin:12px auto 4px;height:52px;max-height:52px;overflow:hidden;border-radius:10px;">
+    <iframe style="border:0;width:320px;height:50px;overflow:hidden;" scrolling="no" srcdoc='<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script>atOptions={"key":"da325079e5412a7a4b9cb66c9b87eb76","format":"iframe","height":50,"width":320,"params":{}};</script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/da325079e5412a7a4b9cb66c9b87eb76"></script></body></html>'></iframe>
   </div>
 </div>
 
@@ -932,12 +957,13 @@
   <button class="nav-item active" id="nav-recap" onclick="switchNav('recap')"><span class="ico">🎬</span><span>Recap</span></button>
   <button class="nav-item" id="nav-translate" onclick="switchNav('translate')"><span class="ico">🌐</span><span>Translate</span></button>
   <button class="nav-item" id="nav-ai" onclick="switchNav('ai')"><span class="ico">✨</span><span>AI Video</span></button>
+  <button class="nav-item" id="nav-live" onclick="switchNav('live')"><span class="ico">⚽</span><span>Live</span></button>
   <button class="nav-item" id="nav-engine" onclick="switchNav('engine')"><span class="ico">⚙️</span><span>Engine</span></button>
   <button class="nav-item" id="nav-help" onclick="switchNav('help')"><span class="ico">❓</span><span>Help</span></button>
 </div>
 
 <script>
-const API_BASE = "https://movie-recap-api-zqk9.onrender.com";
+const API_BASE = (localStorage.getItem("peno_proxy_url") || "https://movie-recap-api-zqk9.onrender.com").replace(/\/+$/, "");
 let projects = [];
 let activeProjId = null;
 
@@ -1180,6 +1206,7 @@ window.onload = () => {
   document.getElementById("openaiKey").value = localStorage.getItem("peno_openai_key") || "";
   document.getElementById("polliKey").value = localStorage.getItem("peno_polli_key") || "";
   document.getElementById("elevenKey").value = localStorage.getItem("peno_eleven_key") || "";
+  document.getElementById("proxyUrl").value = localStorage.getItem("peno_proxy_url") || "";
   if (localStorage.getItem("peno_theme") === "light") {
     document.body.classList.add("light");
     document.getElementById("themeBtn").innerText = "🌙";
@@ -1224,6 +1251,7 @@ function saveKeys() {
   localStorage.setItem("peno_openai_key", document.getElementById("openaiKey").value.trim());
   localStorage.setItem("peno_polli_key", document.getElementById("polliKey").value.trim());
   localStorage.setItem("peno_eleven_key", document.getElementById("elevenKey").value.trim());
+  localStorage.setItem("peno_proxy_url", document.getElementById("proxyUrl").value.trim());
   document.getElementById("status").innerText = "✅ Settings သိမ်းပြီးပါပြီ!";
 }
 
@@ -1679,11 +1707,44 @@ async function extractTranscript() {
   }
 }
 
+function showToast(msg) {
+  const t = document.getElementById("toastPop");
+  if (!t) return;
+  t.innerText = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+}
+
 function copyManualPrompt() {
-  const txt = document.getElementById("manualPromptText").value;
-  navigator.clipboard.writeText(txt).then(() => {
-    document.getElementById("status").innerText = "📋 Prompt ကို Copy ယူပြီးပါပြီ! ChatGPT/Gemini မှာ Paste ချပြီး အဖြေကို ဒီပြန်ထည့်ပါ။";
-  });
+  const el = document.getElementById("manualPromptText");
+  const btn = document.getElementById("copyPromptBtn");
+  const txt = el.value;
+  const onDone = () => {
+    showToast("✅ Prompt ကို Copy ယူပြီးပါပြီ!");
+    document.getElementById("status").innerText = "✅ Copy ယူပြီးပါပြီ! ChatGPT / Gemini မှာ Paste ချလိုက်ပါ။";
+    if (btn) {
+      btn.innerText = "✅ Copy ယူပြီးပါပြီ!";
+      btn.style.background = "#16a34a";
+      btn.style.color = "#fff";
+      setTimeout(() => {
+        btn.innerText = "📋 Copy Prompt";
+        btn.style.background = "";
+        btn.style.color = "";
+      }, 2500);
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(onDone).catch(() => {
+      el.select();
+      document.execCommand("copy");
+      onDone();
+    });
+  } else {
+    el.select();
+    document.execCommand("copy");
+    onDone();
+  }
 }
 
 async function uploadCustomAudio(file) {
@@ -1724,7 +1785,7 @@ async function uploadLogoFile(file) {
 async function pollAnalyze(jobId, proj) {
   const st = document.getElementById("status");
   while (true) {
-    await new Promise(r => setTimeout(r, 3500));
+    await new Promise(r => setTimeout(r, 2000));
     const stRes = await fetch(API_BASE + "/analyze_status/" + jobId);
     if (!stRes.ok) throw new Error("Analyze Status Error");
     const stData = await stRes.json();
@@ -1961,7 +2022,7 @@ async function pollExport(jobId, isAi) {
   const fname = isAi ? "peno_ai_video.mp4" : "peno_recap_video.mp4";
 
   while (true) {
-    await new Promise(r => setTimeout(r, 4000));
+    await new Promise(r => setTimeout(r, 2000));
     const stRes = await fetch(API_BASE + statusEp + jobId);
     if (!stRes.ok) { localStorage.removeItem("peno_bg_job"); throw new Error("Status Error"); }
     const stData = await stRes.json();
@@ -2265,6 +2326,63 @@ function exportTranslatedVideo() {
   exportProject().finally(() => { window._forceSubOnly = false; });
 }
 
+
+async function searchLiveSports(q) {
+  const st = document.getElementById("liveSearchStatus");
+  const box = document.getElementById("liveResultsList");
+  st.innerText = "⏳ Live ပွဲစဉ်များ ရှာဖွေနေပါတယ်...";
+  box.innerHTML = "";
+  try {
+    const res = await fetch(API_BASE + "/video_search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q })
+    });
+    if (!res.ok) throw new Error("Search Error");
+    const data = await res.json();
+    const list = data.results || [];
+    if (!list.length) { st.innerText = "⚠️ ပွဲစဉ် မတွေ့ပါ။"; return; }
+    st.innerText = `✅ ပွဲစဉ် ${list.length} ခု တွေ့ရှိပါပြီ`;
+    box.innerHTML = list.map(v => {
+      const safeTitle = String(v.title || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const safeCh = String(v.channel || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const safeUrl = String(v.url || "").replace(/"/g, "&quot;");
+      const thumbHtml = v.thumb
+        ? `<img src="${String(v.thumb).replace(/"/g, "&quot;")}" style="width:86px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">`
+        : `<div style="width:86px;height:52px;border-radius:8px;background:#222;display:flex;align-items:center;justify-content:center;">⚽</div>`;
+      return `<div style="display:flex;gap:8px;align-items:center;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;padding:8px;">
+        ${thumbHtml}
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:12px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${safeTitle}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px;">${safeCh}</div>
+        </div>
+        <a href="${safeUrl}" target="_blank" rel="noopener" class="btn" style="width:auto;margin:0;padding:7px 10px;font-size:11px;text-decoration:none;">▶️ ကြည့်</a>
+      </div>`;
+    }).join("");
+  } catch (e) {
+    st.innerText = "❌ " + e.message;
+  }
+}
+
+function playCustomLiveStream() {
+  const url = document.getElementById("liveStreamInput").value.trim();
+  const wrap = document.getElementById("liveVideoWrap");
+  const vid = document.getElementById("liveVideoPlayer");
+  if (!url) { showToast("⚠️ Stream Link ထည့်ပေးပါ"); return; }
+  wrap.style.display = "block";
+  if (url.includes(".m3u8") && window.Hls && Hls.isSupported()) {
+    const hls = new Hls();
+    hls.loadSource(url);
+    hls.attachMedia(vid);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => vid.play().catch(() => {}));
+  } else if (url.includes("youtube.com") || url.includes("youtu.be")) {
+    window.open(url, "_blank");
+  } else {
+    vid.src = url;
+    vid.play().catch(() => {});
+  }
+}
+
 function pickSearchedVideo(url) {
   if (!url) return;
   document.getElementById("urlInput").value = url;
@@ -2272,5 +2390,7 @@ function pickSearchedVideo(url) {
   importFromUrl();
 }
 </script>
+<div id="toastPop" class="toast-pop"></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 </body>
 </html>
