@@ -234,6 +234,24 @@
   }
 
   /* Compact Bottom Sheet Picker (for Language, Voice, Fonts, etc.) */
+  /* Anchored Floating Popover Menu (opens right next to the tapped button) */
+  .popover-bg {
+    position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.22);
+    display: none;
+  }
+  .popover-bg.open { display: block; }
+  .popover-card {
+    position: fixed; width: min(295px, calc(100vw - 24px)); max-height: 290px;
+    background: var(--card); border: 1.5px solid var(--accent);
+    border-radius: 14px; padding: 9px 10px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.68);
+    animation: popScale 0.13s ease-out;
+  }
+  @keyframes popScale {
+    0% { opacity: 0; transform: scale(0.94); }
+    100% { opacity: 1; transform: scale(1); }
+  }
   .sheet-bg {
     position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.68);
     backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
@@ -491,7 +509,7 @@
         <div>
           <label>🤖 AI ရွေးချယ်ရန်</label>
           <select id="recapProvider" onchange="saveAppState()">
-            <option value="gemini">Gemini 2.5 Flash</option>
+            <option value="gemini">Gemini 3.5 Flash</option>
             <option value="openai">ChatGPT / Groq</option>
           </select>
         </div>
@@ -662,7 +680,7 @@
         <div>
           <label>🤖 AI Engine</label>
           <select id="trProvider" onchange="saveAppState()">
-            <option value="gemini">Gemini 2.5 Flash</option>
+            <option value="gemini">Gemini 3.5 Flash</option>
             <option value="openai">ChatGPT / Groq</option>
           </select>
         </div>
@@ -745,7 +763,7 @@
         <div>
           <label>🤖 Script AI</label>
           <select id="aiProvider" onchange="saveAppState()">
-            <option value="gemini">Gemini 2.5 Flash</option>
+            <option value="gemini">Gemini 3.5 Flash</option>
             <option value="openai">ChatGPT / Groq</option>
           </select>
         </div>
@@ -904,15 +922,14 @@
 </div>
 
 <!-- UNIVERSAL COMPACT BOTTOM SHEET PICKER -->
-<div id="pickerSheetBg" class="sheet-bg" onclick="if(event.target===this)closePickerSheet()">
-  <div class="sheet-card">
-    <div class="sheet-handle"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <div id="pickerSheetTitle" class="box-title" style="margin:0;font-size:13px;">ရွေးချယ်ပါ</div>
-      <button type="button" class="del-btn" onclick="closePickerSheet()" style="padding:2px 6px;">✖</button>
+<div id="pickerSheetBg" class="popover-bg" onclick="if(event.target===this)closePickerSheet()">
+  <div id="pickerPopoverCard" class="popover-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+      <div id="pickerSheetTitle" class="box-title" style="margin:0;font-size:12px;">ရွေးချယ်ပါ</div>
+      <button type="button" class="del-btn" onclick="closePickerSheet()" style="padding:1px 6px;font-size:11px;">✖</button>
     </div>
-    <input type="text" id="pickerSearchInput" placeholder="🔍 ရှာဖွေရန်..." oninput="renderPickerSheetList()">
-    <div id="pickerSheetList" class="picker-list"></div>
+    <input type="text" id="pickerSearchInput" placeholder="🔍 ရှာဖွေရန်..." oninput="renderPickerSheetList()" style="padding:6px 9px;font-size:11.5px;">
+    <div id="pickerSheetList" class="picker-list" style="margin-top:5px;padding-bottom:2px;"></div>
   </div>
 </div>
 
@@ -1685,12 +1702,31 @@ let _pickerCtx = null;
 function openPickerSheet(selectId, btnId, titleText, voiceSelectId) {
   _pickerCtx = { selectId, btnId, voiceSelectId };
   const sel = document.getElementById(selectId);
+  const bg = document.getElementById("pickerSheetBg");
+  const card = document.getElementById("pickerPopoverCard");
   document.getElementById("pickerSheetTitle").innerText = titleText || "ရွေးချယ်ပါ";
   const srch = document.getElementById("pickerSearchInput");
   srch.value = "";
   srch.style.display = (sel && sel.options.length > 7) ? "block" : "none";
   renderPickerSheetList();
-  document.getElementById("pickerSheetBg").classList.add("open");
+  bg.classList.add("open");
+
+  const btn = btnId ? document.getElementById(btnId) : null;
+  if (btn && card) {
+    const r = btn.getBoundingClientRect();
+    const cw = card.offsetWidth || 270;
+    const ch = card.offsetHeight || 200;
+    let left = r.left;
+    if (left + cw > window.innerWidth - 12) left = window.innerWidth - cw - 12;
+    if (left < 12) left = 12;
+    let top = r.bottom + 6;
+    if (top + ch > window.innerHeight - 14) {
+      const above = r.top - ch - 6;
+      top = above >= 12 ? above : Math.max(12, window.innerHeight - ch - 14);
+    }
+    card.style.left = Math.round(left) + "px";
+    card.style.top = Math.round(top) + "px";
+  }
 }
 
 function closePickerSheet() {
