@@ -287,11 +287,18 @@
         </div>
       </div>
 
+      <button type="button" class="btn btn-sec" id="vpBtn" onclick="previewVoice()" style="margin-top:8px;padding:8px;font-size:12px;">🔊 ရွေးထားတဲ့ အသံကို စမ်းနားထောင်မည်</button>
+      <audio id="voicePreviewPlayer" style="display:none;width:100%;margin-top:6px;" controls></audio>
+
       <label class="check-row" style="margin-top:8px;">
         <input type="checkbox" id="useCustomAudio">
-        <span>🎤 AI အသံအစား အပြင်ကအသံဖိုင် (MP3/WAV/M4A) သုံးမည်</span>
+        <span>🎤 AI အသံအစား ကိုယ်ပိုင်အသံ (သို့) အပြင်အသံ သုံးမည်</span>
       </label>
-      <input type="file" id="customAudioFile" accept="audio/*" style="width:100%;color:var(--text);" onchange="uploadCustomAudio(this.files[0])">
+      <div class="row2" style="margin-bottom:6px;">
+        <button type="button" class="btn btn-sec" id="recMicBtn" onclick="toggleMicRecord()" style="margin-top:0;padding:8px;font-size:12px;">🔴 အသံစသွင်းမည် (Mic)</button>
+        <button type="button" class="btn btn-sec" onclick="document.getElementById('customAudioFile').click()" style="margin-top:0;padding:8px;font-size:12px;">📁 အသံဖိုင် ရွေးမည်</button>
+      </div>
+      <input type="file" id="customAudioFile" accept="audio/*" style="display:none;" onchange="uploadCustomAudio(this.files[0])">
       <div id="customAudioStatus" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
     </div>
 
@@ -366,8 +373,10 @@
       <div class="box-title">⚙️ API Engine Settings</div>
       <label>🔑 Gemini API Key (Google AI Studio)</label>
       <input type="password" id="geminiKey" placeholder="AIzaSy...">
-      <label>🤖 ChatGPT / OpenAI API Key (Optional)</label>
-      <input type="password" id="openaiKey" placeholder="sk-...">
+      <label>🤖 Free AI / ChatGPT Key (Groq / OpenRouter / OpenAI)</label>
+      <input type="password" id="openaiKey" placeholder="gsk_... (Groq Free) / sk-or-... / sk-...">
+      <label>🎙️ ElevenLabs API Key (Optional - လူသံအစစ်နီးပါး)</label>
+      <input type="password" id="elevenKey" placeholder="xi-api-key (Optional)...">
       <label>🎨 Pollinations API Key (Optional)</label>
       <input type="password" id="polliKey" placeholder="plln_pk_... / sk_...">
       <button class="btn" onclick="saveKeys()">💾 Settings သိမ်းဆည်းမည်</button>
@@ -783,10 +792,74 @@ function syncBlurBoxSize() {
   if (box) { box.style.width = w + "%"; box.style.height = h + "%"; }
 }
 
+
+let mediaRec = null, recChunks = [];
+
+async function previewVoice() {
+  const btn = document.getElementById("vpBtn");
+  const aud = document.getElementById("voicePreviewPlayer");
+  const p = getActiveProj();
+  const sampleText = (p && p.lines && p.lines[0]) ? p.lines[0].slice(0, 140) : "မင်္ဂလာပါ၊ ဒီနေ့တော့ စိတ်ဝင်စားစရာ ဇာတ်ကားကောင်းလေးတစ်ကားကို ပြောပြပေးပါမယ်။";
+  btn.disabled = true;
+  btn.innerText = "⏳ အသံနမူနာ ထုတ်နေပါတယ်...";
+  try {
+    const res = await fetch(API_BASE + "/voice_preview", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        voice: document.getElementById("recapVoice").value,
+        voice_pitch: parseFloat(document.getElementById("voicePitch").value),
+        voice_speed: parseFloat(document.getElementById("voiceSpeed").value),
+        text: sampleText,
+        elevenlabs_key: localStorage.getItem("peno_eleven_key") || ""
+      })
+    });
+    if (!res.ok) throw new Error("Voice Preview Error");
+    const blob = await res.blob();
+    aud.src = URL.createObjectURL(blob);
+    aud.style.display = "block";
+    aud.play().catch(() => {});
+  } catch (e) {
+    document.getElementById("status").innerText = "❌ " + e.message;
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "🔊 ရွေးထားတဲ့ အသံကို စမ်းနားထောင်မည်";
+  }
+}
+
+async function toggleMicRecord() {
+  const btn = document.getElementById("recMicBtn");
+  const st = document.getElementById("customAudioStatus");
+  if (mediaRec && mediaRec.state === "recording") {
+    mediaRec.stop();
+    btn.innerText = "🔴 အသံစသွင်းမည် (Mic)";
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+    mediaRec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(recChunks, { type: "audio/webm" });
+      const file = new File([blob], "recorded_voice.webm", { type: "audio/webm" });
+      document.getElementById("useCustomAudio").checked = true;
+      await uploadCustomAudio(file);
+    };
+    mediaRec.start();
+    btn.innerText = "⏹️ အသံသွင်းတာ ရပ်မည်";
+    st.innerText = "🎙️ ကိုယ်ပိုင်အသံ သွင်းနေပါတယ်... (ပြီးရင် ရပ်မည် နှိပ်ပါ)";
+  } catch (e) {
+    st.innerText = "❌ Mic ခွင့်ပြုချက် မရပါ (သို့) ဖိုင်ရွေးသုံးပါ: " + e.message;
+  }
+}
+
 window.onload = () => {
   document.getElementById("geminiKey").value = localStorage.getItem("peno_gemini_key") || "";
   document.getElementById("openaiKey").value = localStorage.getItem("peno_openai_key") || "";
   document.getElementById("polliKey").value = localStorage.getItem("peno_polli_key") || "";
+  document.getElementById("elevenKey").value = localStorage.getItem("peno_eleven_key") || "";
   if (localStorage.getItem("peno_theme") === "light") {
     document.body.classList.add("light");
     document.getElementById("themeBtn").innerText = "🌙";
@@ -823,6 +896,7 @@ function saveKeys() {
   localStorage.setItem("peno_gemini_key", document.getElementById("geminiKey").value.trim());
   localStorage.setItem("peno_openai_key", document.getElementById("openaiKey").value.trim());
   localStorage.setItem("peno_polli_key", document.getElementById("polliKey").value.trim());
+  localStorage.setItem("peno_eleven_key", document.getElementById("elevenKey").value.trim());
   document.getElementById("status").innerText = "✅ Settings သိမ်းပြီးပါပြီ!";
 }
 
@@ -1348,6 +1422,7 @@ async function exportProject() {
         voice: document.getElementById("recapVoice").value,
         voice_pitch: parseFloat(document.getElementById("voicePitch").value),
         voice_speed: parseFloat(document.getElementById("voiceSpeed").value),
+        elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
         use_custom_audio: useCustom,
         aspect_ratio: document.getElementById("recapAspect").value,
         quality: document.getElementById("apkQuality")?.value || "720p",
