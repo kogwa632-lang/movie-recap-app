@@ -2,210 +2,159 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>PENO AI STUDIO PRO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Serif+Myanmar:wght@400;700&family=Padauk:wght@400;700&family=Tharlon&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Serif+Myanmar:wght@400;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #070b14;
-    --bg-glass: rgba(7, 11, 20, 0.90);
-    --card: #0f172a;
-    --card-glass: rgba(15, 23, 42, 0.95);
-    --border: #1e293b;
+    --bg: #0b0d12;
+    --card: #151922;
+    --border: #252b38;
     --text: #f1f5f9;
     --muted: #94a3b8;
-    --input-bg: #162033;
-    --accent: #3b82f6;
-    --accent-strong: #2563eb;
-    --accent-cyan: #38bdf8;
-    --accent-soft: rgba(59, 130, 246, 0.16);
+    --input-bg: #1c212c;
+    --accent: #f97316;
+    --accent-soft: rgba(249, 115, 22, 0.16);
   }
   body.light {
-    --bg: #eff6ff;
-    --bg-glass: rgba(239, 246, 255, 0.92);
+    --bg: #f1f5f9;
     --card: #ffffff;
-    --card-glass: rgba(255, 255, 255, 0.95);
     --border: #cbd5e1;
     --text: #0f172a;
     --muted: #475569;
     --input-bg: #f8fafc;
-    --accent: #2563eb;
-    --accent-strong: #1d4ed8;
-    --accent-soft: rgba(37, 99, 235, 0.12);
   }
-  * { box-sizing: border-box; font-family: 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: calc(80px + env(safe-area-inset-bottom)); font-size: 12px; }
-
-  /* Startup Branded Splash Screen */
-  #splashScreen {
-    position: fixed; inset: 0; z-index: 9999;
-    background: radial-gradient(circle at 50% 35%, #172554 0%, #070b14 75%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: opacity 0.45s ease, visibility 0.45s ease;
-  }
-  #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-  .splash-logo {
-    width: 78px; height: 78px; border-radius: 22px;
-    background: linear-gradient(135deg, #38bdf8, #2563eb);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 10px 35px rgba(59, 130, 246, 0.55);
-    animation: splashPulse 1.5s ease-in-out infinite;
-  }
-  @keyframes splashPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 10px 35px rgba(59, 130, 246, 0.5); }
-    50% { transform: scale(1.05); box-shadow: 0 14px 45px rgba(56, 189, 248, 0.75); }
-  }
-  .splash-title { margin-top: 16px; font-size: 18px; font-weight: 800; letter-spacing: 0.8px; color: #fff; }
-  .splash-sub { margin-top: 4px; font-size: 11px; color: #93c5fd; }
-  .splash-bar-wrap {
-    width: 150px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.12);
-    overflow: hidden; margin-top: 18px;
-  }
-  .splash-bar {
-    width: 45%; height: 100%; border-radius: 99px;
-    background: linear-gradient(90deg, #38bdf8, #60a5fa);
-    animation: splashSlide 1.1s ease-in-out infinite;
-  }
-  @keyframes splashSlide {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(250%); }
-  }
-
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 86px; }
   .topbar {
-    position: sticky; top: 0; z-index: 20; background: var(--bg-glass);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 20; background: var(--bg);
     display: flex; justify-content: space-between; align-items: center;
-    padding: 9px 12px; border-bottom: 1px solid var(--border);
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
   }
-  .brand-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
   .logo-box {
-    width: 32px; height: 32px; border-radius: 10px;
-    background: linear-gradient(135deg, #38bdf8, #2563eb);
-    display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: #fff; flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    width: 34px; height: 34px; border-radius: 10px; background: var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff;
   }
-  .brand-title { font-size: 13px; font-weight: 800; color: var(--accent-cyan); line-height: 1.1; white-space: nowrap; }
-  .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .brand-title { font-size: 15px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
   .srv-pill {
     font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 99px;
     background: var(--card); border: 1px solid var(--border); color: var(--muted);
     cursor: pointer; white-space: nowrap;
   }
   .icon-btn {
-    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 13px; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 15px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
-  .container { max-width: 500px; margin: 0 auto; padding: 10px 12px; }
-  .link-bar { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .container { max-width: 500px; margin: 0 auto; padding: 12px 14px; }
+  .banner {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #0ea5e9);
+    border-radius: 16px; padding: 14px; margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; gap: 12px;
+  }
+  .banner-icon {
+    width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  .banner-text h3 { margin: 0 0 3px; font-size: 14px; color: #fff; }
+  .banner-text p { margin: 0; font-size: 11px; color: #cbd5e1; }
+  .link-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
   .link-bar input {
     flex: 1; background: var(--input-bg); border: 1px solid var(--border);
-    color: var(--text); border-radius: 99px; padding: 9px 13px; font-size: 12px; outline: none;
+    color: var(--text); border-radius: 99px; padding: 11px 16px; font-size: 14px; outline: none;
   }
-  .link-bar input:focus { border-color: var(--accent); }
   .circle-btn {
-    width: 38px; height: 38px; border-radius: 50%; border: none;
-    background: linear-gradient(135deg, var(--accent), var(--accent-strong)); color: #fff; font-size: 15px; cursor: pointer; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 50%; border: none;
+    background: var(--accent); color: #fff; font-size: 18px; cursor: pointer; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
   }
-  .circle-btn.alt { background: var(--card); border: 1px solid var(--border); color: var(--accent-cyan); }
+  .circle-btn.alt { background: var(--card); border: 1px solid var(--border); color: var(--accent); }
   .panel { display: none; }
   .panel.active { display: block; }
   .vid-card {
-    background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px;
-    padding: 8px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer;
   }
   .vid-card.selected { border-color: var(--accent); background: var(--accent-soft); }
   .vid-thumb {
-    width: 52px; height: 40px; border-radius: 8px; background: #000; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center; font-size: 17px; color: var(--accent-cyan);
+    width: 66px; height: 48px; border-radius: 10px; background: #000; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--accent);
   }
   .vid-meta { flex: 1; min-width: 0; }
-  .vid-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
-  .badges { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
-  .badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--card); color: var(--muted); font-weight: 700; }
-  .badge.cc { background: rgba(59, 130, 246, 0.22); color: #60a5fa; }
-  .del-btn { background: transparent; border: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 5px; border-radius: 8px; }
+  .vid-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--input-bg); color: var(--muted); font-weight: 700; }
+  .badge.cc { background: rgba(249,115,22,0.2); color: #fb923c; }
+  .del-btn { background: transparent; border: none; color: var(--muted); font-size: 17px; cursor: pointer; padding: 6px; }
   .box {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px;
   }
-  .box-title { font-size: 12px; font-weight: 800; color: var(--accent-cyan); margin-bottom: 7px; }
-  .chip-row { display: flex; gap: 6px; overflow-x: auto; padding: 3px 0 5px; scrollbar-width: none; }
+  .box-title { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+  .chip-row { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 6px; scrollbar-width: none; }
   .chip-row::-webkit-scrollbar { display: none; }
   .chip {
     flex: 0 0 auto; border: 1px solid var(--border); background: var(--input-bg); color: var(--text);
-    border-radius: 99px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    border-radius: 99px; padding: 6px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
-  .chip:active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-cyan); }
-  label { display: block; font-size: 10.5px; color: var(--muted); margin: 5px 0 3px; font-weight: 700; }
+  .chip:active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  label { display: block; font-size: 11px; color: var(--muted); margin: 6px 0 3px; font-weight: 700; }
   select, input[type="text"], input[type="number"], input[type="password"], textarea {
     width: 100%; background: var(--input-bg); color: var(--text);
-    border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; font-size: 12px; outline: none;
+    border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none;
   }
-  select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
   input[type="range"] { width: 100%; accent-color: var(--accent); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  textarea { min-height: 60px; resize: vertical; font-size: 12px; }
+  textarea { min-height: 70px; resize: vertical; }
   .btn {
-    width: 100%; margin-top: 10px; padding: 10px; border: none; border-radius: 10px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-strong)); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
+    width: 100%; margin-top: 12px; padding: 10px; border: none; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
   }
-  .btn:active { transform: scale(0.99); }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-sec { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); }
-  .picker-trigger {
-    width: 100%; background: var(--input-bg); color: var(--text);
-    border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px;
-    font-size: 12px; font-weight: 600; text-align: left; cursor: pointer;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
-  .picker-trigger span.lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .check-row {
-    display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .check-row input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
-  .line-item { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 6px; }
+  .check-row input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  .line-item { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
   .line-num {
-    width: 24px; height: 24px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-cyan);
-    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 5px;
+    width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+    font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 6px;
   }
   .progress-wrap {
-    width: 100%; height: 7px; background: var(--input-bg); border-radius: 99px;
-    overflow: hidden; margin-top: 8px; display: none; border: 1px solid var(--border);
+    width: 100%; height: 8px; background: var(--input-bg); border-radius: 99px;
+    overflow: hidden; margin-top: 10px; display: none; border: 1px solid var(--border);
   }
   .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s; }
-  .status { margin-top: 8px; font-size: 11.5px; text-align: center; color: var(--muted); white-space: pre-line; }
-  .result { margin-top: 10px; display: none; }
+  .status { margin-top: 10px; font-size: 13px; text-align: center; color: var(--muted); white-space: pre-line; }
+  .result { margin-top: 12px; display: none; }
   video { width: 100%; border-radius: 12px; background: #000; }
   .dl-btn {
     display: block; text-align: center; text-decoration: none; margin-top: 10px;
-    padding: 10px; border-radius: 10px; background: #16a34a; color: #fff; font-weight: 700; font-size: 12px;
+    padding: 12px; border-radius: 12px; background: #16a34a; color: #fff; font-weight: 700; font-size: 13px;
   }
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-    background: var(--card-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(5, 1fr);
-    padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); gap: 4px;
+    background: var(--card); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 4px;
   }
   .nav-item {
     border: none; background: transparent; color: var(--muted);
     display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 5px 4px; border-radius: 12px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    padding: 6px 2px; border-radius: 14px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
-  .nav-item span.ico { font-size: 17px; }
-  .nav-item.active { background: var(--accent-soft); color: var(--accent-cyan); }
+  .nav-item span.ico { font-size: 18px; }
+  .nav-item.active { background: var(--text); color: var(--bg); }
 
-  .cc-tabs { display:flex; gap:6px; overflow-x:auto; padding:6px 0; margin:5px 0 8px; scrollbar-width:none; }
+  .cc-tabs { display:flex; gap:6px; overflow-x:auto; padding:8px 0; margin:6px 0 10px; scrollbar-width:none; }
   .cc-tabs::-webkit-scrollbar { display:none; }
-  .cc-tab { flex:0 0 auto; padding:7px 10px; border-radius:10px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); font-size:10.5px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
-  .cc-tab.active { background:linear-gradient(135deg, rgba(59,130,246,0.28), rgba(56,189,248,0.18)); border-color:var(--accent); color:var(--accent-cyan); }
-  .cc-pane { display:none; padding:9px; background:rgba(0,0,0,0.18); border-radius:12px; border:1px solid var(--border); }
+  .cc-tab { flex:0 0 auto; padding:8px 11px; border-radius:10px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); font-size:11px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .cc-tab.active { background:linear-gradient(135deg, rgba(249,115,22,0.25), rgba(56,189,248,0.18)); border-color:var(--accent); color:var(--accent); }
+  .cc-pane { display:none; padding:10px; background:rgba(0,0,0,0.18); border-radius:12px; border:1px solid var(--border); }
   .cc-pane.active { display:block; }
-  .cc-timeline { background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; padding:7px 9px; margin-top:6px; }
+  .cc-timeline { background:rgba(255,255,255,0.06); border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-top:8px; }
 
   .editor-overlay {
     position: fixed; inset: 0; z-index: 60; background: var(--bg);
@@ -217,7 +166,7 @@
     padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--border); flex-shrink: 0;
   }
   .editor-stage {
-    height: 44vh; min-height: 220px; background: #04070f; flex-shrink: 0;
+    height: 44vh; min-height: 220px; background: #05070b; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center; padding: 8px; position: relative; overflow: hidden;
   }
   .editor-controls {
@@ -230,202 +179,22 @@
   .modal-bg.open { display: flex; }
   .modal-card {
     width: 100%; max-width: 440px; max-height: 85vh; overflow-y: auto;
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
   }
-
-  /* Compact Bottom Sheet Picker (for Language, Voice, Fonts, etc.) */
-  /* Anchored Floating Popover Menu (opens right next to the tapped button) */
-  .popover-bg {
-    position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.22);
-    display: none;
-  }
-  .popover-bg.open { display: block; }
-  .popover-card {
-    position: fixed; width: min(295px, calc(100vw - 24px)); max-height: 290px;
-    background: var(--card); border: 1.5px solid var(--accent);
-    border-radius: 14px; padding: 9px 10px;
-    display: flex; flex-direction: column;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.68);
-    animation: popScale 0.13s ease-out;
-  }
-  @keyframes popScale {
-    0% { opacity: 0; transform: scale(0.94); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-  .sheet-bg {
-    position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.68);
-    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-    display: none; align-items: flex-end; justify-content: center;
-  }
-  .sheet-bg.open { display: flex; }
-  .sheet-card {
-    width: 100%; max-width: 500px; max-height: 70vh;
-    background: var(--card); border-top: 1px solid var(--border);
-    border-radius: 22px 22px 0 0; padding: 10px 14px calc(16px + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column;
-    box-shadow: 0 -10px 35px rgba(0,0,0,0.55);
-  }
-  .sheet-handle {
-    width: 38px; height: 4px; border-radius: 99px;
-    background: var(--muted); opacity: 0.45; margin: 0 auto 10px; flex-shrink: 0;
-  }
-  .picker-list {
-    overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
-    margin-top: 8px; padding-bottom: 8px;
-  }
-  .picker-opt {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border);
-    background: var(--input-bg); color: var(--text); font-size: 12px; font-weight: 600;
-    cursor: pointer; text-align: left;
-  }
-  .picker-opt.active {
-    border-color: var(--accent); background: var(--accent-soft); color: var(--accent-cyan);
-  }
-  .picker-radio {
-    width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--muted);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .picker-opt.active .picker-radio { border-color: var(--accent-cyan); }
-  .picker-opt.active .picker-radio::after {
-    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cyan);
-  }
-
-  /* Center Floating Mini Popup Box (for errors & missing items right where user is looking) */
-  .alert-pop-bg {
-    position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.58);
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-    display: none; align-items: center; justify-content: center; padding: 18px;
-  }
-  .alert-pop-bg.open { display: flex; }
-  .alert-pop-card {
-    width: 100%; max-width: 320px; background: var(--card);
-    border: 1px solid var(--accent); border-radius: 16px; padding: 14px;
-    box-shadow: 0 14px 40px rgba(0,0,0,0.6); text-align: center;
-  }
-  .alert-pop-icon { font-size: 26px; margin-bottom: 6px; }
-  .alert-pop-title { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 5px; }
-  .alert-pop-msg { font-size: 11.5px; color: var(--muted); line-height: 1.45; white-space: pre-line; margin-bottom: 12px; }
 
   button, .btn, .circle-btn, .tab, .chip, .nav-btn, .box-title { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   #status:empty, #uploadStatus:empty { display: none; }
 
   .toast-pop {
-    position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
-    background: var(--accent-strong); color: #fff; padding: 8px 16px; border-radius: 99px;
-    font-size: 11.5px; font-weight: 700; z-index: 999; display: none;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.45); white-space: nowrap; max-width: 90vw;
-    overflow: hidden; text-overflow: ellipsis;
-  }
-
-  /* Horizontal Branded Splash (matching reference) */
-  .splash-row { display: flex; align-items: center; gap: 14px; }
-  .splash-text-col { display: flex; flex-direction: column; text-align: left; }
-  .splash-title { margin-top: 0; font-size: 20px; font-weight: 900; letter-spacing: 0.8px; color: #38bdf8; line-height: 1.1; }
-  .splash-sub { margin-top: 4px; font-size: 11px; color: #94a3b8; }
-
-  /* Pro Voice Library Bottom Sheet */
-  .voice-sec-hdr { font-size: 11px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .voice-card {
-    display: flex; align-items: center; gap: 10px; padding: 9px 10px;
-    border-radius: 14px; border: 1.5px solid var(--border); background: var(--input-bg);
-    cursor: pointer; transition: border-color 0.15s, background 0.15s;
-  }
-  .voice-card.active { border-color: var(--accent); background: var(--accent-soft); }
-  .voice-orb {
-    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; position: relative;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: inset -4px -4px 10px rgba(0,0,0,0.45), inset 4px 4px 10px rgba(255,255,255,0.28);
-  }
-  .orb-blue { background: radial-gradient(circle at 30% 30%, #7dd3fc, #2563eb 70%, #1e3a8a); }
-  .orb-cyan { background: radial-gradient(circle at 30% 30%, #67e8f9, #0284c7 70%, #0c4a6e); }
-  .orb-indigo { background: radial-gradient(circle at 30% 30%, #a5b4fc, #4f46e5 70%, #312e81); }
-  .orb-teal { background: radial-gradient(circle at 30% 30%, #5eead4, #0d9488 70%, #134e4a); }
-  .orb-mic {
-    position: absolute; top: -2px; left: -2px; width: 15px; height: 15px; border-radius: 50%;
-    background: #0f172a; border: 1px solid var(--accent-cyan); font-size: 8px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .orb-chk {
-    position: absolute; bottom: -2px; right: -2px; width: 15px; height: 15px; border-radius: 50%;
-    background: var(--accent); color: #fff; font-size: 9px; font-weight: 800;
-    display: none; align-items: center; justify-content: center; border: 1.5px solid #0f172a;
-  }
-  .voice-card.active .orb-chk { display: flex; }
-  .voice-info { flex: 1; min-width: 0; }
-  .voice-name { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
-  .voice-wave { display: flex; align-items: center; gap: 2px; height: 12px; opacity: 0.45; }
-  .voice-card.active .voice-wave { opacity: 0.85; }
-  .voice-wave span { width: 2px; border-radius: 2px; background: var(--accent-cyan); display: block; }
-  .v-act-btn {
-    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 11px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .v-act-btn.play { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-cyan); }
-  .voice-card.playing {
-    border-color: var(--accent-cyan);
-    background: rgba(37, 99, 235, 0.18);
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
-  }
-  .voice-card.playing .voice-wave { opacity: 1; }
-  .voice-card.playing .voice-wave span {
-    background: var(--accent-cyan);
-    animation: waveDance 0.65s ease-in-out infinite alternate;
-  }
-  .voice-card.playing .voice-wave span:nth-child(2n) { animation-duration: 0.48s; animation-delay: 0.12s; }
-  .voice-card.playing .voice-wave span:nth-child(3n) { animation-duration: 0.72s; animation-delay: 0.24s; }
-  .voice-card.playing .voice-wave span:nth-child(4n) { animation-duration: 0.55s; animation-delay: 0.08s; }
-  @keyframes waveDance {
-    0% { transform: scaleY(0.35); opacity: 0.65; }
-    100% { transform: scaleY(1.35); opacity: 1; }
-  }
-  .v-act-btn.play.is-playing {
-    background: var(--accent); border-color: var(--accent-cyan); color: #fff;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
-  }
-  .v-act-btn.play.is-loading {
-    opacity: 0.85; animation: pulseBtn 0.8s ease-in-out infinite alternate;
-  }
-  @keyframes pulseBtn {
-    0% { transform: scale(0.94); }
-    100% { transform: scale(1.06); }
-  }
-  .key-link-row {
-    display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; font-size: 10.5px;
-  }
-  .key-link-row a {
-    color: var(--accent-cyan); text-decoration: none; font-weight: 600; opacity: 0.9;
-  }
-  .key-link-row a:hover { text-decoration: underline; opacity: 1; }
-  .live-chip-grid {
-    display: flex; flex-wrap: wrap; gap: 6px; padding: 3px 0 6px;
-  }
-  .new-voice-pill {
-    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-cyan);
-    border-radius: 99px; padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+    position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+    background: #16a34a; color: #fff; padding: 10px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; z-index: 999; display: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4); white-space: nowrap;
   }
 
 </style>
 </head>
 <body>
-
-<!-- BRANDED STARTUP SPLASH / LOADING SCREEN -->
-<div id="splashScreen">
-  <div class="splash-row">
-    <div class="splash-logo" style="width:62px;height:62px;border-radius:18px;">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
-        <path d="M8 5.5v13l11-6.5-11-6.5z" fill="#ffffff"/>
-        <circle cx="19" cy="5" r="2.2" fill="#bae6fd"/>
-      </svg>
-    </div>
-    <div class="splash-text-col">
-      <div class="splash-title">PENO AI<br>STUDIO PRO</div>
-      <div class="splash-sub">Loading Studio...</div>
-    </div>
-  </div>
-  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
-</div>
 
 <div class="topbar">
   <div class="brand-wrap" onclick="openApkSettings()" style="cursor:pointer;" title="APK Settings">
@@ -437,14 +206,15 @@
     <button class="icon-btn" onclick="openMyMovies()" title="My Movies">🎞️</button>
     <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
     <button class="icon-btn" onclick="openApkSettings()" title="APK Settings">📱</button>
-    <button class="icon-btn" onclick="switchNav('help')" title="Help">❓</button>
+    <button class="icon-btn" onclick="switchNav('engine')" title="API Keys">⚙️</button>
   </div>
 </div>
 
 <div class="container">
 
-  <div class="status" id="status" style="margin:0 0 8px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);"></div>
-  <div id="adBannerWrap" style="display:flex;justify-content:center;align-items:center;margin:0 auto 8px;height:52px;max-height:52px;overflow:hidden;border-radius:10px;">
+
+  <div class="status" id="status" style="margin:0 0 10px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);empty-cells:hide;"></div>
+  <div id="adBannerWrap" style="display:flex;justify-content:center;align-items:center;margin:0 auto 10px;height:52px;max-height:52px;overflow:hidden;border-radius:10px;">
     <script>
       atOptions = {
         'key' : 'da325079e5412a7a4b9cb66c9b87eb76',
@@ -460,25 +230,25 @@
   <!-- TAB 1: ALL-IN-ONE RECAP -->
   <div id="panel-recap" class="panel active">
     <div class="box">
-      <div class="box-title">၁။ ဗီဒီယို</div>
+      <div class="box-title">၁။ ဗီဒီယို ထည့်ရန် (10GB အထိ)</div>
       <div class="link-bar">
-        <input type="text" id="urlInput" placeholder="Paste link (TikTok / YT / FB / RedNote)">
+        <input type="text" id="urlInput" placeholder="Paste a link (TikTok / YT / FB / RedNote)">
         <button class="circle-btn" onclick="importFromUrl()" title="Download Link">⬇️</button>
         <button class="circle-btn alt" onclick="openVideoBrowser()" title="Search Video">🔍</button>
         <button class="circle-btn alt" onclick="document.getElementById('fileInput').click()" title="Pick Video">📁</button>
         <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="uploadLocalFile(this.files[0])">
       </div>
       <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
-      <div class="status" id="uploadStatus" style="margin-top:6px;font-size:11px;"></div>
+      <div class="status" id="uploadStatus" style="margin-top:8px;font-size:12px;"></div>
       <div id="projectList"></div>
     </div>
 
     <div class="box">
-      <div class="box-title">၂။ ဘာသာစကား &amp; အသံ</div>
+      <div class="box-title">၂။ ဘာသာစကား၊ Transcript (Manual) &amp; အသံ</div>
       <div class="row2">
         <div>
           <label>🌐 ဘာသာစကား (Language)</label>
-          <select id="recapLang" style="display:none;" onchange="syncVoiceToLang('recapLang','recapVoice');saveAppState()">
+          <select id="recapLang" onchange="syncVoiceToLang('recapLang','recapVoice')">
             <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
             <option value="en">🇬🇧 English</option>
             <option value="th">🇹🇭 ไทย (Thai)</option>
@@ -502,45 +272,42 @@
             <option value="it">🇮🇹 Italiano (Italian)</option>
             <option value="tr">🇹🇷 Türkçe (Turkish)</option>
           </select>
-          <button type="button" class="picker-trigger" id="recapLangBtn" onclick="openPickerSheet('recapLang','recapLangBtn','🌐 ဘာသာစကား ရွေးချယ်ပါ','recapVoice')">
-            <span class="lbl">🇲🇲 မြန်မာ (Burmese)</span><span>▾</span>
-          </button>
         </div>
         <div>
           <label>🤖 AI ရွေးချယ်ရန်</label>
-          <select id="recapProvider" onchange="saveAppState()">
+          <select id="recapProvider">
             <option value="gemini">Gemini 3.5 Flash</option>
-            <option value="openai">ChatGPT / Groq</option>
+            <option value="openai">ChatGPT (GPT-4o-mini)</option>
           </select>
         </div>
       </div>
 
       <label>Recap ပုံစံ</label>
-      <select id="recapMode" onchange="saveAppState()">
+      <select id="recapMode">
         <option value="recap">🎬 ဇာတ်လမ်း Recap (သဘာဝကျကျ ပြောမည်)</option>
         <option value="dub">🗣️ ဗီဒီယိုအတိုင်း Dubbing ပြောမည်</option>
       </select>
 
-      <button class="btn btn-sec" id="transBtn" onclick="extractTranscript()">📜 Transcript ယူမည်</button>
+      <button class="btn btn-sec" id="transBtn" onclick="extractTranscript()">📜 Transcript ထုတ်ပြီး ChatGPT/Gemini Prompt ယူမည်</button>
 
-      <div id="manualPromptBox" style="display:none;margin-top:8px;">
-        <label>📋 Prompt (Copy)</label>
-        <textarea id="manualPromptText" readonly style="min-height:80px;font-size:11.5px;"></textarea>
+      <div id="manualPromptBox" style="display:none;margin-top:10px;">
+        <label>📋 ChatGPT / Gemini မှာ သွားထုတ်ရန် Prompt (Copy ယူပါ)</label>
+        <textarea id="manualPromptText" readonly style="min-height:90px;font-size:12px;"></textarea>
         <button class="btn btn-sec" id="copyPromptBtn" onclick="copyManualPrompt()">📋 Copy Prompt</button>
       </div>
 
-      <label>📝 Script စာသား (Optional)</label>
-      <textarea id="scriptTextInput" oninput="saveAppState()" placeholder="စာသား Paste ချပါ (သို့) ဗလာထားပါ"></textarea>
+      <label>📝 စာသားမှ Recap ထုတ်ရန် (ChatGPT / Gemini မှ ရလာတဲ့ စာသား Paste ချပါ)</label>
+      <textarea id="scriptTextInput" placeholder="Manual ထုတ်ထားတဲ့ စာသား Paste ချပါ (ဗလာထားရင် AI က ဗီဒီယိုကြည့်ပြီး Auto ရေးပေးမည်)..."></textarea>
 
-      <button class="btn" id="analyzeBtn" onclick="analyzeProject()">🤖 AI စာသားထုတ်မည်</button>
+      <button class="btn" id="analyzeBtn" onclick="analyzeProject()">🤖 AI ဖြင့် စာသား (Lines) ထုတ်မည်</button>
 
-      <div id="linesEditorBox" style="display:none;margin-top:10px;">
+      <div id="linesEditorBox" style="display:none;margin-top:12px;">
         <label>စာသားများ စစ်ဆေး/ပြင်ဆင်ရန်</label>
         <div id="linesContainer"></div>
       </div>
 
-      <label>🎙️ အသံ (Voice)</label>
-      <select id="recapVoice" style="display:none;" onchange="saveAppState()">
+      <label>🎙️ အသံရွေးချယ်ရန် (နူးညံ့အသက်ပါသော လူ့အသံ)</label>
+      <select id="recapVoice">
         <option value="nilar_soft">🌸 နီလာ (နူးညံ့သံ)</option>
         <option value="thiha_soft">🎙️ သီဟ (တည်ငြိမ်သံ)</option>
         <option value="nilar_normal">👩 နီလာ (ပုံမှန်သံ)</option>
@@ -559,6 +326,7 @@
         <option value="ja_male">🇯🇵 Japanese Male</option>
         <option value="ko_female">🇰🇷 Korean Female</option>
         <option value="ko_male">🇰🇷 Korean Male</option>
+      
         <option value="ms-MY-YasminNeural">🇲🇾 Malay Female</option>
         <option value="ms-MY-OsmanNeural">🇲🇾 Malay Male</option>
         <option value="id-ID-GadisNeural">🇮🇩 Indonesian Female</option>
@@ -580,77 +348,78 @@
         <option value="it-IT-ElsaNeural">🇮🇹 Italian Female</option>
         <option value="tr-TR-EmelNeural">🇹🇷 Turkish Female</option>
       </select>
-      <button type="button" class="picker-trigger" id="recapVoiceBtn" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn')">
-        <span class="lbl">🌸 နီလာ (နူးညံ့သံ)</span><span>▾</span>
-      </button>
 
       <div class="row2">
         <div>
           <label>🎚️ Pitch: <span id="pitchVal">1.00x</span></label>
-          <input type="range" id="voicePitch" min="0.80" max="1.25" step="0.05" value="1.00" oninput="document.getElementById('pitchVal').innerText=this.value+'x';saveAppState()">
+          <input type="range" id="voicePitch" min="0.80" max="1.25" step="0.05" value="1.00" oninput="document.getElementById('pitchVal').innerText=this.value+'x'">
         </div>
         <div>
           <label>⚡ Speed: <span id="vSpeedVal">1.00x</span></label>
-          <input type="range" id="voiceSpeed" min="0.85" max="1.35" step="0.05" value="1.00" oninput="document.getElementById('vSpeedVal').innerText=this.value+'x';saveAppState()">
+          <input type="range" id="voiceSpeed" min="0.85" max="1.35" step="0.05" value="1.00" oninput="document.getElementById('vSpeedVal').innerText=this.value+'x'">
         </div>
       </div>
 
-      <button type="button" class="btn btn-sec" id="vpBtn" onclick="previewVoice()" style="margin-top:8px;padding:8px;font-size:11.5px;">🔊 အသံစမ်းမည်</button>
+      <button type="button" class="btn btn-sec" id="vpBtn" onclick="previewVoice()" style="margin-top:8px;padding:8px;font-size:12px;">🔊 ရွေးထားတဲ့ အသံကို စမ်းနားထောင်မည်</button>
       <audio id="voicePreviewPlayer" style="display:none;width:100%;margin-top:6px;" controls></audio>
 
-      <label class="check-row" style="margin-top:7px;">
-        <input type="checkbox" id="useCustomAudio" onchange="saveAppState()">
-        <span>🎤 ကိုယ်ပိုင်အသံ သုံးမည်</span>
+      <label class="check-row" style="margin-top:8px;">
+        <input type="checkbox" id="useCustomAudio" onchange="if(this.checked){const vc=document.getElementById('useVoiceClone');if(vc)vc.checked=false;}">
+        <span>🎤 AI အသံအစား ကိုယ်ပိုင်အသံ (သို့) အပြင်အသံ သုံးမည်</span>
       </label>
-      <label class="check-row">
-        <input type="checkbox" id="alwaysMyVoice" onchange="toggleAlwaysMyVoice(this.checked)">
-        <span>🔒 ကိုယ်ပိုင်အသံ အမြဲသုံးမည်</span>
-      </label>
-      <div class="row2" style="margin-bottom:4px;">
-        <button type="button" class="btn btn-sec" id="recMicBtn" onclick="toggleMicRecord()" style="margin-top:0;padding:8px;font-size:11.5px;">🔴 အသံသွင်း</button>
-        <button type="button" class="btn btn-sec" onclick="document.getElementById('customAudioFile').click()" style="margin-top:0;padding:8px;font-size:11.5px;">📁 ဖိုင်ရွေး</button>
+      <div class="row2" style="margin-bottom:6px;">
+        <button type="button" class="btn btn-sec" id="recMicBtn" onclick="toggleMicRecord()" style="margin-top:0;padding:8px;font-size:12px;">🔴 အသံစသွင်းမည် (Mic)</button>
+        <button type="button" class="btn btn-sec" onclick="document.getElementById('customAudioFile').click()" style="margin-top:0;padding:8px;font-size:12px;">📁 အသံဖိုင် ရွေးမည်</button>
       </div>
       <input type="file" id="customAudioFile" accept="audio/*" style="display:none;" onchange="uploadCustomAudio(this.files[0])">
-      <div id="savedVoiceBar" style="display:none;margin-top:5px;padding:7px 9px;border-radius:9px;background:var(--accent-soft);border:1px solid var(--accent);font-size:11px;align-items:center;justify-content:space-between;gap:6px;">
-        <span id="savedVoiceLabel" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-weight:700;color:var(--accent-cyan);"></span>
-        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:10.5px;" onclick="playSavedCustomVoice()">▶️</button>
-        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:10.5px;color:#ef4444;" onclick="clearSavedCustomVoice()">🗑️</button>
+      <div id="customAudioStatus" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+      <div style="margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--border);background:rgba(124,58,237,0.06);">
+        <label class="check-row" style="margin-top:0;">
+          <input type="checkbox" id="useVoiceClone" onchange="if(this.checked){document.getElementById('useCustomAudio').checked=false;}">
+          <span>🧬 ကိုယ်ပိုင်အသံနမူနာ (Sample) ဖြင့် AI စကားပြောမည်</span>
+        </label>
+        <div class="row2" style="margin-bottom:6px;">
+          <button type="button" class="btn btn-sec" id="recCloneBtn" onclick="toggleCloneMicRecord()" style="margin-top:0;padding:8px;font-size:12px;">🔴 နမူနာသွင်းမည် (5–30s)</button>
+          <button type="button" class="btn btn-sec" onclick="document.getElementById('voiceSampleFile').click()" style="margin-top:0;padding:8px;font-size:12px;">📁 အသံနမူနာဖိုင် ရွေးမည်</button>
+        </div>
+        <input type="file" id="voiceSampleFile" accept="audio/*" style="display:none;" onchange="uploadVoiceSample(this.files[0])">
+        <div id="voiceSampleStatus" style="font-size:11px;color:var(--muted);margin-top:4px;">💡 ElevenLabs API Key ကို ⚙️ Engine ထဲ ထည့်ထားပါက သင့်အသံနမူနာအတိုင်း AI က Recap ပြောပေးပါမည်။</div>
       </div>
-      <audio id="savedVoicePlayer" style="display:none;width:100%;margin-top:5px;" controls></audio>
-      <div id="customAudioStatus" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
     </div>
 
     <div class="box">
-      <div class="box-title">၃။ Edit &amp; Export</div>
+      <div class="box-title">၃။ Pro Video Editing &amp; Export</div>
       <div class="chip-row">
         <button type="button" class="chip" onclick="applyQuickPreset('tiktok')">🔥 TikTok Viral</button>
         <button type="button" class="chip" onclick="applyQuickPreset('cinema')">🎬 Cinema Recap</button>
         <button type="button" class="chip" onclick="applyQuickPreset('maxcopy')">🛡️ Max Anti-Copy</button>
       </div>
-      
-      <button class="btn btn-sec" type="button" onclick="openEditorForActive()" style="margin-top:0;">✂️ Pro Editor</button>
-      <div id="exportInlineStatus" style="display:none;margin:8px 0 6px;padding:7px 10px;border-radius:10px;background:rgba(37,99,235,0.14);border:1px solid var(--accent);font-size:11.5px;color:var(--accent-cyan);text-align:center;font-weight:600;"></div>
-      <button class="btn" id="exportBtn" onclick="exportProject()">🎥 Export ထုတ်မည်</button>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">အပေါ်က ဗီဒီယိုကို နှိပ်ပြီး (သို့မဟုတ် အောက်က ခလုတ်ကို နှိပ်ပြီး) CapCut လို စာမျက်နှာအပြည့် Edit လုပ်နိုင်ပါတယ်။</div>
+      <button class="btn btn-sec" type="button" onclick="openEditorForActive()" style="margin-top:0;">✂️ Pro Video Editor ထဲဝင်ပြီး Edit မည်</button>
+      <button class="btn" id="exportBtn" onclick="exportProject()">🎥 Pro Video Export ထုတ်မည်</button>
     </div>
   </div>
 
+  
   <!-- TAB 1B: VIDEO TRANSLATOR (SUBTITLES + ORIGINAL AUDIO) -->
   <div id="panel-translate" class="panel">
     <div class="box">
-      <div class="box-title">🌐 ဗီဒီယို ဘာသာပြန်</div>
-
-      <div class="row2" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-sec" onclick="document.getElementById('fileInput').click()" style="margin-top:0;">📁 ဖိုင်ရွေး</button>
-        <button type="button" class="btn btn-sec" onclick="openVideoBrowser()" style="margin-top:0;">🔍 Video ရှာ</button>
+      <div class="box-title">🌐 ဗီဒီယို ဘာသာပြန် &amp; စာတန်းထိုး (မူရင်းအသံအတိုင်း)</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        မူရင်း Video ရဲ့ အသံအတိုင်း ထားပြီး ကိုယ်ကြိုက်တဲ့ ဘာသာစကား (သို့) ကိုယ်တိုင်ရေးတဲ့ စာသားနဲ့ စာတန်းထိုး (Subtitles) ထည့်နိုင်ပါတယ်။ *(Recap ထဲမှာက အသံ + စာသား ၂ မျိုးလုံး ထုတ်ပေးပါမယ်)*
       </div>
-      <div id="trActiveInfo" style="font-size:11.5px;padding:7px 9px;border-radius:9px;background:var(--input-bg);border:1px solid var(--border);color:var(--text);margin-bottom:8px;">
+      <div class="row2" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-sec" onclick="document.getElementById('fileInput').click()" style="margin-top:0;">📁 ဗီဒီယို ဖိုင်ရွေးမည်</button>
+        <button type="button" class="btn btn-sec" onclick="openVideoBrowser()" style="margin-top:0;">🔍 Video ရှာမည်</button>
+      </div>
+      <div id="trActiveInfo" style="font-size:12px;padding:8px 10px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border);color:var(--text);margin-bottom:8px;">
         🎬 ရွေးထားသော ဗီဒီယို: မရှိသေးပါ
       </div>
 
       <div class="row2">
         <div>
           <label>🌐 စာတန်းထိုး ဘာသာစကား</label>
-          <select id="trTargetLang" style="display:none;" onchange="saveAppState()">
+          <select id="trTargetLang">
             <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
             <option value="en">🇬🇧 English</option>
             <option value="th">🇹🇭 ไทย (Thai)</option>
@@ -674,15 +443,12 @@
             <option value="it">🇮🇹 Italiano (Italian)</option>
             <option value="tr">🇹🇷 Türkçe (Turkish)</option>
           </select>
-          <button type="button" class="picker-trigger" id="trTargetLangBtn" onclick="openPickerSheet('trTargetLang','trTargetLangBtn','🌐 စာတန်းထိုး ဘာသာစကား',null)">
-            <span class="lbl">🇲🇲 မြန်မာ (Burmese)</span><span>▾</span>
-          </button>
         </div>
         <div>
           <label>🤖 AI Engine</label>
-          <select id="trProvider" onchange="saveAppState()">
+          <select id="trProvider">
             <option value="gemini">Gemini 3.5 Flash</option>
-            <option value="openai">ChatGPT / Groq</option>
+            <option value="openai">ChatGPT (GPT-4o-mini)</option>
           </select>
         </div>
       </div>
@@ -690,7 +456,7 @@
       <div class="row2">
         <div>
           <label>🎨 စာတန်းအရောင်</label>
-          <select id="trSubColor" onchange="document.getElementById('subColor').value=this.value;updateLivePreview(); syncAllPickerTriggers();saveAppState()">
+          <select id="trSubColor" onchange="document.getElementById('subColor').value=this.value;updateLivePreview()">
             <option value="#FACC15" selected>🟡 ရွှေဝါ (Gold)</option>
             <option value="#FFFFFF">⚪ အဖြူ (White)</option>
             <option value="#38BDF8">🔵 မိုးပြာ (Sky Blue)</option>
@@ -699,7 +465,7 @@
         </div>
         <div>
           <label>⬛ စာတန်းနောက်ခံ</label>
-          <select id="trSubBg" onchange="document.getElementById('subBgColor').value=this.value;onSubBgChange();saveAppState()">
+          <select id="trSubBg" onchange="document.getElementById('subBgColor').value=this.value;onSubBgChange()">
             <option value="#000000B8" selected>⚫ အနက် (Black)</option>
             <option value="none">🚫 နောက်ခံမထည့်</option>
             <option value="#FFFFFFDC">⚪ အဖြူ (White)</option>
@@ -707,23 +473,23 @@
         </div>
       </div>
 
-      <label>📝 ကိုယ်ပိုင်စာတန်း (Optional)</label>
-      <textarea id="trManualText" oninput="saveAppState()" placeholder="တစ်ကြောင်းချင်း ရေးထည့်ပါ"></textarea>
-      <button class="btn btn-sec" type="button" onclick="applyManualSubtitles()">✍️ စာတန်းထိုးထည့်မည်</button>
+      <label>📝 ကိုယ်ကြိုက်တဲ့ စာသား ကိုယ်တိုင်ရေး/Paste ချရန် (Optional)</label>
+      <textarea id="trManualText" placeholder="ကိုယ်တိုင်စာတန်းထိုးချင်ရင် တစ်ကြောင်းချင်း ရေးထည့်ပါ (ဗလာထားရင် AI က ဘာသာပြန်ပေးပါမည်)..."></textarea>
+      <button class="btn btn-sec" type="button" onclick="applyManualSubtitles()">✍️ ရေးထားတဲ့ စာသားကို စာတန်းထိုးအဖြစ် ထည့်မည်</button>
 
-      <button class="btn" id="trRunBtn" onclick="runVideoTranslate()">🌐 AI ဘာသာပြန်မည်</button>
-      <div id="trLinesEditorBox" style="display:none;margin-top:8px;">
+      <button class="btn" id="trRunBtn" onclick="runVideoTranslate()">🌐 AI ဖြင့် ဘာသာပြန် စာတန်းထိုးထုတ်မည်</button>
+      <div id="trLinesEditorBox" style="display:none;margin-top:10px;">
         <label>✏️ စာတန်းထိုးများ စစ်ဆေး / ပြင်ဆင်ရန်</label>
         <div id="trLinesContainer"></div>
       </div>
-      <button class="btn" id="trExportBtn" style="background:#16a34a;" onclick="exportTranslatedVideo()">🎬 Export ထုတ်မည်</button>
+      <button class="btn" id="trExportBtn" style="background:#16a34a;" onclick="exportTranslatedVideo()">🎬 မူရင်းအသံ + စာတန်းထိုးဖြင့် Export ထုတ်မည်</button>
     </div>
   </div>
 
   <!-- TAB 2: AI VIDEO -->
   <div id="panel-ai" class="panel">
     <div class="box">
-      <div class="box-title">✨ AI ဗီဒီယို</div>
+      <div class="box-title">✨ AI ဗီဒီယို ဖန်တီးစက် (Gemini / ChatGPT)</div>
       <div class="chip-row">
         <button type="button" class="chip" onclick="fillAiPrompt('ညအချိန် တောအုပ်ထဲက ထူးဆန်းတဲ့ သရဲဇာတ်လမ်းတို')">👻 သရဲဇာတ်လမ်း</button>
         <button type="button" class="chip" onclick="fillAiPrompt('မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို')">🐱 ကြောင်လေး</button>
@@ -733,7 +499,7 @@
       <div class="row2">
         <div>
           <label>🌐 ဘာသာစကား</label>
-          <select id="aiLang" style="display:none;" onchange="syncVoiceToLang('aiLang','aiVoice');saveAppState()">
+          <select id="aiLang" onchange="syncVoiceToLang('aiLang','aiVoice')">
             <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
             <option value="en">🇬🇧 English</option>
             <option value="th">🇹🇭 ไทย (Thai)</option>
@@ -757,20 +523,17 @@
             <option value="it">🇮🇹 Italiano (Italian)</option>
             <option value="tr">🇹🇷 Türkçe (Turkish)</option>
           </select>
-          <button type="button" class="picker-trigger" id="aiLangBtn" onclick="openPickerSheet('aiLang','aiLangBtn','🌐 ဘာသာစကား ရွေးချယ်ပါ','aiVoice')">
-            <span class="lbl">🇲🇲 မြန်မာ (Burmese)</span><span>▾</span>
-          </button>
         </div>
         <div>
           <label>🤖 Script AI</label>
-          <select id="aiProvider" onchange="saveAppState()">
+          <select id="aiProvider">
             <option value="gemini">Gemini 3.5 Flash</option>
-            <option value="openai">ChatGPT / Groq</option>
+            <option value="openai">ChatGPT (GPT-4o-mini)</option>
           </select>
         </div>
       </div>
-      <label>🎙️ အသံ (Voice)</label>
-      <select id="aiVoice" style="display:none;" onchange="saveAppState()">
+      <label>အသံရွေးချယ်ရန် (Voice)</label>
+      <select id="aiVoice">
         <option value="nilar_soft">🌸 နီလာ (နူးညံ့အသက်ပါ)</option>
         <option value="thiha_soft">🎙️ သီဟ (နူးညံ့တည်ငြိမ်)</option>
         <option value="thiha_normal">🎬 သီဟ (Trailer သံ)</option>
@@ -781,6 +544,7 @@
         <option value="zh_female">🇨🇳 Chinese Female</option>
         <option value="ja_female">🇯🇵 Japanese Female</option>
         <option value="ko_female">🇰🇷 Korean Female</option>
+      
         <option value="ms-MY-YasminNeural">🇲🇾 Malay Female</option>
         <option value="ms-MY-OsmanNeural">🇲🇾 Malay Male</option>
         <option value="id-ID-GadisNeural">🇮🇩 Indonesian Female</option>
@@ -802,65 +566,52 @@
         <option value="it-IT-ElsaNeural">🇮🇹 Italian Female</option>
         <option value="tr-TR-EmelNeural">🇹🇷 Turkish Female</option>
       </select>
-      <button type="button" class="picker-trigger" id="aiVoiceBtn" onclick="openVoiceLibrarySheet('aiVoice','aiVoiceBtn')">
-        <span class="lbl">🌸 နီလာ (နူးညံ့အသက်ပါ)</span><span>▾</span>
-      </button>
-
       <label>Size (TT / YT / FB)</label>
-      <select id="aiAspect" onchange="saveAppState()">
+      <select id="aiAspect">
         <option value="9:16">📱 9:16 (TikTok / Reels / Shorts)</option>
         <option value="16:9">📺 16:9 (YouTube Landscape)</option>
         <option value="1:1">🟦 1:1 (Facebook Square)</option>
       </select>
       <label>ဗီဒီယို အရှည်</label>
-      <select id="aiScenes" onchange="saveAppState()">
+      <select id="aiScenes">
         <option value="4">⚡ Short (၄ ခန်း)</option>
         <option value="8" selected>🎬 Medium (၈ ခန်း)</option>
         <option value="12">📽️ Long (၁၂ ခန်း)</option>
       </select>
       <label>🏷️ Watermark</label>
-      <input type="text" id="aiWatermark" oninput="saveAppState()" placeholder="ဥပမာ - @PenoMovieRecap">
+      <input type="text" id="aiWatermark" placeholder="ဥပမာ - @PenoMovieRecap">
       <label>ဇာတ်လမ်း / အကြောင်းအရာ</label>
-      <textarea id="aiPrompt" oninput="saveAppState()" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
-      <button class="btn" id="aiBtn" onclick="generateVideo()">✨ ဗီဒီယို ဖန်တီးမည်</button>
+      <textarea id="aiPrompt" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
+      <button class="btn" id="aiBtn" onclick="generateVideo()">✨ AI ဗီဒီယို ဖန်တီးမည်</button>
     </div>
   </div>
 
+  
   <!-- TAB 2B: LIVE SPORTS (FOOTBALL & BOXING) -->
   <div id="panel-live" class="panel">
     <div class="box">
-      <div class="box-title">⚽ Live Sports</div>
-
-      <div class="live-chip-grid">
+      <div class="box-title">⚽ ဘောလုံး &amp; လက်ဝှေ့ Live ကြည့်ရန်</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        တိုက်ရိုက်ပွဲစဉ်များ ရှာဖွေကြည့်ရှုခြင်း (သို့) Live Stream Link (`.m3u8` / YouTube) ထည့်ပြီး App ထဲမှာ တိုက်ရိုက်ကြည့်နိုင်ပါတယ်။
+      </div>
+      <div class="chip-row">
         <button type="button" class="chip" onclick="searchLiveSports('football live match today')">⚽ ဘောလုံး Live</button>
-        <button type="button" class="chip" onclick="searchLiveSports('English Premier League live highlights')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 EPL</button>
-        <button type="button" class="chip" onclick="searchLiveSports('La Liga football live highlights')">🇪🇸 La Liga</button>
-        <button type="button" class="chip" onclick="searchLiveSports('UEFA Champions League live highlights')">🏆 Champions League</button>
         <button type="button" class="chip" onclick="searchLiveSports('ONE Championship boxing live')">🥊 ONE လက်ဝှေ့</button>
         <button type="button" class="chip" onclick="searchLiveSports('Myanmar Lethwei live')">🇲🇲 မြန်မာ့လက်ဝှေ့</button>
-        <button type="button" class="chip" onclick="searchLiveSports('UFC MMA fight live highlights')">🥋 UFC / MMA</button>
-        <button type="button" class="chip" onclick="searchLiveSports('NBA basketball live highlights')">🏀 NBA</button>
-        <button type="button" class="chip" onclick="searchLiveSports('BWF badminton live match')">🏸 Badminton</button>
-        <button type="button" class="chip" onclick="searchLiveSports('World Snooker live match')">🎱 Snooker</button>
-        <button type="button" class="chip" onclick="searchLiveSports('Formula 1 F1 race highlights')">🏎️ F1 Racing</button>
-        <button type="button" class="chip" onclick="searchLiveSports('MLBB Mobile Legends tournament live')">🎮 MLBB / Esports</button>
+        <button type="button" class="chip" onclick="searchLiveSports('Premier League highlights today')">🏆 EPL Highlights</button>
       </div>
       <div class="link-bar" style="margin-top:8px;">
         <input type="text" id="liveStreamInput" placeholder="Live Link (m3u8 / mp4 / YouTube) ထည့်ပါ">
         <button class="circle-btn" onclick="playCustomLiveStream()" title="Play Live">▶️</button>
       </div>
-      <div class="row2" style="margin-bottom:6px;">
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.livescore.com/" target="_blank" rel="noopener">📊 LiveScore (ရလဒ်)</a>
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.youtube.com/@ONEChampionship/streams" target="_blank" rel="noopener">🥊 ONE Official Live</a>
-      </div>
       <div class="row2" style="margin-bottom:8px;">
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.youtube.com/@NBA/streams" target="_blank" rel="noopener">🏀 NBA Official</a>
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.youtube.com/results?search_query=football+highlights+today" target="_blank" rel="noopener">⚽ Football Highlights</a>
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:12px;" href="https://www.livescore.com/" target="_blank" rel="noopener">📊 LiveScore (ရလဒ်)</a>
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:12px;" href="https://www.youtube.com/@ONEChampionship/streams" target="_blank" rel="noopener">🥊 ONE Official Live</a>
       </div>
       <div id="liveVideoWrap" style="display:none;margin-bottom:10px;">
         <video id="liveVideoPlayer" controls playsinline autoplay style="width:100%;border-radius:12px;background:#000;max-height:260px;"></video>
       </div>
-      <div id="liveSearchStatus" style="font-size:11.5px;color:var(--muted);margin-bottom:6px;"></div>
+      <div id="liveSearchStatus" style="font-size:12px;color:var(--muted);margin-bottom:6px;"></div>
       <div id="liveResultsList" style="display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow-y:auto;"></div>
     </div>
   </div>
@@ -871,127 +622,54 @@
       <div class="box-title">⚙️ API Engine Settings</div>
       <label>🔑 Gemini API Key (Google AI Studio)</label>
       <input type="password" id="geminiKey" placeholder="AIzaSy...">
-      <div class="key-link-row"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔗 Free Key ယူရန် (Google AI Studio) ↗</a></div>
-
       <label>🤖 Free AI / ChatGPT Key (Groq / OpenRouter / OpenAI)</label>
       <input type="password" id="openaiKey" placeholder="gsk_... (Groq Free) / sk-or-... / sk-...">
-      <div class="key-link-row">
-        <a href="https://console.groq.com/keys" target="_blank" rel="noopener">🔗 Groq Free Key ↗</a>
-        <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">🔗 OpenRouter Free Key ↗</a>
-      </div>
-
       <label>🎙️ ElevenLabs API Key (Optional - လူသံအစစ်နီးပါး)</label>
       <input type="password" id="elevenKey" placeholder="xi-api-key (Optional)...">
-      <div class="key-link-row"><a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">🔗 Free Key ယူရန် (ElevenLabs) ↗</a></div>
-
       <label>🎨 Pollinations API Key (Optional)</label>
       <input type="password" id="polliKey" placeholder="plln_pk_... / sk_...">
-      <div class="key-link-row"><a href="https://enter.pollinations.ai/" target="_blank" rel="noopener">🔗 Free Key ယူရန် (Pollinations) ↗</a></div>
-
       <label>🌐 Cloudflare Proxy URL (Optional - VPN မလိုဘဲ ချိတ်ရန်)</label>
       <input type="text" id="proxyUrl" placeholder="https://peno-api.yourname.workers.dev">
-      <div class="key-link-row"><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">🔗 Free Workers ဖွင့်ရန် (Cloudflare) ↗</a></div>
       <button class="btn" onclick="saveKeys()">💾 Settings သိမ်းဆည်းမည်</button>
       <button class="btn btn-sec" onclick="wakeServer()">⚡ Wake Server (စက်နှိုးရန်)</button>
     </div>
   </div>
 
-  <!-- TAB 4: HELP (Accessed via topbar ❓) -->
+  <!-- TAB 4: HELP -->
   <div id="panel-help" class="panel">
-    <div class="box" style="font-size:12px;line-height:1.6;">
+    <div class="box" style="font-size:13px;line-height:1.6;">
       <div class="box-title">📖 PENO AI PRO အသုံးပြုနည်း</div>
       <p><b>၁။ Transcript &amp; Manual:</b> ဗီဒီယိုတင်ပြီး 📜 Transcript နှိပ်ကာ Prompt ကို Copy ယူပြီး ChatGPT/Gemini မှာ ဘာသာပြန်/ရေးခိုင်းနိုင်ပါတယ်။</p>
-      <p><b>၂။ Auto-Save &amp; Background Run:</b> သင်လုပ်ထားသမျှ စာသားနဲ့ Setting တွေကို App ထဲမှာ အလိုအလျောက် သိမ်းပေးထားလို့ ပြန်ဝင်ရင် မပျောက်ဘဲ ပြန်ရှိနေပါမယ်။</p>
+      <p><b>၂။ Auto &amp; Background Run:</b> စာသားထုတ်ခြင်းနဲ့ Export လုပ်ခြင်းတွေက Server Background မှာ Run တာမို့ App ခဏပိတ်ထားရင်တောင် ပြန်ဖွင့်တာနဲ့ ဆက်ပြပေးပါတယ်။</p>
       <p><b>၃။ 1-Tap Presets:</b> Setting မရွေးတတ်ရင် 🔥 TikTok Viral (သို့) 🛡️ Max Anti-Copy ကို တစ်ချက်နှိပ်ပြီး တန်း Export ထုတ်နိုင်ပါတယ်။</p>
-      <button class="btn btn-sec" type="button" onclick="switchNav('recap')">← Recap ထဲပြန်သွားမည်</button>
     </div>
   </div>
 
-  <div class="result box" id="resultBox" style="margin-top:12px;">
-    <div class="box-title" id="playerTitle">🎬 ဗီဒီယို Player</div>
+  <div class="result box" id="resultBox" style="margin-top:14px;">
+    <div class="box-title" id="playerTitle">🎬 ဗီဒီယို Player (နှိပ်ပြီး ကြည့်နိုင်ပါပြီ)</div>
     <video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000;max-height:420px;"></video>
-    <button class="btn" type="button" onclick="playResultVideo()" style="margin-top:10px;">▶️ Play</button>
-    <div class="row2" style="margin-top:8px;">
-      <a id="downloadLink" class="dl-btn" style="margin-top:0;" download="peno_video.mp4" target="_blank">⬇️ Download</a>
-      <button class="btn btn-sec" type="button" onclick="shareResultVideo()" style="margin-top:0;padding:10px;">📤 Share</button>
+    <button class="btn" type="button" onclick="playResultVideo()" style="margin-top:10px;">▶️ ဗီဒီယို ဖွင့်ကြည့်မည် (Play)</button>
+    <div class="row2" style="margin-top:10px;">
+      <button id="downloadLink" type="button" class="dl-btn" style="margin-top:0;border:none;cursor:pointer;" onclick="smartDownloadActive()">⬇️ Download</button>
+      <button class="btn btn-sec" type="button" onclick="shareResultVideo()" style="margin-top:0;padding:12px;">📤 Share</button>
     </div>
     <div id="savedExportsList" style="margin-top:10px;"></div>
   </div>
-  <div id="adBannerWrap2" style="display:flex;justify-content:center;align-items:center;margin:10px auto 4px;height:52px;max-height:52px;overflow:hidden;border-radius:10px;">
+  <div id="adBannerWrap2" style="display:flex;justify-content:center;align-items:center;margin:12px auto 4px;height:52px;max-height:52px;overflow:hidden;border-radius:10px;">
     <iframe style="border:0;width:320px;height:50px;overflow:hidden;" scrolling="no" srcdoc='<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script>atOptions={"key":"da325079e5412a7a4b9cb66c9b87eb76","format":"iframe","height":50,"width":320,"params":{}};</script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/da325079e5412a7a4b9cb66c9b87eb76"></script></body></html>'></iframe>
-  </div>
-</div>
-
-<!-- UNIVERSAL COMPACT BOTTOM SHEET PICKER -->
-<div id="pickerSheetBg" class="popover-bg" onclick="if(event.target===this)closePickerSheet()">
-  <div id="pickerPopoverCard" class="popover-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-      <div id="pickerSheetTitle" class="box-title" style="margin:0;font-size:12px;">ရွေးချယ်ပါ</div>
-      <button type="button" class="del-btn" onclick="closePickerSheet()" style="padding:1px 6px;font-size:11px;">✖</button>
-    </div>
-    <input type="text" id="pickerSearchInput" placeholder="🔍 ရှာဖွေရန်..." oninput="renderPickerSheetList()" style="padding:6px 9px;font-size:11.5px;">
-    <div id="pickerSheetList" class="picker-list" style="margin-top:5px;padding-bottom:2px;"></div>
-  </div>
-</div>
-
-
-<!-- PRO VOICE LIBRARY BOTTOM SHEET (Your voices + Ready-made) -->
-<div id="voiceSheetBg" class="sheet-bg" onclick="if(event.target===this)closeVoiceSheet()">
-  <div class="sheet-card" style="max-height:78vh;">
-    <div class="sheet-handle"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-      <div style="font-size:14px;font-weight:800;color:var(--text);">Choose a voice</div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button type="button" class="new-voice-pill" onclick="openNewVoicePrompt()">+ New voice</button>
-        <button type="button" class="v-act-btn" onclick="closeVoiceSheet()" style="width:28px;height:28px;">✕</button>
-      </div>
-    </div>
-    <input type="text" id="voiceSearchInput" placeholder="🔍 အသံ ရှာဖွေရန်..." oninput="renderVoiceLibrary()">
-    <div id="voiceLibraryList" class="picker-list" style="gap:7px;"></div>
-  </div>
-</div>
-
-<!-- NEW VOICE MODAL (Record or Pick File + Name) -->
-<div id="newVoiceModal" class="modal-bg" onclick="if(event.target===this)closeNewVoiceModal()">
-  <div class="modal-card" style="max-width:340px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <div class="box-title" style="margin:0;">🎙️ ကိုယ်ပိုင်အသံ အသစ်ထည့်ရန်</div>
-      <button type="button" class="del-btn" onclick="closeNewVoiceModal()">✖</button>
-    </div>
-    <label>အသံနာမည် (Voice Name)</label>
-    <input type="text" id="newVoiceNameInput" placeholder="ဥပမာ - ကျွန်ုပ်၏ အသံ">
-    <div class="row2" style="margin-top:10px;">
-      <button type="button" class="btn btn-sec" id="modalRecBtn" onclick="toggleModalMicRecord()" style="margin-top:0;">🔴 Mic ဖြင့်သွင်းမည်</button>
-      <button type="button" class="btn" onclick="document.getElementById('newVoiceFileInput').click()" style="margin-top:0;">📁 ဖိုင်ရွေးမည်</button>
-    </div>
-    <input type="file" id="newVoiceFileInput" accept="audio/*" style="display:none;" onchange="addNewVoiceFromFile(this.files[0])">
-    <div id="newVoiceStatus" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;"></div>
-  </div>
-</div>
-
-<!-- CENTER FLOATING MINI POPUP (Errors & Action Feedback right in view) -->
-<div id="alertPopBg" class="alert-pop-bg" onclick="if(event.target===this)closeAlertBox()">
-  <div class="alert-pop-card">
-    <div id="alertPopIcon" class="alert-pop-icon">⚠️</div>
-    <div id="alertPopTitle" class="alert-pop-title">သတိပေးချက်</div>
-    <div id="alertPopMsg" class="alert-pop-msg"></div>
-    <div id="alertPopActions" style="display:flex;gap:8px;">
-      <button type="button" id="alertPopActionBtn" class="btn" style="margin-top:0;display:none;flex:1;"></button>
-      <button type="button" class="btn btn-sec" style="margin-top:0;flex:1;" onclick="closeAlertBox()">အိုကေ (OK)</button>
-    </div>
   </div>
 </div>
 
 <!-- FULL-SCREEN CAPCUT-STYLE VIDEO EDITOR OVERLAY -->
 <div id="editorOverlay" class="editor-overlay">
   <div class="editor-topbar">
-    <button type="button" class="btn btn-sec" onclick="closeEditor()" style="width:auto;margin:0;padding:6px 10px;font-size:11.5px;">← နောက်သို့</button>
-    <div style="font-size:12px;font-weight:800;color:var(--accent-cyan);">✂️ Pro Video Editor</div>
-    <button type="button" class="btn" onclick="exportFromEditor()" style="width:auto;margin:0;padding:6px 12px;font-size:11.5px;">✅ Export</button>
+    <button type="button" class="btn btn-sec" onclick="closeEditor()" style="width:auto;margin:0;padding:6px 10px;font-size:12px;">← နောက်သို့</button>
+    <div style="font-size:12px;font-weight:800;color:var(--accent);">✂️ Pro Video Editor</div>
+    <button type="button" class="btn" onclick="exportFromEditor()" style="width:auto;margin:0;padding:6px 12px;font-size:12px;">✅ Export</button>
   </div>
   <div class="editor-stage">
     <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;">
-      <div style="font-size:10.5px;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between;width:100%;max-width:340px;">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;width:100%;max-width:340px;">
         <span>✋ စာသား / Logo / Blur ကို လက်နဲ့ဆွဲရွှေ့နိုင်သည်</span>
         <span id="dragCoordInfo">78%</span>
       </div>
@@ -1008,15 +686,15 @@
   </div>
   <div class="editor-controls">
       <div class="cc-timeline">
-        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:4px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">
           <span id="ccTimeNow">00:00</span>
           <span>Timeline (စိတ်ကြိုက်ဖြတ်တောက်ရန်)</span>
           <span id="ccTimeDur">00:00</span>
         </div>
         <input type="range" id="ccScrubber" min="0" max="100" step="0.1" value="0" oninput="scrubEditor(this.value)" style="width:100%;">
         <div class="row2" style="margin-top:6px;">
-          <button class="btn btn-sec" type="button" onclick="markTrim('start')" style="margin-top:0;padding:7px;font-size:11px;">✂️ Start မှတ်မည်</button>
-          <button class="btn btn-sec" type="button" onclick="markTrim('end')" style="margin-top:0;padding:7px;font-size:11px;">✂️ End မှတ်မည်</button>
+          <button class="btn btn-sec" type="button" onclick="markTrim('start')" style="margin-top:0;padding:8px;font-size:12px;">✂️ Start မှတ်မည်</button>
+          <button class="btn btn-sec" type="button" onclick="markTrim('end')" style="margin-top:0;padding:8px;font-size:12px;">✂️ End မှတ်မည်</button>
         </div>
       </div>
 
@@ -1033,34 +711,34 @@
         <div class="row2">
           <div>
             <label>✂️ Start (စက္ကန့်)</label>
-            <input type="number" id="trimStart" value="0" min="0" step="0.5" oninput="saveAppState()">
+            <input type="number" id="trimStart" value="0" min="0" step="0.5">
           </div>
           <div>
             <label>✂️ End (0=အဆုံး)</label>
-            <input type="number" id="trimEnd" value="0" min="0" step="0.5" oninput="saveAppState()">
+            <input type="number" id="trimEnd" value="0" min="0" step="0.5">
           </div>
         </div>
         <label>⚡ Video Speed: <span id="vidSpdVal">1.05x</span></label>
-        <input type="range" id="videoSpeed" min="0.75" max="1.60" step="0.05" value="1.05" oninput="document.getElementById('vidSpdVal').innerText=this.value+'x';updateLivePreview();saveAppState()">
-        <label class="check-row"><input type="checkbox" id="optFadeIO" onchange="saveAppState()"><span>✨ Fade In / Fade Out ထည့်မည်</span></label>
+        <input type="range" id="videoSpeed" min="0.75" max="1.60" step="0.05" value="1.05" oninput="document.getElementById('vidSpdVal').innerText=this.value+'x';updateLivePreview()">
+        <label class="check-row"><input type="checkbox" id="optFadeIO"><span>✨ Fade In / Fade Out ထည့်မည်</span></label>
       </div>
 
       <div id="cc-color" class="cc-pane">
         <label>☀️ Brightness: <span id="brVal">0.02</span></label>
-        <input type="range" id="brightness" min="-0.30" max="0.30" step="0.02" value="0.02" oninput="document.getElementById('brVal').innerText=this.value;updateLivePreview();saveAppState()">
+        <input type="range" id="brightness" min="-0.30" max="0.30" step="0.02" value="0.02" oninput="document.getElementById('brVal').innerText=this.value;updateLivePreview()">
         <label>🌗 Contrast: <span id="ctVal">1.07</span></label>
-        <input type="range" id="contrast" min="0.70" max="1.50" step="0.02" value="1.07" oninput="document.getElementById('ctVal').innerText=this.value;updateLivePreview();saveAppState()">
+        <input type="range" id="contrast" min="0.70" max="1.50" step="0.02" value="1.07" oninput="document.getElementById('ctVal').innerText=this.value;updateLivePreview()">
         <label>🌈 Saturation: <span id="satVal">1.14</span></label>
-        <input type="range" id="saturation" min="0.50" max="1.80" step="0.02" value="1.14" oninput="document.getElementById('satVal').innerText=this.value;updateLivePreview();saveAppState()">
+        <input type="range" id="saturation" min="0.50" max="1.80" step="0.02" value="1.14" oninput="document.getElementById('satVal').innerText=this.value;updateLivePreview()">
         <label>🌫️ နောက်ခံ Blur ပုံစံ</label>
-        <select id="blurMode" onchange="updateLivePreview();saveAppState()">
+        <select id="blurMode" onchange="updateLivePreview()">
           <option value="bg_only">🖼️ Background Blur (Pro)</option>
           <option value="soft">✨ Soft Blur</option>
           <option value="strong">🌫️ Strong Blur</option>
           <option value="none">🚫 Blur မထည့်</option>
         </select>
         <label>🩹 စာတန်း/Logo ဖျောက်ရန် (Blur Eraser)</label>
-        <select id="blurEraser" onchange="onBlurEraserChange();saveAppState()">
+        <select id="blurEraser" onchange="onBlurEraserChange()">
           <option value="none">🚫 မဖျောက်ပါ</option>
           <option value="auto_sub">🤖 Auto (အောက်ခြေ စာတန်းဟောင်း ဖျောက်)</option>
           <option value="auto_logo_tr">🤖 Auto (ညာအပေါ် Logo ဖျောက်)</option>
@@ -1071,11 +749,11 @@
           <div class="row2">
             <div>
               <label>အကျယ် (Width): <span id="bwVal">75</span>%</label>
-              <input type="range" id="blurW" min="10" max="95" step="5" value="75" oninput="document.getElementById('bwVal').innerText=this.value;syncBlurBoxSize();saveAppState()">
+              <input type="range" id="blurW" min="10" max="95" step="5" value="75" oninput="document.getElementById('bwVal').innerText=this.value;syncBlurBoxSize()">
             </div>
             <div>
               <label>အမြင့် (Height): <span id="bhVal">14</span>%</label>
-              <input type="range" id="blurH" min="5" max="40" step="2" value="14" oninput="document.getElementById('bhVal').innerText=this.value;syncBlurBoxSize();saveAppState()">
+              <input type="range" id="blurH" min="5" max="40" step="2" value="14" oninput="document.getElementById('bhVal').innerText=this.value;syncBlurBoxSize()">
             </div>
           </div>
         </div>
@@ -1085,7 +763,7 @@
         <div class="row2">
           <div>
             <label>Platform / Size</label>
-            <select id="recapAspect" onchange="updateCanvasAspect();saveAppState()">
+            <select id="recapAspect" onchange="updateCanvasAspect()">
               <option value="9:16">📱 9:16 (TT/Reels/Shorts)</option>
               <option value="16:9">📺 16:9 (YT/FB)</option>
               <option value="1:1">🟦 1:1 (Square)</option>
@@ -1094,7 +772,7 @@
           </div>
           <div>
             <label>🔄 Rotate (လှည့်ရန်)</label>
-            <select id="videoRotate" onchange="updateLivePreview();saveAppState()">
+            <select id="videoRotate" onchange="updateLivePreview()">
               <option value="0">0° (ပုံမှန်)</option>
               <option value="90">90°</option>
               <option value="180">180°</option>
@@ -1103,29 +781,29 @@
           </div>
         </div>
         <label>🔍 Zoom (မူရင်းစာတန်း/Logo ဖျောက်ရန်): <span id="zoomVal">1.0x</span></label>
-        <input type="range" id="videoZoom" min="1.0" max="1.5" step="0.05" value="1.0" oninput="document.getElementById('zoomVal').innerText=this.value+'x';updateLivePreview();saveAppState()">
+        <input type="range" id="videoZoom" min="1.0" max="1.5" step="0.05" value="1.0" oninput="document.getElementById('zoomVal').innerText=this.value+'x';updateLivePreview()">
       </div>
 
       <div id="cc-text" class="cc-pane">
         <div class="row2">
           <div>
             <label>🔤 မြန်မာဖောင့် (၁၀ မျိုး)</label>
-            <select id="fontFamily" onchange="updateLivePreview();saveAppState()">
-              <option value="padauk_bold">1. Padauk Bold (လှပထူထဲ)</option>
-              <option value="noto_sans_bold">2. Noto Sans Bold (TikTok)</option>
-              <option value="noto_serif_bold">3. Noto Serif Bold (ရုပ်ရှင်)</option>
-              <option value="tharlon">4. Tharlon Classic (သာလွန်)</option>
-              <option value="padauk_book_bold">5. Padauk Book Bold (သပ်ရပ်)</option>
-              <option value="noto_sans">6. Noto Sans Myanmar</option>
-              <option value="noto_serif">7. Noto Serif (စာအုပ်စတိုင်)</option>
-              <option value="padauk">8. Padauk Regular (ပုံမှန်)</option>
-              <option value="padauk_book">9. Padauk Book (ပါးလွှာ)</option>
-              <option value="padauk_italic">10. Padauk Italic (စောင်း)</option>
+            <select id="fontFamily" onchange="updateLivePreview()">
+              <option value="padauk_bold">1. Padauk Bold (ထူထဲ)</option>
+              <option value="padauk">2. Padauk Classic (ပုံမှန်)</option>
+              <option value="padauk_book">3. Padauk Book (သပ်ရပ်)</option>
+              <option value="padauk_book_bold">4. Padauk Book Bold</option>
+              <option value="noto_sans">5. Noto Sans Myanmar</option>
+              <option value="noto_sans_bold">6. Noto Sans Bold (TikTok)</option>
+              <option value="noto_serif">7. Noto Serif (ရုပ်ရှင်)</option>
+              <option value="noto_serif_bold">8. Noto Serif Bold (Cinema)</option>
+              <option value="padauk_italic">9. Padauk Italic (စောင်း)</option>
+              <option value="noto_sans_italic">10. Noto Sans Italic</option>
             </select>
           </div>
           <div>
             <label>🎨 စာသားအရောင် (၁၀ မျိုး)</label>
-            <select id="subColor" onchange="updateLivePreview();saveAppState()">
+            <select id="subColor" onchange="updateLivePreview()">
               <option value="#FFFFFF">⚪ 1. အဖြူ (White)</option>
               <option value="#FACC15">🟡 2. ရွှေဝါ (Gold)</option>
               <option value="#38BDF8">🔵 3. မိုးပြာ (Sky Blue)</option>
@@ -1142,7 +820,7 @@
         <div class="row2">
           <div>
             <label>🎨 စာသားအောက်ခံ (Bg Color)</label>
-            <select id="subBgColor" onchange="onSubBgChange();saveAppState()">
+            <select id="subBgColor" onchange="onSubBgChange()">
               <option value="none">🚫 နောက်ခံမထည့် (Transparent)</option>
               <option value="#000000B8" selected>⚫ အနက် (Black)</option>
               <option value="#FFFFFFDC">⚪ အဖြူ (White)</option>
@@ -1157,16 +835,16 @@
           </div>
           <div id="subBgCustomWrap" style="display:none;">
             <label>🎨 Custom Bg Color</label>
-            <input type="color" id="subBgCustom" value="#000000" onchange="updateLivePreview();saveAppState()" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);padding:2px;">
+            <input type="color" id="subBgCustom" value="#000000" onchange="updateLivePreview()" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);padding:2px;">
           </div>
         </div>
         <label>📏 စာသား Size: <span id="fSizeVal">22</span>pt</label>
-        <input type="range" id="fontSize" min="14" max="36" step="2" value="22" oninput="document.getElementById('fSizeVal').innerText=this.value;updateLivePreview();saveAppState()">
+        <input type="range" id="fontSize" min="14" max="36" step="2" value="22" oninput="document.getElementById('fSizeVal').innerText=this.value;updateLivePreview()">
         <label>📍 စာတန်းနေရာ (သို့) Video ပေါ်မှာ လက်နဲ့ဆွဲရွှေ့ပါ</label>
         <div class="row3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;">
-          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="setSubPreset(0.50, 0.15)">⬆️ အပေါ်</button>
-          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="setSubPreset(0.50, 0.50)">⏺️ အလယ်</button>
-          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="setSubPreset(0.50, 0.78)">⬇️ ပုံမှန်အောက်</button>
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:8px;font-size:11px;" onclick="setSubPreset(0.50, 0.15)">⬆️ အပေါ်</button>
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:8px;font-size:11px;" onclick="setSubPreset(0.50, 0.50)">⏺️ အလယ်</button>
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:8px;font-size:11px;" onclick="setSubPreset(0.50, 0.78)">⬇️ ပုံမှန်အောက်</button>
         </div>
         <select id="subPos" style="display:none;"><option value="bottom" selected>bottom</option></select>
       </div>
@@ -1174,11 +852,11 @@
       <div id="cc-logo" class="cc-pane">
         <label>🖼️ Logo ပုံထည့်ရန် (PNG/JPG)</label>
         <input type="file" id="logoFile" accept="image/*" style="width:100%;color:var(--text);" onchange="previewAndUploadLogo(this.files[0])">
-        <div id="logoStatus" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+        <div id="logoStatus" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
         <div class="row2">
           <div>
             <label>📍 Logo နေရာ</label>
-            <select id="logoPos" onchange="onLogoPosChange();saveAppState()">
+            <select id="logoPos" onchange="onLogoPosChange()">
               <option value="custom">✋ လက်နဲ့ဆွဲထားတဲ့နေရာ</option>
               <option value="top_right" selected>↗️ ညာအပေါ်</option>
               <option value="top_left">↖️ ဘယ်အပေါ်</option>
@@ -1188,22 +866,22 @@
           </div>
           <div>
             <label>📐 Logo Size: <span id="lgSizeVal">90</span>px</label>
-            <input type="range" id="logoSize" min="40" max="200" step="10" value="90" oninput="document.getElementById('lgSizeVal').innerText=this.value;syncLogoPreviewSize();saveAppState()">
+            <input type="range" id="logoSize" min="40" max="200" step="10" value="90" oninput="document.getElementById('lgSizeVal').innerText=this.value;syncLogoPreviewSize()">
           </div>
         </div>
         <label>🏷️ Channel Watermark စာသား</label>
-        <input type="text" id="recapWatermark" oninput="updateLivePreview();saveAppState()" placeholder="ဥပမာ - @PenoMovieRecap">
+        <input type="text" id="recapWatermark" oninput="updateLivePreview()" placeholder="ဥပမာ - @PenoMovieRecap">
       </div>
 
       <div id="cc-anti" class="cc-pane">
         <label>🔊 မူရင်းဗီဒီယို အသံ</label>
-        <select id="recapOrigAudio" onchange="saveAppState()">
+        <select id="recapOrigAudio">
           <option value="mute">🔇 ပိတ်မည်</option>
           <option value="low">🔉 တိုးတိုးထားမည်</option>
         </select>
-        <label class="check-row"><input type="checkbox" id="optSmartCut" checked onchange="saveAppState()"><span>✂️ Smart Cut (အပိုင်းတို ဖြတ်ဆက်)</span></label>
-        <label class="check-row"><input type="checkbox" id="optMirror" checked onchange="updateLivePreview();saveAppState()"><span>🪞 Mirror (ဘယ်/ညာ ပြောင်းပြန်လှန်)</span></label>
-        <label class="check-row"><input type="checkbox" id="optAntiCopy" checked onchange="saveAppState()"><span>🛡️ Anti-Copy (Crop + Speed + Color)</span></label>
+        <label class="check-row"><input type="checkbox" id="optSmartCut" checked><span>✂️ Smart Cut (အပိုင်းတို ဖြတ်ဆက်)</span></label>
+        <label class="check-row"><input type="checkbox" id="optMirror" checked onchange="updateLivePreview()"><span>🪞 Mirror (ဘယ်/ညာ ပြောင်းပြန်လှန်)</span></label>
+        <label class="check-row"><input type="checkbox" id="optAntiCopy" checked><span>🛡️ Anti-Copy (Crop + Speed + Color)</span></label>
       </div>
   </div>
 </div>
@@ -1211,22 +889,22 @@
 <!-- VIDEO BROWSER MODAL -->
 <div id="videoBrowserModal" class="modal-bg" onclick="if(event.target===this)closeVideoBrowser()">
   <div class="modal-card" style="max-width:520px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <div class="box-title" style="margin:0;">🔍 Video Browser (တိုက်ရိုက်ရှာရန်)</div>
-      <button type="button" class="del-btn" onclick="closeVideoBrowser()" style="font-size:15px;padding:2px 6px;">✖</button>
+      <button type="button" class="del-btn" onclick="closeVideoBrowser()" style="font-size:16px;padding:2px 6px;">✖</button>
     </div>
     <div class="link-bar" style="margin-bottom:8px;">
       <input type="text" id="vbQuery" placeholder="ဇာတ်ကား / Video နာမည် ရိုက်ရှာပါ..." onkeydown="if(event.key==='Enter')searchVideos()">
-      <button class="btn" id="vbSearchBtn" type="button" onclick="searchVideos()" style="width:auto;margin:0;padding:9px 13px;white-space:nowrap;">🔍 ရှာမည်</button>
+      <button class="btn" id="vbSearchBtn" type="button" onclick="searchVideos()" style="width:auto;margin:0;padding:10px 14px;white-space:nowrap;">🔍 ရှာမည်</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-      <a class="chip" style="text-decoration:none;font-size:10.5px;padding:4px 8px;" href="https://m.youtube.com" target="_blank" rel="noopener">▶️ YouTube</a>
-      <a class="chip" style="text-decoration:none;font-size:10.5px;padding:4px 8px;" href="https://www.tiktok.com" target="_blank" rel="noopener">🎵 TikTok</a>
-      <a class="chip" style="text-decoration:none;font-size:10.5px;padding:4px 8px;" href="https://m.facebook.com/watch" target="_blank" rel="noopener">📘 FB Watch</a>
-      <a class="chip" style="text-decoration:none;font-size:10.5px;padding:4px 8px;" href="https://www.xiaohongshu.com" target="_blank" rel="noopener">📕 RedNote</a>
-      <a class="chip" style="text-decoration:none;font-size:10.5px;padding:4px 8px;" href="https://www.google.com/search?tbm=vid" target="_blank" rel="noopener">🌐 Google Video</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://m.youtube.com" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://www.tiktok.com" target="_blank" rel="noopener">🎵 TikTok</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://m.facebook.com/watch" target="_blank" rel="noopener">📘 FB Watch</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://www.xiaohongshu.com" target="_blank" rel="noopener">📕 RedNote</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://www.google.com/search?tbm=vid" target="_blank" rel="noopener">🌐 Google Video</a>
     </div>
-    <div class="status" id="vbStatus" style="margin:4px 0 8px;font-size:11.5px;"></div>
+    <div class="status" id="vbStatus" style="margin:4px 0 8px;font-size:12px;"></div>
     <div id="vbResults" style="max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
   </div>
 </div>
@@ -1234,11 +912,13 @@
 <!-- MY MOVIES MODAL (SAVED VIDEOS) -->
 <div id="myMoviesModal" class="modal-bg" onclick="if(event.target===this)closeMyMovies()">
   <div class="modal-card" style="max-width:500px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <div class="box-title" style="margin:0;">🎞️ လုပ်ပြီးသား Movie များ (Saved)</div>
-      <button type="button" class="del-btn" onclick="closeMyMovies()" style="font-size:15px;padding:2px 6px;">✖</button>
+      <button type="button" class="del-btn" onclick="closeMyMovies()" style="font-size:16px;padding:2px 6px;">✖</button>
     </div>
-
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
+      Export ထုတ်ပြီးသား ဗီဒီယိုများကို ဖုန်းထဲတွင် သိမ်းထားပေးထားပါသည်။ ပြန်ကြည့် / Save / Share လုပ်နိုင်ပါသည်။
+    </div>
     <div id="myMoviesList" style="display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow-y:auto;"></div>
   </div>
 </div>
@@ -1246,9 +926,9 @@
 <!-- APK SETTINGS MODAL -->
 <div id="apkSettingsModal" class="modal-bg" onclick="if(event.target===this)closeApkSettings()">
   <div class="modal-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <div class="box-title" style="margin:0;">📱 APK Settings (PENO AI PRO)</div>
-      <button type="button" class="del-btn" onclick="closeApkSettings()" style="font-size:15px;padding:2px 6px;">✖</button>
+      <button type="button" class="del-btn" onclick="closeApkSettings()" style="font-size:16px;padding:2px 6px;">✖</button>
     </div>
 
     <label>🎞️ Default Export Quality (ဗီဒီယိုအရည်အသွေး)</label>
@@ -1275,12 +955,12 @@
     </label>
 
     <div class="row2" style="margin-top:10px;">
-      <button type="button" class="btn btn-sec" onclick="closeApkSettings();switchNav('engine');" style="margin-top:0;font-size:11.5px;">🔑 API Keys ထည့်ရန်</button>
-      <button type="button" class="btn btn-sec" onclick="clearApkCache()" style="margin-top:0;font-size:11.5px;color:#ef4444;">🧹 Cache ရှင်းမည်</button>
+      <button type="button" class="btn btn-sec" onclick="closeApkSettings();switchNav('engine');" style="margin-top:0;font-size:12px;">🔑 API Keys ထည့်ရန်</button>
+      <button type="button" class="btn btn-sec" onclick="clearApkCache()" style="margin-top:0;font-size:12px;color:#ef4444;">🧹 Cache ရှင်းမည်</button>
     </div>
 
-    <div style="margin-top:10px;padding:7px;border-radius:9px;background:var(--input-bg);font-size:10.5px;color:var(--muted);text-align:center;">
-      PENO AI STUDIO PRO v6.3 • Royal Blue + Auto-Save
+    <div style="margin-top:12px;padding:8px;border-radius:10px;background:var(--input-bg);font-size:11px;color:var(--muted);text-align:center;">
+      PENO AI STUDIO PRO v6.1 • CapCut Editor + 10GB + 3Hr Turbo
     </div>
   </div>
 </div>
@@ -1291,491 +971,20 @@
   <button class="nav-item" id="nav-ai" onclick="switchNav('ai')"><span class="ico">✨</span><span>AI Video</span></button>
   <button class="nav-item" id="nav-live" onclick="switchNav('live')"><span class="ico">⚽</span><span>Live</span></button>
   <button class="nav-item" id="nav-engine" onclick="switchNav('engine')"><span class="ico">⚙️</span><span>Engine</span></button>
+  <button class="nav-item" id="nav-help" onclick="switchNav('help')"><span class="ico">❓</span><span>Help</span></button>
 </div>
 
 <script>
-const DEFAULT_API_BASE = "https://movie-recap-api-zqk9.onrender.com";
-function getApiBase() {
-  return (localStorage.getItem("peno_proxy_url") || DEFAULT_API_BASE).replace(/\/+$/, "");
-}
-
-function escHtml(s) {
-  return String(s ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
+const API_BASE = (localStorage.getItem("peno_proxy_url") || "https://movie-recap-api-zqk9.onrender.com").replace(/\/+$/, "");
 let projects = [];
 let activeProjId = null;
-let _currentNav = "recap";
 
 let subX = 0.50, subY = 0.78;
 let logoX = 0.86, logoY = 0.12;
 let blurX = 0.50, blurY = 0.84;
 
-/* Center Floating Mini Popup Box (for errors & missing items right where user is looking) */
-function showAlertBox(msg, type = "warn", actionLabel = "", onAction = null) {
-  const bg = document.getElementById("alertPopBg");
-  const icon = document.getElementById("alertPopIcon");
-  const title = document.getElementById("alertPopTitle");
-  const body = document.getElementById("alertPopMsg");
-  const btn = document.getElementById("alertPopActionBtn");
-  icon.innerText = type === "error" ? "❌" : (type === "ok" ? "✅" : "⚠️");
-  title.innerText = type === "error" ? "အမှားအယွင်း ဖြစ်ပေါ်ပါသည်" : (type === "ok" ? "အောင်မြင်ပါသည်" : "လိုအပ်ချက် စစ်ဆေးပါ");
-  body.innerText = msg;
-  if (actionLabel && typeof onAction === "function") {
-    btn.innerText = actionLabel;
-    btn.style.display = "block";
-    btn.onclick = () => { closeAlertBox(); onAction(); };
-  } else {
-    btn.style.display = "none";
-    btn.onclick = null;
-  }
-  bg.classList.add("open");
-}
-
-function closeAlertBox() {
-  document.getElementById("alertPopBg").classList.remove("open");
-}
-
-/* Auto-Save & Restore Workspace State */
-const PERSIST_IDS = [
-  "recapLang", "recapProvider", "recapMode", "scriptTextInput", "manualPromptText",
-  "recapVoice", "voicePitch", "voiceSpeed", "trTargetLang", "trProvider",
-  "trSubColor", "trSubBg", "trManualText", "aiLang", "aiProvider", "aiVoice",
-  "aiAspect", "aiScenes", "aiWatermark", "aiPrompt", "trimStart", "trimEnd",
-  "videoSpeed", "brightness", "contrast", "saturation", "blurMode", "blurEraser",
-  "blurW", "blurH", "recapAspect", "videoRotate", "videoZoom", "fontFamily",
-  "subColor", "subBgColor", "subBgCustom", "fontSize", "logoPos", "logoSize",
-  "recapWatermark", "recapOrigAudio"
-];
-const PERSIST_CHECKS = ["useCustomAudio", "alwaysMyVoice", "optFadeIO", "optSmartCut", "optMirror", "optAntiCopy"];
-
-function saveAppState() {
-  try {
-    const cleanProjs = projects.map(p => ({
-      id: p.id, title: p.title, duration: p.duration, lines: p.lines || []
-    }));
-    localStorage.setItem("peno_projects_v1", JSON.stringify(cleanProjs));
-    localStorage.setItem("peno_active_proj_id", activeProjId || "");
-    const ui = {
-      nav: _currentNav, subX, subY, logoX, logoY, blurX, blurY,
-      fields: {}, checks: {}
-    };
-    PERSIST_IDS.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) ui.fields[id] = el.value;
-    });
-    PERSIST_CHECKS.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) ui.checks[id] = el.checked;
-    });
-    localStorage.setItem("peno_ui_state_v1", JSON.stringify(ui));
-  } catch (_) {}
-}
-
-function syncTriggerLabel(selectId, btnId) {
-  const sel = document.getElementById(selectId);
-  const btn = document.getElementById(btnId);
-  if (sel && btn && sel.selectedIndex >= 0) {
-    btn.querySelector(".lbl").innerText = sel.options[sel.selectedIndex].text;
-  }
-}
-
-function restoreAppState() {
-  try {
-    const rawProjs = localStorage.getItem("peno_projects_v1");
-    if (rawProjs) {
-      projects = JSON.parse(rawProjs) || [];
-      activeProjId = localStorage.getItem("peno_active_proj_id") || (projects[0]?.id || null);
-    }
-    const rawUi = localStorage.getItem("peno_ui_state_v1");
-    if (rawUi) {
-      const ui = JSON.parse(rawUi);
-      if (ui.fields) {
-        Object.entries(ui.fields).forEach(([id, val]) => {
-          const el = document.getElementById(id);
-          if (el && val !== undefined) el.value = val;
-        });
-      }
-      if (ui.checks) {
-        Object.entries(ui.checks).forEach(([id, val]) => {
-          const el = document.getElementById(id);
-          if (el) el.checked = !!val;
-        });
-      }
-      if (typeof ui.subX === "number") { subX = ui.subX; subY = ui.subY; setSubPreset(subX, subY); }
-      if (typeof ui.logoX === "number") { logoX = ui.logoX; logoY = ui.logoY; }
-      if (typeof ui.blurX === "number") { blurX = ui.blurX; blurY = ui.blurY; }
-      if (ui.fields?.manualPromptText) {
-        document.getElementById("manualPromptBox").style.display = "block";
-      }
-      if (ui.nav && ui.nav !== "help") switchNav(ui.nav, true);
-    }
-  } catch (_) {}
-  syncTriggerLabel("recapLang", "recapLangBtn");
-  syncTriggerLabel("recapVoice", "recapVoiceBtn");
-  syncTriggerLabel("trTargetLang", "trTargetLangBtn");
-  syncTriggerLabel("aiLang", "aiLangBtn");
-  syncTriggerLabel("aiVoice", "aiVoiceBtn");
-  document.getElementById("pitchVal").innerText = document.getElementById("voicePitch").value + "x";
-  document.getElementById("vSpeedVal").innerText = document.getElementById("voiceSpeed").value + "x";
-  document.getElementById("vidSpdVal").innerText = document.getElementById("videoSpeed").value + "x";
-  document.getElementById("brVal").innerText = document.getElementById("brightness").value;
-  document.getElementById("ctVal").innerText = document.getElementById("contrast").value;
-  document.getElementById("satVal").innerText = document.getElementById("saturation").value;
-  document.getElementById("zoomVal").innerText = document.getElementById("videoZoom").value + "x";
-  document.getElementById("fSizeVal").innerText = document.getElementById("fontSize").value;
-  document.getElementById("lgSizeVal").innerText = document.getElementById("logoSize").value;
-}
-
-
-/* Pro Multi-Voice Library ("Your voices" + "Ready-made") */
-let _voiceSheetTarget = { selectId: "recapVoice", btnId: "recapVoiceBtn" };
-let _activeCustomVoiceId = localStorage.getItem("peno_active_custom_voice_id") || "";
-const ORB_CLASSES = ["orb-blue", "orb-cyan", "orb-indigo", "orb-teal"];
-
-function getSavedVoicesMeta() {
-  try { return JSON.parse(localStorage.getItem("peno_custom_voices_meta") || "[]"); } catch (_) { return []; }
-}
-function setSavedVoicesMeta(list) {
-  localStorage.setItem("peno_custom_voices_meta", JSON.stringify(list));
-}
-
-function makeWaveHtml() {
-  const heights = [4, 9, 6, 11, 5, 10, 7, 12, 4, 8, 11, 6, 9, 5, 10, 7, 4, 9, 6, 11, 5, 8];
-  return '<div class="voice-wave">' + heights.map(h => `<span style="height:${h}px"></span>`).join("") + "</div>";
-}
-
-function openVoiceLibrarySheet(selectId, btnId) {
-  _voiceSheetTarget = { selectId, btnId };
-  document.getElementById("voiceSearchInput").value = "";
-  renderVoiceLibrary();
-  document.getElementById("voiceSheetBg").classList.add("open");
-}
-
-function closeVoiceSheet() {
-  document.getElementById("voiceSheetBg").classList.remove("open");
-}
-
-function renderVoiceLibrary() {
-  const listEl = document.getElementById("voiceLibraryList");
-  const q = (document.getElementById("voiceSearchInput").value || "").trim().toLowerCase();
-  const sel = document.getElementById(_voiceSheetTarget.selectId);
-  const useCustom = document.getElementById("useCustomAudio").checked;
-  const customList = getSavedVoicesMeta().filter(v => !q || v.name.toLowerCase().includes(q));
-  const readyList = Array.from(sel.options).filter(o => !q || o.text.toLowerCase().includes(q) || o.value.toLowerCase().includes(q));
-
-  let htmlOut = "";
-  if (customList.length) {
-    htmlOut += `<div class="voice-sec-hdr">Your voices (${customList.length})</div>`;
-    htmlOut += customList.map((v, i) => {
-      const active = useCustom && _activeCustomVoiceId === v.id;
-      const pKey = "custom:" + v.id;
-      const isPlaying = _playingVoiceKey === pKey;
-      const isLoading = _loadingVoiceKey === pKey;
-      const orb = ORB_CLASSES[i % ORB_CLASSES.length];
-      return `<div class="voice-card ${active ? "active" : ""} ${isPlaying ? "playing" : ""} ${isLoading ? "loading" : ""}" data-vkey="${escHtml(pKey)}" onclick="selectCustomVoiceItem('${escHtml(v.id)}')">
-        <div class="voice-orb ${orb}"><span class="orb-mic">🎙️</span><span class="orb-chk">✓</span></div>
-        <div class="voice-info">
-          <div class="voice-name">${escHtml(v.name)}</div>
-          ${makeWaveHtml()}
-        </div>
-        <button type="button" class="v-act-btn" onclick="event.stopPropagation();renameCustomVoice('${escHtml(v.id)}')" title="Rename">✏️</button>
-        <button type="button" class="v-act-btn play ${isPlaying ? "is-playing" : ""} ${isLoading ? "is-loading" : ""}" onclick="event.stopPropagation();playCustomVoiceById('${escHtml(v.id)}')" title="Play">${isLoading ? "⏳" : (isPlaying ? "⏹" : "▶")}</button>
-      </div>`;
-    }).join("");
-  }
-
-  htmlOut += `<div class="voice-sec-hdr">Ready-made</div>`;
-  htmlOut += readyList.map((o, i) => {
-    const active = !useCustom && sel.value === o.value;
-    const pKey = "ready:" + o.value;
-    const isPlaying = _playingVoiceKey === pKey;
-    const isLoading = _loadingVoiceKey === pKey;
-    const orb = ORB_CLASSES[(i + 1) % ORB_CLASSES.length];
-    return `<div class="voice-card ${active ? "active" : ""} ${isPlaying ? "playing" : ""} ${isLoading ? "loading" : ""}" data-vkey="${escHtml(pKey)}" onclick="selectReadyVoiceItem('${escHtml(o.value)}')">
-      <div class="voice-orb ${orb}"><span class="orb-chk">✓</span></div>
-      <div class="voice-info">
-        <div class="voice-name">${escHtml(o.text)}</div>
-        ${makeWaveHtml()}
-      </div>
-      <button type="button" class="v-act-btn play ${isPlaying ? "is-playing" : ""} ${isLoading ? "is-loading" : ""}" onclick="event.stopPropagation();playReadyVoiceByKey('${escHtml(o.value)}')" title="Play">${isLoading ? "⏳" : (isPlaying ? "⏹" : "▶")}</button>
-    </div>`;
-  }).join("");
-
-  listEl.innerHTML = htmlOut;
-}
-
-async function selectCustomVoiceItem(vid) {
-  const list = getSavedVoicesMeta();
-  const item = list.find(x => x.id === vid);
-  if (!item) return;
-  _activeCustomVoiceId = vid;
-  localStorage.setItem("peno_active_custom_voice_id", vid);
-  const blob = await idbGetVideo("voice_blob_" + vid);
-  if (blob) {
-    await idbPutVideo(SAVED_VOICE_KEY, blob);
-    localStorage.setItem("peno_saved_voice_name", item.name);
-  }
-  document.getElementById("useCustomAudio").checked = true;
-  document.getElementById("alwaysMyVoice").checked = true;
-  const btn = document.getElementById(_voiceSheetTarget.btnId);
-  if (btn) btn.querySelector(".lbl").innerText = "🎙️ " + item.name;
-  const p = getActiveProj();
-  if (p) p._audioUploaded = false;
-  renderSavedVoiceBar();
-  saveAppState();
-  closeVoiceSheet();
-  showToast("🎙️ ကိုယ်ပိုင်အသံ ရွေးပြီး: " + item.name);
-}
-
-function selectReadyVoiceItem(val) {
-  const sel = document.getElementById(_voiceSheetTarget.selectId);
-  const btn = document.getElementById(_voiceSheetTarget.btnId);
-  sel.value = val;
-  document.getElementById("useCustomAudio").checked = false;
-  document.getElementById("alwaysMyVoice").checked = false;
-  const opt = sel.options[sel.selectedIndex];
-  if (btn && opt) btn.querySelector(".lbl").innerText = opt.text;
-  saveAppState();
-  closeVoiceSheet();
-  if (opt) showToast("✅ " + opt.text);
-}
-
-async function renameCustomVoice(vid) {
-  const list = getSavedVoicesMeta();
-  const item = list.find(x => x.id === vid);
-  if (!item) return;
-  const nn = prompt("အသံနာမည် အသစ်ရိုက်ထည့်ပါ:", item.name);
-  if (nn && nn.trim()) {
-    item.name = nn.trim();
-    setSavedVoicesMeta(list);
-    if (_activeCustomVoiceId === vid) {
-      localStorage.setItem("peno_saved_voice_name", item.name);
-      renderSavedVoiceBar();
-    }
-    renderVoiceLibrary();
-  }
-}
-
-let _playingVoiceKey = null;
-let _loadingVoiceKey = null;
-
-function stopVoiceSamplePlayback() {
-  const aud = document.getElementById("voicePreviewPlayer");
-  if (aud) { aud.pause(); aud.currentTime = 0; }
-  _playingVoiceKey = null;
-  _loadingVoiceKey = null;
-  renderVoiceLibrary();
-}
-
-function attachVoicePlayerHooks(aud) {
-  if (!aud || aud._penoHooked) return;
-  aud._penoHooked = true;
-  aud.addEventListener("ended", () => {
-    _playingVoiceKey = null;
-    _loadingVoiceKey = null;
-    renderVoiceLibrary();
-  });
-  aud.addEventListener("pause", () => {
-    if (aud.ended || aud.currentTime === 0) return;
-    _playingVoiceKey = null;
-    _loadingVoiceKey = null;
-    renderVoiceLibrary();
-  });
-}
-
-async function playCustomVoiceById(vid) {
-  const pKey = "custom:" + vid;
-  if (_playingVoiceKey === pKey) { stopVoiceSamplePlayback(); return; }
-  const blob = await idbGetVideo("voice_blob_" + vid);
-  if (!blob) { showAlertBox("အသံဖိုင် မတွေ့ပါ။", "warn"); return; }
-  const aud = document.getElementById("voicePreviewPlayer");
-  attachVoicePlayerHooks(aud);
-  aud.pause();
-  _loadingVoiceKey = null;
-  _playingVoiceKey = pKey;
-  renderVoiceLibrary();
-  aud.src = URL.createObjectURL(blob);
-  aud.style.display = "block";
-  aud.play().catch(() => { _playingVoiceKey = null; renderVoiceLibrary(); });
-  showToast("🔊 ကိုယ်ပိုင်အသံ ဖွင့်နေပါပြီ");
-}
-
-async function playReadyVoiceByKey(vkey) {
-  const pKey = "ready:" + vkey;
-  if (_playingVoiceKey === pKey) { stopVoiceSamplePlayback(); return; }
-  if (_loadingVoiceKey === pKey) return;
-  const aud = document.getElementById("voicePreviewPlayer");
-  attachVoicePlayerHooks(aud);
-  aud.pause();
-  _playingVoiceKey = null;
-  _loadingVoiceKey = pKey;
-  renderVoiceLibrary();
-  try {
-    const res = await fetch(getApiBase() + "/voice_preview", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        voice: vkey,
-        voice_pitch: parseFloat(document.getElementById("voicePitch").value),
-        voice_speed: parseFloat(document.getElementById("voiceSpeed").value),
-        text: "မင်္ဂလာပါ၊ ဒီနေ့တော့ ဇာတ်ကားကောင်းလေးတစ်ကားကို ပြောပြပေးပါမယ်။",
-        elevenlabs_key: localStorage.getItem("peno_eleven_key") || ""
-      })
-    });
-    if (!res.ok) throw new Error("Voice Preview Error");
-    const blob = await res.blob();
-    if (_loadingVoiceKey !== pKey) return;
-    _loadingVoiceKey = null;
-    _playingVoiceKey = pKey;
-    renderVoiceLibrary();
-    aud.src = URL.createObjectURL(blob);
-    aud.style.display = "block";
-    aud.play().catch(() => { _playingVoiceKey = null; renderVoiceLibrary(); });
-  } catch (e) {
-    _loadingVoiceKey = null;
-    _playingVoiceKey = null;
-    renderVoiceLibrary();
-    showAlertBox(e.message, "error");
-  }
-}
-
-function openNewVoicePrompt() {
-  document.getElementById("newVoiceNameInput").value = "ကျွန်ုပ်၏ အသံ " + (getSavedVoicesMeta().length + 1);
-  document.getElementById("newVoiceStatus").innerText = "";
-  document.getElementById("newVoiceModal").classList.add("open");
-}
-function closeNewVoiceModal() {
-  document.getElementById("newVoiceModal").classList.remove("open");
-}
-
-async function addNewVoiceToLibrary(blob, fallbackName) {
-  const customName = (document.getElementById("newVoiceNameInput").value || "").trim() || fallbackName || "My Voice";
-  const vid = "v_" + Date.now();
-  await idbPutVideo("voice_blob_" + vid, blob);
-  const list = getSavedVoicesMeta();
-  list.unshift({ id: vid, name: customName });
-  setSavedVoicesMeta(list);
-  closeNewVoiceModal();
-  await selectCustomVoiceItem(vid);
-}
-
-async function addNewVoiceFromFile(file) {
-  if (!file) return;
-  await addNewVoiceToLibrary(file, file.name);
-}
-
-let _modalRec = null, _modalChunks = [];
-async function toggleModalMicRecord() {
-  const btn = document.getElementById("modalRecBtn");
-  const st = document.getElementById("newVoiceStatus");
-  if (_modalRec && _modalRec.state === "recording") {
-    _modalRec.stop();
-    btn.innerText = "🔴 Mic ဖြင့်သွင်းမည်";
-    return;
-  }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    _modalChunks = [];
-    _modalRec = new MediaRecorder(stream);
-    _modalRec.ondataavailable = e => { if (e.data.size > 0) _modalChunks.push(e.data); };
-    _modalRec.onstop = async () => {
-      stream.getTracks().forEach(t => t.stop());
-      const blob = new Blob(_modalChunks, { type: "audio/webm" });
-      await addNewVoiceToLibrary(blob, "ကျွန်ုပ်၏ အသံ");
-    };
-    _modalRec.start();
-    btn.innerText = "⏹️ ရပ်မည်";
-    st.innerText = "🎙️ အသံသွင်းနေပါတယ်... ပြီးရင် ရပ်မည် နှိပ်ပါ";
-  } catch (e) {
-    st.innerText = "❌ Mic မရပါ: " + e.message;
-  }
-}
-
-/* Universal Compact Bottom Sheet Picker */
-let _pickerCtx = null;
-
-function openPickerSheet(selectId, btnId, titleText, voiceSelectId) {
-  _pickerCtx = { selectId, btnId, voiceSelectId };
-  const sel = document.getElementById(selectId);
-  const bg = document.getElementById("pickerSheetBg");
-  const card = document.getElementById("pickerPopoverCard");
-  document.getElementById("pickerSheetTitle").innerText = titleText || "ရွေးချယ်ပါ";
-  const srch = document.getElementById("pickerSearchInput");
-  srch.value = "";
-  srch.style.display = (sel && sel.options.length > 7) ? "block" : "none";
-  renderPickerSheetList();
-  bg.classList.add("open");
-
-  const btn = btnId ? document.getElementById(btnId) : null;
-  if (btn && card) {
-    const r = btn.getBoundingClientRect();
-    const cw = card.offsetWidth || 270;
-    const ch = card.offsetHeight || 200;
-    let left = r.left;
-    if (left + cw > window.innerWidth - 12) left = window.innerWidth - cw - 12;
-    if (left < 12) left = 12;
-    let top = r.bottom + 6;
-    if (top + ch > window.innerHeight - 14) {
-      const above = r.top - ch - 6;
-      top = above >= 12 ? above : Math.max(12, window.innerHeight - ch - 14);
-    }
-    card.style.left = Math.round(left) + "px";
-    card.style.top = Math.round(top) + "px";
-  }
-}
-
-function closePickerSheet() {
-  document.getElementById("pickerSheetBg").classList.remove("open");
-}
-
-function renderPickerSheetList() {
-  if (!_pickerCtx) return;
-  const sel = document.getElementById(_pickerCtx.selectId);
-  const q = (document.getElementById("pickerSearchInput").value || "").trim().toLowerCase();
-  const listEl = document.getElementById("pickerSheetList");
-  const opts = Array.from(sel.options).filter(o => !q || o.text.toLowerCase().includes(q) || o.value.toLowerCase().includes(q));
-  if (!opts.length) {
-    listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;font-size:11.5px;">ကိုက်ညီသော အချက်အလက် မတွေ့ပါ</div>`;
-    return;
-  }
-  listEl.innerHTML = opts.map(o => {
-    const active = o.value === sel.value;
-    return `<button type="button" class="picker-opt ${active ? "active" : ""}" onclick="pickSheetOption('${escHtml(o.value)}')">
-      <span>${escHtml(o.text)}</span>
-      <span class="picker-radio"></span>
-    </button>`;
-  }).join("");
-}
-
-function pickSheetOption(val) {
-  if (!_pickerCtx) return;
-  const sel = document.getElementById(_pickerCtx.selectId);
-  const btn = document.getElementById(_pickerCtx.btnId);
-  sel.value = val;
-  const opt = sel.options[sel.selectedIndex];
-  if (btn && opt) {
-    btn.querySelector(".lbl").innerText = opt.text;
-    showToast("✅ " + opt.text);
-  }
-  if (_pickerCtx.voiceSelectId) {
-    syncVoiceToLang(_pickerCtx.selectId, _pickerCtx.voiceSelectId);
-  }
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  syncAllPickerTriggers();
-  saveAppState();
-  closePickerSheet();
-}
-
 function fillAiPrompt(txt) {
   document.getElementById("aiPrompt").value = txt;
-  saveAppState();
-  showToast("✨ ဇာတ်လမ်းနမူနာ ထည့်ပြီးပါပြီ!");
   document.getElementById("status").innerText = "✨ ဇာတ်လမ်းနမူနာ ထည့်ပြီးပါပြီ — ဖန်တီးမည် နှိပ်နိုင်ပါပြီ!";
 }
 
@@ -1791,7 +1000,6 @@ function applyQuickPreset(type) {
     document.getElementById("videoZoom").value = "1.05";
     document.getElementById("zoomVal").innerText = "1.05x";
     st.innerText = "🔥 TikTok Viral Preset သတ်မှတ်ပြီးပါပြီ!";
-    showToast("🔥 TikTok Viral Preset သတ်မှတ်ပြီး!");
   } else if (type === "cinema") {
     document.getElementById("recapAspect").value = "16:9";
     document.getElementById("optMirror").checked = false;
@@ -1801,7 +1009,6 @@ function applyQuickPreset(type) {
     document.getElementById("videoZoom").value = "1.0";
     document.getElementById("zoomVal").innerText = "1.0x";
     st.innerText = "🎬 Cinema Recap Preset သတ်မှတ်ပြီးပါပြီ!";
-    showToast("🎬 Cinema Recap Preset သတ်မှတ်ပြီး!");
   } else if (type === "maxcopy") {
     document.getElementById("optMirror").checked = true;
     document.getElementById("optAntiCopy").checked = true;
@@ -1813,12 +1020,9 @@ function applyQuickPreset(type) {
     document.getElementById("blurEraser").value = "auto_sub";
     onBlurEraserChange();
     st.innerText = "🛡️ Max Anti-Copy Preset သတ်မှတ်ပြီးပါပြီ!";
-    showToast("🛡️ Max Anti-Copy Preset သတ်မှတ်ပြီး!");
   }
-  syncTriggerLabel("recapVoice", "recapVoiceBtn");
   updateCanvasAspect();
   updateLivePreview();
-  saveAppState();
 }
 
 function makeDraggable(el, onMove) {
@@ -1843,7 +1047,6 @@ function makeDraggable(el, onMove) {
   el.addEventListener("pointerup", e => {
     dragging = false;
     try { el.releasePointerCapture(e.pointerId); } catch (_) {}
-    saveAppState();
   });
 }
 
@@ -1872,9 +1075,7 @@ function setSubPreset(x, y) {
     sub.style.left = (x * 100) + "%";
     sub.style.top = (y * 100) + "%";
   }
-  const info = document.getElementById("dragCoordInfo");
-  if (info) info.innerText = `စာသား: ${Math.round(y*100)}%`;
-  saveAppState();
+  document.getElementById("dragCoordInfo").innerText = `စာသား: ${Math.round(y*100)}%`;
 }
 
 function previewAndUploadLogo(file) {
@@ -1945,7 +1146,7 @@ async function previewVoice() {
   btn.disabled = true;
   btn.innerText = "⏳ အသံနမူနာ ထုတ်နေပါတယ်...";
   try {
-    const res = await fetch(getApiBase() + "/voice_preview", {
+    const res = await fetch(API_BASE + "/voice_preview", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -1961,12 +1162,11 @@ async function previewVoice() {
     aud.src = URL.createObjectURL(blob);
     aud.style.display = "block";
     aud.play().catch(() => {});
-    showToast("🔊 အသံနမူနာ ဖွင့်နေပါပြီ");
   } catch (e) {
-    showAlertBox(e.message, "error");
+    document.getElementById("status").innerText = "❌ " + e.message;
   } finally {
     btn.disabled = false;
-    btn.innerText = "🔊 အသံစမ်းမည်";
+    btn.innerText = "🔊 ရွေးထားတဲ့ အသံကို စမ်းနားထောင်မည်";
   }
 }
 
@@ -1975,7 +1175,7 @@ async function toggleMicRecord() {
   const st = document.getElementById("customAudioStatus");
   if (mediaRec && mediaRec.state === "recording") {
     mediaRec.stop();
-    btn.innerText = "🔴 အသံသွင်း";
+    btn.innerText = "🔴 အသံစသွင်းမည် (Mic)";
     return;
   }
   try {
@@ -1988,22 +1188,20 @@ async function toggleMicRecord() {
       const blob = new Blob(recChunks, { type: "audio/webm" });
       const file = new File([blob], "recorded_voice.webm", { type: "audio/webm" });
       document.getElementById("useCustomAudio").checked = true;
-      saveAppState();
       await uploadCustomAudio(file);
     };
     mediaRec.start();
     btn.innerText = "⏹️ အသံသွင်းတာ ရပ်မည်";
     st.innerText = "🎙️ ကိုယ်ပိုင်အသံ သွင်းနေပါတယ်... (ပြီးရင် ရပ်မည် နှိပ်ပါ)";
-    showToast("🎙️ အသံသွင်းနေပါပြီ...");
   } catch (e) {
-    showAlertBox("Mic ခွင့်ပြုချက် မရပါ (သို့) ဖိုင်ရွေးသုံးပါ:\n" + e.message, "error");
+    st.innerText = "❌ Mic ခွင့်ပြုချက် မရပါ (သို့) ဖိုင်ရွေးသုံးပါ: " + e.message;
   }
 }
 
 async function checkServerPill() {
   const pill = document.getElementById("srvPill");
   try {
-    const res = await fetch(getApiBase() + "/");
+    const res = await fetch(API_BASE + "/");
     if (res.ok) {
       pill.innerText = "🟢 Online";
       pill.style.color = "#22c55e";
@@ -2013,38 +1211,6 @@ async function checkServerPill() {
   } catch (_) {
     pill.innerText = "🟡 Waking...";
   }
-}
-
-
-function enhanceAllSelects() {
-  document.querySelectorAll("select").forEach(sel => {
-    if (sel.style.display === "none" || sel.dataset.enhanced === "1") return;
-    sel.dataset.enhanced = "1";
-    sel.style.display = "none";
-    const btnId = sel.id ? (sel.id + "_pickerBtn") : ("picker_" + Math.random().toString(36).slice(2, 8));
-    let title = "ရွေးချယ်ပါ";
-    const prev = sel.previousElementSibling;
-    if (prev && prev.tagName === "LABEL") title = prev.innerText.trim();
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "picker-trigger";
-    btn.id = btnId;
-    btn.dataset.forSelect = sel.id || "";
-    const curOpt = sel.options[sel.selectedIndex];
-    btn.innerHTML = `<span class="lbl">${escHtml(curOpt ? curOpt.text : "")}</span><span>▾</span>`;
-    btn.onclick = () => openPickerSheet(sel.id, btnId, title, null);
-    sel.insertAdjacentElement("afterend", btn);
-  });
-}
-
-function syncAllPickerTriggers() {
-  document.querySelectorAll("button.picker-trigger[data-for-select]").forEach(btn => {
-    const sel = document.getElementById(btn.dataset.forSelect);
-    if (!sel) return;
-    const opt = sel.options[sel.selectedIndex];
-    const lbl = btn.querySelector(".lbl");
-    if (lbl && opt) lbl.innerText = opt.text;
-  });
 }
 
 window.onload = () => {
@@ -2062,17 +1228,9 @@ window.onload = () => {
   document.getElementById("apkAutoWake").checked = (localStorage.getItem("peno_apk_autowake") !== "0");
   if (document.getElementById("apkAutoWake").checked) { checkServerPill(); }
   initEditorDraggables();
-  enhanceAllSelects(); restoreAppState(); syncAllPickerTriggers(); if (getActiveProj()) restoreLocalPreviewForProject(getActiveProj());
-  renderSavedVoiceBar();
   renderProjects();
-  renderLinesEditor();
-  updateTrActiveInfo();
   restoreLastSavedVideo();
   resumeBackgroundJob();
-  setTimeout(() => {
-    const sp = document.getElementById("splashScreen");
-    if (sp) sp.classList.add("hide");
-  }, 950);
 };
 
 function syncVoiceToLang(langId, voiceId) {
@@ -2084,28 +1242,20 @@ function syncVoiceToLang(langId, voiceId) {
     es: "es-ES-ElviraNeural", fr: "fr-FR-DeniseNeural", de: "de-DE-KatjaNeural", pt: "pt-BR-FranciscaNeural",
     ru: "ru-RU-SvetlanaNeural", ar: "ar-SA-ZariyahNeural", it: "it-IT-ElsaNeural", tr: "tr-TR-EmelNeural"
   };
-  if (map[lang]) {
-    document.getElementById(voiceId).value = map[lang];
-    syncTriggerLabel(voiceId, voiceId + "Btn");
-  }
+  if (map[lang]) document.getElementById(voiceId).value = map[lang];
 }
 
 function toggleTheme() {
   const isLight = document.body.classList.toggle("light");
   localStorage.setItem("peno_theme", isLight ? "light" : "dark");
   document.getElementById("themeBtn").innerText = isLight ? "🌙" : "☀️";
-  showToast(isLight ? "☀️ Light Mode ပြောင်းပြီး" : "🌙 Dark Mode ပြောင်းပြီး");
 }
 
-function switchNav(name, silent) {
-  _currentNav = name;
+function switchNav(name) {
   document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  const navBtn = document.getElementById("nav-" + name);
-  if (navBtn) navBtn.classList.add("active");
-  const panel = document.getElementById("panel-" + name);
-  if (panel) panel.classList.add("active");
-  if (!silent) saveAppState();
+  document.getElementById("nav-" + name).classList.add("active");
+  document.getElementById("panel-" + name).classList.add("active");
 }
 
 function saveKeys() {
@@ -2114,9 +1264,7 @@ function saveKeys() {
   localStorage.setItem("peno_polli_key", document.getElementById("polliKey").value.trim());
   localStorage.setItem("peno_eleven_key", document.getElementById("elevenKey").value.trim());
   localStorage.setItem("peno_proxy_url", document.getElementById("proxyUrl").value.trim());
-  showToast("✅ Settings သိမ်းပြီးပါပြီ!");
   document.getElementById("status").innerText = "✅ Settings သိမ်းပြီးပါပြီ!";
-  checkServerPill();
 }
 
 async function wakeServer() {
@@ -2124,19 +1272,17 @@ async function wakeServer() {
   const pill = document.getElementById("srvPill");
   pill.innerText = "🟡 Waking...";
   st.innerText = "⏳ Server ကို နှိုးနေပါတယ် (၁ မိနစ်ခန့် စောင့်ပါ)...";
-  showToast("⚡ Server ကို နှိုးနေပါတယ်...");
   try {
-    const res = await fetch(getApiBase() + "/");
+    const res = await fetch(API_BASE + "/");
     if (res.ok) {
       pill.innerText = "🟢 Online";
       pill.style.color = "#22c55e";
       st.innerText = "✅ Server အသင့်ဖြစ်ပါပြီ!";
-      showToast("🟢 Server Online ဖြစ်ပါပြီ!");
     } else {
-      showAlertBox("Server Error: " + res.status, "error");
+      st.innerText = "⚠️ Server Error: " + res.status;
     }
   } catch (e) {
-    showAlertBox("Server ချိတ်ဆက်မရပါ: " + e.message, "error");
+    st.innerText = "❌ ချိတ်ဆက်မရပါ: " + e.message;
   }
 }
 
@@ -2180,11 +1326,10 @@ function selectProject(id) {
   renderProjects();
   renderLinesEditor();
   updateTrActiveInfo();
-  saveAppState();
   const p = getActiveProj();
   const ep = document.getElementById("editorPreview");
   if (ep && id) {
-    ep.src = (p && p.localUrl) ? p.localUrl : (getApiBase() + "/project_stream/" + id);
+    ep.src = (p && p.localUrl) ? p.localUrl : (API_BASE + "/project_stream/" + id);
     ep.load();
     updateCanvasAspect();
     updateLivePreview();
@@ -2198,10 +1343,7 @@ function openEditor(id) {
 
 function openEditorForActive() {
   const p = getActiveProj();
-  if (!p) {
-    showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn");
-    return;
-  }
+  if (!p) { document.getElementById("status").innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
   openEditor(p.id);
 }
 
@@ -2226,6 +1368,7 @@ function updateCanvasAspect() {
   else { canvas.style.aspectRatio = "auto"; canvas.style.width = "100%"; canvas.style.height = "100%"; }
 }
 
+
 function openMyMovies() {
   renderMyMoviesModal();
   document.getElementById("myMoviesModal").classList.add("open");
@@ -2239,27 +1382,25 @@ async function renderMyMoviesModal() {
   let list = [];
   try { list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]"); } catch (_) {}
   if (!list.length) {
-    box.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:11.5px;">လုပ်ပြီးသား Movie မရှိသေးပါ။ Recap (သို့) Translate မှ Export ထုတ်လိုက်ပါ!</div>`;
+    box.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:12px;">လုပ်ပြီးသား Movie မရှိသေးပါ။ Recap (သို့) Translate မှ Export ထုတ်လိုက်ပါ!</div>`;
     return;
   }
   const items = await Promise.all(list.map(async (v, i) => {
     const cached = await idbGetVideo(v.url);
     const sizeMb = cached ? (cached.size / (1024 * 1024)).toFixed(1) + " MB" : "Cloud";
-    const sUrl = escHtml(v.url);
-    const sName = escHtml(v.filename);
     return `
-      <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:11px;padding:9px;">
+      <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div style="min-width:0;flex:1;">
-            <div style="font-size:11.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🎬 ${sName}</div>
-            <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">🕒 ${escHtml(v.time)} • 💾 ${sizeMb}</div>
+            <div style="font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🎬 ${v.filename}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">🕒 ${v.time} • 💾 ${sizeMb}</div>
           </div>
           <button type="button" class="del-btn" onclick="deleteSavedMovie(${i})" title="ဖျက်မည်">🗑️</button>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:7px;">
-          <button type="button" class="btn btn-sec" style="margin-top:0;padding:6px;font-size:11px;" onclick="playSavedMovie('${sUrl}','${sName}')">▶️ ကြည့်</button>
-          <button type="button" class="btn" style="margin-top:0;padding:6px;font-size:11px;background:#16a34a;" onclick="downloadSavedMovie('${sUrl}','${sName}')">⬇️ Save</button>
-          <button type="button" class="btn btn-sec" style="margin-top:0;padding:6px;font-size:11px;" onclick="shareSavedMovie('${sUrl}','${sName}')">📤 Share</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;">
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="playSavedMovie('${v.url}','${v.filename}')">▶️ ကြည့်မည်</button>
+          <button type="button" class="btn" style="margin-top:0;padding:7px;font-size:11px;background:#16a34a;" onclick="downloadSavedMovie('${v.url}','${v.filename}')">⬇️ Save</button>
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="shareSavedMovie('${v.url}','${v.filename}')">📤 Share</button>
         </div>
       </div>`;
   }));
@@ -2309,7 +1450,6 @@ function saveApkPrefs() {
   localStorage.setItem("peno_apk_quality", document.getElementById("apkQuality").value);
   localStorage.setItem("peno_apk_lang", document.getElementById("apkLang").value);
   localStorage.setItem("peno_apk_autowake", document.getElementById("apkAutoWake").checked ? "1" : "0");
-  showToast("✅ APK Settings သိမ်းပြီး!");
 }
 
 async function clearApkCache() {
@@ -2330,8 +1470,7 @@ function markTrim(which) {
   const t = Math.round((ep.currentTime || 0) * 10) / 10;
   if (which === "start") document.getElementById("trimStart").value = t;
   else document.getElementById("trimEnd").value = t;
-  saveAppState();
-  showToast(`✂️ Trim ${which === "start" ? "Start" : "End"}: ${t}s`);
+  document.getElementById("status").innerText = `✂️ Trim ${which === "start" ? "Start" : "End"} ကို ${t}s မှာ မှတ်ပြီးပါပြီ!`;
 }
 
 function getSelectedSubBg() {
@@ -2373,15 +1512,15 @@ function updateLivePreview() {
     const ff = document.getElementById("fontFamily")?.value || "padauk_bold";
     const fMap = {
       padauk_bold: ["'Padauk', sans-serif", "700", "normal", "0px"],
-      noto_sans_bold: ["'Noto Sans Myanmar', sans-serif", "700", "normal", "1.4px"],
-      noto_serif_bold: ["'Noto Serif Myanmar', serif", "700", "normal", "0.6px"],
-      tharlon: ["'Tharlon', 'Noto Sans Myanmar', sans-serif", "400", "normal", "0.2px"],
-      padauk_book_bold: ["'Padauk', sans-serif", "700", "normal", "0.8px"],
-      noto_sans: ["'Noto Sans Myanmar', sans-serif", "400", "normal", "0px"],
-      noto_serif: ["'Noto Serif Myanmar', serif", "400", "normal", "0px"],
       padauk: ["'Padauk', sans-serif", "400", "normal", "0px"],
-      padauk_book: ["'Padauk', sans-serif", "400", "normal", "0.9px"],
-      padauk_italic: ["'Padauk', sans-serif", "700", "italic", "0.4px"]
+      padauk_book: ["'Padauk', sans-serif", "500", "normal", "0.5px"],
+      padauk_book_bold: ["'Padauk', sans-serif", "700", "normal", "0.5px"],
+      noto_sans: ["'Noto Sans Myanmar', sans-serif", "400", "normal", "0px"],
+      noto_sans_bold: ["'Noto Sans Myanmar', sans-serif", "700", "normal", "1.5px"],
+      noto_serif: ["'Noto Serif Myanmar', serif", "400", "normal", "0px"],
+      noto_serif_bold: ["'Noto Serif Myanmar', serif", "700", "normal", "0.8px"],
+      padauk_italic: ["'Padauk', sans-serif", "700", "italic", "0px"],
+      noto_sans_italic: ["'Noto Sans Myanmar', sans-serif", "700", "italic", "1px"]
     };
     const fStyle = fMap[ff] || fMap.padauk_bold;
     sub.style.fontFamily = fStyle[0];
@@ -2404,27 +1543,26 @@ function deleteProject(e, id) {
   projects = projects.filter(p => p.id !== id);
   if (activeProjId === id) activeProjId = projects[0]?.id || null;
   selectProject(activeProjId);
-  showToast("🗑️ ဗီဒီယို ဖျက်ပြီးပါပြီ");
 }
 
 function renderProjects() {
   const el = document.getElementById("projectList");
   if (!projects.length) {
-    el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:11px;padding:6px;">ဗီဒီယို မရှိသေးပါ—Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။</div>`;
+    el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:6px;">ဗီဒီယို မရှိသေးပါ—Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။</div>`;
     return;
   }
   el.innerHTML = projects.map(p => `
-    <div class="vid-card ${p.id === activeProjId ? 'selected' : ''}" onclick="openEditor('${escHtml(p.id)}')">
+    <div class="vid-card ${p.id === activeProjId ? 'selected' : ''}" onclick="openEditor('${p.id}')">
       <div class="vid-thumb">🎬</div>
       <div class="vid-meta">
-        <div class="vid-title">${escHtml(p.title)}</div>
+        <div class="vid-title">${p.title}</div>
         <div class="badges">
           <span class="badge">${p.duration}s</span>
           <span class="badge cc">CC</span>
           <span class="badge">🎙️ ${p.lines.length}</span><span class="badge" style="background:rgba(56,189,248,0.2);color:#38bdf8;">✂️ Edit</span>
         </div>
       </div>
-      <button class="del-btn" style="background:rgba(56,189,248,0.18);color:#38bdf8;margin-right:3px;" onclick="previewProject(event, '${escHtml(p.id)}')" title="Play">▶️</button><button class="del-btn" onclick="deleteProject(event, '${escHtml(p.id)}')">🗑️</button>
+      <button class="del-btn" style="background:rgba(56,189,248,0.18);color:#38bdf8;margin-right:6px;" onclick="previewProject(event, '${p.id}')" title="Play">▶️</button><button class="del-btn" onclick="deleteProject(event, '${p.id}')">🗑️</button>
     </div>
   `).join("");
 }
@@ -2438,14 +1576,14 @@ function renderLinesEditor() {
   cont.innerHTML = p.lines.map((txt, idx) => `
     <div class="line-item" style="align-items:center;">
       <div class="line-num">${idx + 1}</div>
-      <textarea oninput="updateLine(${idx}, this.value)">${escHtml(txt)}</textarea>
+      <textarea oninput="updateLine(${idx}, this.value)">${txt}</textarea>
       <div style="display:flex;flex-direction:column;gap:3px;">
-        <button type="button" class="del-btn" style="padding:2px 5px;font-size:10px;background:rgba(56,189,248,0.18);color:#38bdf8;" onclick="moveLine(${idx},-1)">⬆️</button>
-        <button type="button" class="del-btn" style="padding:2px 5px;font-size:10px;background:rgba(56,189,248,0.18);color:#38bdf8;" onclick="moveLine(${idx},1)">⬇️</button>
-        <button type="button" class="del-btn" style="padding:2px 5px;font-size:10px;" onclick="removeLine(${idx})">🗑️</button>
+        <button type="button" class="del-btn" style="padding:3px 6px;font-size:11px;background:rgba(56,189,248,0.18);color:#38bdf8;" onclick="moveLine(${idx},-1)">⬆️</button>
+        <button type="button" class="del-btn" style="padding:3px 6px;font-size:11px;background:rgba(56,189,248,0.18);color:#38bdf8;" onclick="moveLine(${idx},1)">⬇️</button>
+        <button type="button" class="del-btn" style="padding:3px 6px;font-size:11px;" onclick="removeLine(${idx})">🗑️</button>
       </div>
     </div>
-  `).join("") + `<button type="button" class="btn btn-sec" onclick="addLine()" style="margin-top:6px;padding:7px;font-size:11px;">➕ စာကြောင်းအသစ် ထည့်မည်</button>`;
+  `).join("") + `<button type="button" class="btn btn-sec" onclick="addLine()" style="margin-top:6px;padding:8px;font-size:12px;">➕ စာကြောင်းအသစ် ထည့်မည်</button>`;
   updateLivePreview();
 }
 
@@ -2456,7 +1594,6 @@ function moveLine(idx, dir) {
   if (ni < 0 || ni >= p.lines.length) return;
   [p.lines[idx], p.lines[ni]] = [p.lines[ni], p.lines[idx]];
   renderLinesEditor();
-  saveAppState();
 }
 
 function removeLine(idx) {
@@ -2464,7 +1601,6 @@ function removeLine(idx) {
   if (!p) return;
   p.lines.splice(idx, 1);
   renderLinesEditor();
-  saveAppState();
 }
 
 function addLine() {
@@ -2472,22 +1608,20 @@ function addLine() {
   if (!p) return;
   p.lines.push("စာသားအသစ်...");
   renderLinesEditor();
-  saveAppState();
 }
 
 function updateLine(idx, val) {
   const p = getActiveProj();
-  if (p) { p.lines[idx] = val; saveAppState(); }
+  if (p) p.lines[idx] = val;
 }
 
 async function importFromUrl() {
   const url = document.getElementById("urlInput").value.trim();
   const st = document.getElementById("uploadStatus");
-  if (!url) { showAlertBox("Video Link ထည့်ပေးပါ။", "warn"); return; }
+  if (!url) { st.innerText = "⚠️ Video Link ထည့်ပေးပါ။"; return; }
   st.innerText = "⏳ Link မှ ဗီဒီယိုကို Server ဆီ ယူနေပါတယ်...";
-  showToast("⏳ ဗီဒီယို ယူနေပါတယ်...");
   try {
-    const res = await fetch(getApiBase() + "/project_import_url", {
+    const res = await fetch(API_BASE + "/project_import_url", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url })
@@ -2497,14 +1631,12 @@ async function importFromUrl() {
       throw new Error(err.detail || res.statusText);
     }
     const data = await res.json();
-    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl: "", sourceUrl: url });
+    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl: "" });
     selectProject(data.project_id);
     document.getElementById("urlInput").value = "";
     st.innerText = "✅ ဗီဒီယို ထည့်ပြီးပါပြီ!";
-    showToast("✅ ဗီဒီယို ထည့်ပြီးပါပြီ!");
   } catch (e) {
     st.innerText = "❌ " + e.message;
-    showAlertBox(e.message, "error");
   }
 }
 
@@ -2513,13 +1645,13 @@ async function uploadLocalFile(file) {
   const st = document.getElementById("uploadStatus");
   const pWrap = document.getElementById("progressWrap");
   const pBar = document.getElementById("progressBar");
-  if (file.size > 10 * 1024 * 1024 * 1024) { showAlertBox("10GB ထက် မကျော်ရပါ။", "warn"); return; }
+  if (file.size > 10 * 1024 * 1024 * 1024) { st.innerText = "⚠️ 10GB ထက် မကျော်ရပါ။"; return; }
 
   pWrap.style.display = "block";
   pBar.style.width = "0%";
   st.innerText = "⏳ ဗီဒီယို တင်နေပါတယ် (0%)...";
   try {
-    const initRes = await fetch(getApiBase() + "/recap_upload_init", {
+    const initRes = await fetch(API_BASE + "/recap_upload_init", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ filename: file.name, total_size: file.size })
@@ -2531,7 +1663,7 @@ async function uploadLocalFile(file) {
     let offset = 0;
     while (offset < file.size) {
       const slice = file.slice(offset, offset + CHUNK);
-      const upRes = await fetch(getApiBase() + "/recap_upload_chunk/" + upload_id, {
+      const upRes = await fetch(API_BASE + "/recap_upload_chunk/" + upload_id, {
         method: "POST",
         headers: { "Content-Type": "application/octet-stream" },
         body: slice
@@ -2542,100 +1674,18 @@ async function uploadLocalFile(file) {
       pBar.style.width = pct + "%";
       st.innerText = `⏳ ဗီဒီယို တင်နေပါတယ် (${pct}%)...`;
     }
-    const comRes = await fetch(getApiBase() + "/project_upload_commit/" + upload_id, { method: "POST" });
+    const comRes = await fetch(API_BASE + "/project_upload_commit/" + upload_id, { method: "POST" });
     if (!comRes.ok) throw new Error("Commit Error");
     const data = await comRes.json();
     pWrap.style.display = "none";
     const localUrl = URL.createObjectURL(file);
-    try {
-      if (file.size <= 350 * 1024 * 1024) {
-        await idbPutVideo("proj_video_" + data.project_id, file);
-      }
-    } catch (_) {}
-    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl, fileName: file.name });
+    projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl });
     selectProject(data.project_id);
     st.innerText = "✅ ဗီဒီယို တင်ပြီးပါပြီ!";
-    showToast("✅ ဗီဒီယို တင်ပြီးပါပြီ!");
   } catch (e) {
     pWrap.style.display = "none";
     st.innerText = "❌ Error: " + e.message;
-    showAlertBox(e.message, "error");
   }
-}
-
-
-async function restoreLocalPreviewForProject(p) {
-  if (!p) return;
-  try {
-    const blob = await idbGetVideo("proj_video_" + p.id);
-    if (blob && blob.size > 0) {
-      p.localUrl = URL.createObjectURL(blob);
-      const vidEl = document.getElementById("livePreviewVideo");
-      if (vidEl && getActiveProj()?.id === p.id) {
-        vidEl.src = p.localUrl;
-        vidEl.style.display = "block";
-        const emp = document.getElementById("livePreviewEmpty");
-        if (emp) emp.style.display = "none";
-      }
-    }
-  } catch (_) {}
-}
-
-async function rehydrateServerProject(p) {
-  if (!p) return false;
-  const oldId = p.id;
-  showToast("🔄 Server ပြန်ချိတ်ပြီး ဗီဒီယို ပြန်တင်နေပါတယ်...");
-  const blob = await idbGetVideo("proj_video_" + oldId).catch(() => null);
-  if (blob && blob.size > 0) {
-    const fname = p.fileName || (p.title ? p.title + ".mp4" : "video.mp4");
-    const initRes = await fetch(getApiBase() + "/recap_upload_init", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ filename: fname, total_size: blob.size })
-    });
-    if (!initRes.ok) return false;
-    const { upload_id } = await initRes.json();
-    const CHUNK = 4 * 1024 * 1024;
-    let offset = 0;
-    while (offset < blob.size) {
-      const slice = blob.slice(offset, offset + CHUNK);
-      const upRes = await fetch(getApiBase() + "/recap_upload_chunk/" + upload_id, {
-        method: "POST",
-        headers: { "Content-Type": "application/octet-stream" },
-        body: slice
-      });
-      if (!upRes.ok) return false;
-      offset += slice.size;
-    }
-    const comRes = await fetch(getApiBase() + "/project_upload_commit/" + upload_id, { method: "POST" });
-    if (!comRes.ok) return false;
-    const data = await comRes.json();
-    p.id = data.project_id;
-    p._audioUploaded = false;
-    p._logoUploaded = false;
-    if (activeProjId === oldId) activeProjId = p.id;
-    try { await idbPutVideo("proj_video_" + p.id, blob); } catch (_) {}
-    saveAppState();
-    renderProjects();
-    return true;
-  }
-  if (p.sourceUrl) {
-    const res = await fetch(getApiBase() + "/project_import_url", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: p.sourceUrl })
-    });
-    if (!res.ok) return false;
-    const data = await res.json();
-    p.id = data.project_id;
-    p._audioUploaded = false;
-    p._logoUploaded = false;
-    if (activeProjId === oldId) activeProjId = p.id;
-    saveAppState();
-    renderProjects();
-    return true;
-  }
-  return false;
 }
 
 async function extractTranscript() {
@@ -2643,28 +1693,17 @@ async function extractTranscript() {
   const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
   const st = document.getElementById("status");
   const btn = document.getElementById("transBtn");
-  if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
-  if (!gemini_key) {
-    showAlertBox("Engine ထဲမှာ Gemini API Key အရင်ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-    return;
-  }
+  if (!p) { st.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
+  if (!gemini_key) { st.innerText = "⚠️ Engine ထဲမှာ Gemini API Key အရင်ထည့်ပါ။"; return; }
 
   btn.disabled = true;
   st.innerText = "📜 ဗီဒီယိုမှ Transcript ထုတ်နေပါတယ်...";
-  showToast("📜 Transcript ထုတ်နေပါတယ်...");
   try {
-    let res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
+    const res = await fetch(API_BASE + "/project_transcript/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ gemini_key, language: document.getElementById("recapLang").value })
     });
-    if (res.status === 404 && await rehydrateServerProject(p)) {
-      res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ gemini_key, language: document.getElementById("recapLang").value })
-      });
-    }
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: res.statusText }));
       throw new Error(err.detail || res.statusText);
@@ -2672,12 +1711,9 @@ async function extractTranscript() {
     const data = await res.json();
     document.getElementById("manualPromptText").value = data.manual_prompt;
     document.getElementById("manualPromptBox").style.display = "block";
-    saveAppState();
     st.innerText = "✅ Transcript Prompt ရပါပြီ! Copy ယူပြီး ChatGPT/Gemini မှာ သွားထုတ်နိုင်ပါပြီ။";
-    showToast("✅ Transcript Prompt ရပါပြီ!");
   } catch (e) {
     st.innerText = "❌ Error: " + e.message;
-    showAlertBox(e.message, "error");
   } finally {
     btn.disabled = false;
   }
@@ -2689,7 +1725,7 @@ function showToast(msg) {
   t.innerText = msg;
   t.style.display = "block";
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2500);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
 }
 
 function copyManualPrompt() {
@@ -2723,127 +1759,89 @@ function copyManualPrompt() {
   }
 }
 
-const SAVED_VOICE_KEY = "peno_saved_custom_voice_blob";
-
-async function saveCustomVoiceToDb(file) {
-  if (!file) return;
-  await idbPutVideo(SAVED_VOICE_KEY, file);
-  const vname = file.name || "ကျွန်ုပ်၏ အသံ";
-  localStorage.setItem("peno_saved_voice_name", vname);
-  const vid = "v_" + Date.now();
-  await idbPutVideo("voice_blob_" + vid, file);
-  const list = getSavedVoicesMeta();
-  list.unshift({ id: vid, name: vname });
-  setSavedVoicesMeta(list.slice(0, 15));
-  _activeCustomVoiceId = vid;
-  localStorage.setItem("peno_active_custom_voice_id", vid);
-  renderSavedVoiceBar();
-}
-
-async function renderSavedVoiceBar() {
-  const bar = document.getElementById("savedVoiceBar");
-  const lbl = document.getElementById("savedVoiceLabel");
-  if (!bar || !lbl) return;
-  const blob = await idbGetVideo(SAVED_VOICE_KEY);
-  const name = localStorage.getItem("peno_saved_voice_name") || "my_voice.webm";
-  if (blob) {
-    bar.style.display = "flex";
-    lbl.innerText = "🎙️ သိမ်းထားသောအသံ: " + name;
-    if (document.getElementById("alwaysMyVoice")?.checked) {
-      document.getElementById("useCustomAudio").checked = true;
-    }
-  } else {
-    bar.style.display = "none";
-  }
-}
-
-async function playSavedCustomVoice() {
-  const blob = await idbGetVideo(SAVED_VOICE_KEY);
-  const pl = document.getElementById("savedVoicePlayer");
-  if (!blob || !pl) { showAlertBox("သိမ်းထားသော ကိုယ်ပိုင်အသံ မရှိသေးပါ။", "warn"); return; }
-  pl.src = URL.createObjectURL(blob);
-  pl.style.display = "block";
-  pl.play().catch(() => {});
-}
-
-async function clearSavedCustomVoice() {
-  await idbPutVideo(SAVED_VOICE_KEY, null);
-  localStorage.removeItem("peno_saved_voice_name");
-  document.getElementById("alwaysMyVoice").checked = false;
-  document.getElementById("savedVoiceBar").style.display = "none";
-  document.getElementById("savedVoicePlayer").style.display = "none";
-  saveAppState();
-  showToast("🗑️ သိမ်းထားသော ကိုယ်ပိုင်အသံ ဖျက်ပြီးပါပြီ");
-}
-
-function toggleAlwaysMyVoice(checked) {
-  if (checked) document.getElementById("useCustomAudio").checked = true;
-  saveAppState();
-  showToast(checked ? "🔒 ကိုယ်ပိုင်အသံ အမြဲသုံးမည့် Mode ဖွင့်ပြီး!" : "🔓 ကိုယ်ပိုင်အသံ Mode ပိတ်ပြီး");
-}
-
-async function ensureCustomAudioUploaded(projId) {
-  const blob = await idbGetVideo(SAVED_VOICE_KEY);
-  if (!blob) return false;
-  const name = localStorage.getItem("peno_saved_voice_name") || "my_voice.webm";
-  const sendAud = async (pid) => {
-    const fd = new FormData();
-    fd.append("file", blob, name);
-    return fetch(getApiBase() + "/project_upload_audio/" + pid, { method: "POST", body: fd });
-  };
-  let res = await sendAud(projId);
-  if (res.status === 404) {
-    const p = getActiveProj();
-    if (p && await rehydrateServerProject(p)) {
-      res = await sendAud(p.id);
-    }
-  }
-  return res.ok;
-}
-
 async function uploadCustomAudio(file) {
-  if (!file) return;
-  await saveCustomVoiceToDb(file);
-  document.getElementById("useCustomAudio").checked = true;
-  saveAppState();
   const p = getActiveProj();
   const ast = document.getElementById("customAudioStatus");
-  if (!p) {
-    ast.innerText = "💾 ကိုယ်ပိုင်အသံ သိမ်းပြီး: " + file.name + " (ဗီဒီယိုထည့်ရင် အလိုအလျောက် သုံးပါမည်)";
-    showToast("💾 ကိုယ်ပိုင်အသံ သိမ်းပြီးပါပြီ!");
-    return;
-  }
+  if (!p) { ast.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်တင်ပါ။"; return; }
+  if (!file) return;
   ast.innerText = "⏳ အသံဖိုင် တင်နေပါတယ်...";
   const fd = new FormData();
   fd.append("file", file);
   try {
-    const res = await fetch(getApiBase() + "/project_upload_audio/" + p.id, { method: "POST", body: fd });
+    const res = await fetch(API_BASE + "/project_upload_audio/" + p.id, { method: "POST", body: fd });
     if (!res.ok) throw new Error("Audio Upload Error");
-    p._audioUploaded = true;
-    ast.innerText = "✅ အသံဖိုင် ထည့်ပြီး & သိမ်းပြီး: " + file.name;
-    showToast("✅ ကိုယ်ပိုင်အသံ ထည့်ပြီးပါပြီ!");
+    document.getElementById("useCustomAudio").checked = true;
+    ast.innerText = "✅ အသံဖိုင် ထည့်ပြီး: " + file.name;
   } catch (e) {
     ast.innerText = "❌ " + e.message;
-    showAlertBox(e.message, "error");
+  }
+}
+
+let cloneMediaRec = null;
+let cloneRecChunks = [];
+
+async function uploadVoiceSample(file) {
+  if (!file) return;
+  const p = getActiveProject();
+  const st = document.getElementById("voiceSampleStatus");
+  if (!p.id) { st.innerText = "⚠️ ဗီဒီယို အရင်ထည့်ပါ"; return; }
+  st.innerText = "⏳ အသံနမူနာ တင်နေပါတယ်...";
+  const fd = new FormData();
+  fd.append("file", file);
+  try {
+    const res = await fetch(API_BASE + "/project_upload_voice_sample/" + p.id, { method: "POST", body: fd });
+    if (!res.ok) throw new Error("Voice Sample Upload Error");
+    const vc = document.getElementById("useVoiceClone");
+    const ca = document.getElementById("useCustomAudio");
+    if (vc) vc.checked = true;
+    if (ca) ca.checked = false;
+    st.innerText = "✅ အသံနမူနာ ထည့်ပြီး: " + file.name + " (Export နှိပ်ရင် ဒီအသံနဲ့ AI ပြောပါမယ်)";
+  } catch (e) {
+    st.innerText = "❌ " + e.message;
+  }
+}
+
+async function toggleCloneMicRecord() {
+  const btn = document.getElementById("recCloneBtn");
+  const st = document.getElementById("voiceSampleStatus");
+  if (cloneMediaRec && cloneMediaRec.state === "recording") {
+    cloneMediaRec.stop();
+    btn.innerText = "🔴 နမူနာသွင်းမည် (5–30s)";
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    cloneRecChunks = [];
+    cloneMediaRec = new MediaRecorder(stream);
+    cloneMediaRec.ondataavailable = e => { if (e.data.size > 0) cloneRecChunks.push(e.data); };
+    cloneMediaRec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(cloneRecChunks, { type: "audio/webm" });
+      const file = new File([blob], "voice_sample.webm", { type: "audio/webm" });
+      await uploadVoiceSample(file);
+    };
+    cloneMediaRec.start();
+    btn.innerText = "⏹️ နမူနာသွင်းတာ ရပ်မည်";
+    st.innerText = "🎙️ အသံနမူနာ ၅–၃၀ စက္ကန့်လောက် ကြည်ကြည်လင်လင် ပြောပြီး ရပ်မည် နှိပ်ပါ...";
+  } catch (e) {
+    st.innerText = "❌ Mic ခွင့်ပြုချက် မရပါ (သို့) ဖိုင်ရွေးသုံးပါ: " + e.message;
   }
 }
 
 async function uploadLogoFile(file) {
   const p = getActiveProj();
   const lst = document.getElementById("logoStatus");
-  if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်တင်ပေးပါ။", "warn"); return; }
+  if (!p) { lst.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်တင်ပါ။"; return; }
   if (!file) return;
   lst.innerText = "⏳ Logo တင်နေပါတယ်...";
   const fd = new FormData();
   fd.append("file", file);
   try {
-    const res = await fetch(getApiBase() + "/project_upload_logo/" + p.id, { method: "POST", body: fd });
+    const res = await fetch(API_BASE + "/project_upload_logo/" + p.id, { method: "POST", body: fd });
     if (!res.ok) throw new Error("Logo Upload Error");
     lst.innerText = "✅ Logo ထည့်ပြီး: " + file.name;
-    showToast("✅ Logo ထည့်ပြီးပါပြီ!");
   } catch (e) {
     lst.innerText = "❌ " + e.message;
-    showAlertBox(e.message, "error");
   }
 }
 
@@ -2851,24 +1849,15 @@ async function pollAnalyze(jobId, proj) {
   const st = document.getElementById("status");
   while (true) {
     await new Promise(r => setTimeout(r, 2000));
-    const stRes = await fetch(getApiBase() + "/analyze_status/" + jobId);
-    if (!stRes.ok) {
-      localStorage.removeItem("peno_bg_job");
-      throw new Error("Analyze Status Error");
-    }
+    const stRes = await fetch(API_BASE + "/analyze_status/" + jobId);
+    if (!stRes.ok) throw new Error("Analyze Status Error");
     const stData = await stRes.json();
     st.innerText = stData.message;
-    const _exSt = document.getElementById("exportInlineStatus");
-    if (_exSt) _exSt.innerText = stData.message;
     if (stData.status === "done") {
-      if (proj) {
-        proj.lines = stData.lines || [];
-        renderProjects();
-        renderLinesEditor();
-        saveAppState();
-      }
+      proj.lines = stData.lines || [];
+      renderProjects();
+      renderLinesEditor();
       localStorage.removeItem("peno_bg_job");
-      showToast("✅ စာသားများ ထုတ်ပြီးပါပြီ!");
       break;
     }
     if (stData.status === "error") {
@@ -2886,23 +1875,12 @@ async function analyzeProject() {
   const script_text = document.getElementById("scriptTextInput").value.trim();
   const st = document.getElementById("status");
   const btn = document.getElementById("analyzeBtn");
-  if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
-  if (!script_text) {
-    if (ai_provider === "openai" && !openai_key) {
-      showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-      return;
-    }
-    if (ai_provider === "gemini" && !gemini_key) {
-      showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-      return;
-    }
-  }
+  if (!p) { st.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
 
   btn.disabled = true;
   st.innerText = "⏳ Background မှာ စာသားထုတ်ခြင်း စတင်နေပါတယ်...";
-  showToast("🤖 AI စာသားထုတ်နေပါတယ်...");
   try {
-    let res = await fetch(getApiBase() + "/project_analyze_start/" + p.id, {
+    const res = await fetch(API_BASE + "/project_analyze_start/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -2912,18 +1890,6 @@ async function analyzeProject() {
         script_text
       })
     });
-    if (res.status === 404 && await rehydrateServerProject(p)) {
-      res = await fetch(getApiBase() + "/project_analyze_start/" + p.id, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          gemini_key, openai_key, ai_provider,
-          mode: document.getElementById("recapMode").value,
-          language: document.getElementById("recapLang").value,
-          script_text
-        })
-      });
-    }
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: res.statusText }));
       throw new Error(err.detail || res.statusText);
@@ -2933,7 +1899,6 @@ async function analyzeProject() {
     await pollAnalyze(job_id, p);
   } catch (e) {
     st.innerText = "❌ Error: " + e.message;
-    showAlertBox(e.message, "error");
   } finally {
     btn.disabled = false;
   }
@@ -3011,17 +1976,15 @@ function renderSavedExports() {
   let list = [];
   try { list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]"); } catch (_) {}
   if (!list.length) { wrap.innerHTML = ""; return; }
-  wrap.innerHTML = `<div style="font-size:10.5px;color:var(--muted);margin-bottom:4px;font-weight:700;">📂 ထုတ်ပြီးသား ဗီဒီယိုများ (Refresh လုပ်လည်း မပျောက်ပါ)</div>` +
-    list.map((v) => {
-      const sUrl = escHtml(v.url);
-      const sName = escHtml(v.filename);
-      return `
+  wrap.innerHTML = `<div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:700;">📂 ထုတ်ပြီးသား ဗီဒီယိုများ (Refresh လုပ်လည်း မပျောက်ပါ)</div>` +
+    list.map((v, i) => `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;background:var(--input-bg);margin-bottom:4px;font-size:11px;">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">🎬 ${sName} (${escHtml(v.time)})</span>
-        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:10.5px;" onclick="showVideo('${sUrl}','${sName}','🎬 ${sName}');playResultVideo()">▶️</button>
-        <a href="${sUrl}?dl=1" download="${sName}" style="color:#22c55e;font-weight:700;text-decoration:none;padding:4px;">⬇️</a>
-      </div>`;
-    }).join("");
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">🎬 ${v.filename} (${v.time})</span>
+        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onclick="showVideo('${v.url}','${v.filename}','🎬 ${v.filename}');playResultVideo()">▶️</button>
+        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:11px;color:#22c55e;" onclick="smartDownloadVideo('${v.url}','${v.filename}')" title="သိမ်းမည်">⬇️</button>
+        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:11px;color:#ef4444;" onclick="deleteSavedExport(${i})" title="ဖျက်မည်">🗑️</button>
+      </div>
+    `).join("");
 }
 
 function restoreLastSavedVideo() {
@@ -3040,7 +2003,7 @@ async function showVideo(streamUrl, filename, titleText, skipSave) {
   const box = document.getElementById("resultBox");
   const st = document.getElementById("status");
   _activeStreamUrl = streamUrl;
-  document.getElementById("playerTitle").innerText = titleText || "🎬 ဗီဒီယို Player";
+  document.getElementById("playerTitle").innerText = titleText || "🎬 ဗီဒီယို Player (နှိပ်ပြီး ကြည့်နိုင်ပါပြီ)";
 
   let playSrc = streamUrl;
   let dlSrc = filename ? (streamUrl.includes("?") ? streamUrl : streamUrl + "?dl=1") : streamUrl;
@@ -3067,7 +2030,7 @@ async function showVideo(streamUrl, filename, titleText, skipSave) {
       return;
     }
     if (!skipSave && st && player.getAttribute("src") === streamUrl) {
-      showAlertBox("Server မှ ယာယီဗီဒီယို သက်တမ်းကုန်သွားပါပြီ (အသစ်ထုတ်သည့် ဗီဒီယိုများကို ဖုန်းထဲတွင် အလိုအလျောက် သိမ်းပေးပါမည်)။", "warn");
+      st.innerText = "⚠️ Server မှ ယာယီဗီဒီယို သက်တမ်းကုန်သွားပါပြီ (အသစ်ထုတ်သည့် ဗီဒီယိုများကို ဖုန်းထဲတွင် အလိုအလျောက် သိမ်းပေးပါမည်)။";
     }
   };
 
@@ -3081,7 +2044,48 @@ async function showVideo(streamUrl, filename, titleText, skipSave) {
   if (!skipSave) box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+async function smartDownloadVideo(url, fname) {
+  const filename = fname || "peno_recap_video.mp4";
+  showToast("⏳ ဗီဒီယို သိမ်းဆည်းရန် ပြင်ဆင်နေပါတယ်...");
+  try {
+    let blob = await idbGetVideo(url);
+    if (!blob) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Download failed");
+      blob = await res.blob();
+      idbSaveVideo(url, blob);
+    }
+    const isWv = /;\s*wv\)/i.test(navigator.userAgent);
+    const file = new File([blob], filename, { type: "video/mp4" });
+    if (isWv && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: filename });
+      showToast("✅ သိမ်းဆည်းပြီးပါပြီ!");
+      return;
+    }
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+    showToast("✅ Download စတင်ပါပြီ!");
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+    window.open(url + "?dl=1", "_blank");
+  }
+}
+
+async function smartDownloadActive() {
+  const url = _activeStreamUrl || document.getElementById("downloadLink")?.dataset?.url;
+  const fname = document.getElementById("downloadLink")?.dataset?.fname || "peno_recap_video.mp4";
+  if (!url) { showToast("⚠️ ဗီဒီယို မရှိသေးပါ"); return; }
+  await smartDownloadVideo(url, fname);
+}
+
 async function shareResultVideo() {
+  const st = document.getElementById("status");
   try {
     const blob = await idbGetVideo(_activeStreamUrl);
     if (blob && navigator.canShare) {
@@ -3095,9 +2099,9 @@ async function shareResultVideo() {
       await navigator.share({ title: "PENO AI Video", url: _activeStreamUrl });
       return;
     }
-    showAlertBox("Share မရပါက Download ခလုတ်နှိပ်ပြီး ဖုန်းထဲသိမ်းကာ TikTok/Telegram ဆီ တင်နိုင်ပါတယ်။", "warn");
+    st.innerText = "⬇️ Share မရပါက Download ခလုတ်နှိပ်ပြီး ဖုန်းထဲသိမ်းကာ TikTok/Telegram ဆီ တင်နိုင်ပါတယ်။";
   } catch (e) {
-    if (e.name !== "AbortError") showAlertBox("Download ခလုတ်ဖြင့် သိမ်းပြီး Share လုပ်နိုင်ပါတယ်။", "warn");
+    if (e.name !== "AbortError") st.innerText = "⬇️ Download ခလုတ်ဖြင့် သိမ်းပြီး Share လုပ်နိုင်ပါတယ်။";
   }
 }
 
@@ -3111,7 +2115,7 @@ function playResultVideo() {
 function previewProject(e, id) {
   e.stopPropagation();
   const proj = projects.find(p => p.id === id);
-  showVideo(getApiBase() + "/project_stream/" + id, "", "🎬 မူရင်းဗီဒီယို: " + (proj ? proj.title : ""));
+  showVideo(API_BASE + "/project_stream/" + id, "", "🎬 မူရင်းဗီဒီယို: " + (proj ? proj.title : ""));
   playResultVideo();
 }
 
@@ -3120,11 +2124,10 @@ async function pollExport(jobId, isAi) {
   const statusEp = isAi ? "/generate_status/" : "/recap_status/";
   const dlEp = isAi ? "/generate_download/" : "/recap_download/";
   const fname = isAi ? "peno_ai_video.mp4" : "peno_recap_video.mp4";
-  const base = getApiBase();
 
   while (true) {
     await new Promise(r => setTimeout(r, 2000));
-    const stRes = await fetch(base + statusEp + jobId);
+    const stRes = await fetch(API_BASE + statusEp + jobId);
     if (!stRes.ok) { localStorage.removeItem("peno_bg_job"); throw new Error("Status Error"); }
     const stData = await stRes.json();
     st.innerText = stData.message;
@@ -3133,12 +2136,9 @@ async function pollExport(jobId, isAi) {
   }
 
   localStorage.removeItem("peno_bg_job");
-  const streamUrl = base + dlEp + jobId;
+  const streamUrl = API_BASE + dlEp + jobId;
   showVideo(streamUrl, fname, "🎬 ထွက်လာသော ဗီဒီယို (နှိပ်ပြီး ကြည့်နိုင်ပါပြီ)");
   st.innerText = "✅ ပြီးပါပြီ! အောက်က Player မှာ နှိပ်ကြည့်ပြီး Download ဆွဲနိုင်ပါပြီ။";
-  const _exDone = document.getElementById("exportInlineStatus");
-  if (_exDone) _exDone.innerText = "✅ Export ပြီးပါပြီ! အောက်က Player မှာ ကြည့်နိုင်ပါပြီ။";
-  showToast("🎉 ဗီဒီယို Export ပြီးပါပြီ!");
 }
 
 async function resumeBackgroundJob() {
@@ -3149,7 +2149,6 @@ async function resumeBackgroundJob() {
     document.getElementById("status").innerText = "🔄 Background မှာ Run နေတဲ့ အလုပ်ကို ပြန်ဆက်နေပါတယ်...";
     if (job.type === "export") await pollExport(job.job_id, false);
     else if (job.type === "ai") await pollExport(job.job_id, true);
-    else if (job.type === "analyze") await pollAnalyze(job.job_id, getActiveProj());
   } catch (e) {
     localStorage.removeItem("peno_bg_job");
   }
@@ -3160,31 +2159,14 @@ async function exportProject() {
   const st = document.getElementById("status");
   const btn = document.getElementById("exportBtn");
   const useCustom = document.getElementById("useCustomAudio").checked;
-  if (!p) {
-    showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn");
-    return;
-  }
-  if (!useCustom && !p.lines.length) {
-    showAlertBox("AI စာသား အရင်ထုတ်ပါ (သို့မဟုတ် ကိုယ်ပိုင်အသံ ဖိုင်ထည့်ပါ)။", "warn");
-    return;
-  }
+  if (!p) { st.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
+  if (!useCustom && !p.lines.length) { st.innerText = "⚠️ AI စာသားထုတ်ပါ (သို့မဟုတ် ကိုယ်ပိုင်အသံ ထည့်ပါ)။"; return; }
 
   btn.disabled = true;
-  btn.innerText = "⏳ Export လုပ်နေပါတယ်...";
-  const exSt = document.getElementById("exportInlineStatus");
-  if (exSt) { exSt.style.display = "block"; exSt.innerText = "⏳ Export စတင်နေပါတယ်..."; }
   document.getElementById("resultBox").style.display = "none";
   st.innerText = "⏳ Background မှာ Pro Export စတင်နေပါတယ်...";
-  showToast("🎬 Export စတင်နေပါပြီ...");
   try {
-    if (useCustom && !p._audioUploaded) {
-      const okAud = await ensureCustomAudioUploaded(p.id);
-      if (!okAud && !p.lines.length) {
-        throw new Error("ကိုယ်ပိုင်အသံဖိုင် မတွေ့ပါ — အသံအရင်သွင်းပါ (သို့) ဖိုင်ရွေးပါ။");
-      }
-      if (okAud) p._audioUploaded = true;
-    }
-    const _doExportFetch = () => fetch(getApiBase() + "/project_export/" + p.id, {
+    const res = await fetch(API_BASE + "/project_export/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -3193,6 +2175,7 @@ async function exportProject() {
         voice_speed: parseFloat(document.getElementById("voiceSpeed").value),
         elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
         use_custom_audio: useCustom,
+        use_voice_clone: !!document.getElementById("useVoiceClone")?.checked,
         aspect_ratio: document.getElementById("recapAspect").value,
         quality: document.getElementById("apkQuality")?.value || "720p",
         anti_copy: document.getElementById("optAntiCopy").checked,
@@ -3230,24 +2213,14 @@ async function exportProject() {
         lines: p.lines
       })
     });
-    let res = await _doExportFetch();
-    if (res.status === 404 && await rehydrateServerProject(p)) {
-      if (useCustom) await ensureCustomAudioUploaded(p.id);
-      res = await _doExportFetch();
-    }
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ detail: res.statusText }));
-      throw new Error(err.detail || "Export Start Error");
-    }
+    if (!res.ok) throw new Error("Export Start Error");
     const { job_id } = await res.json();
     localStorage.setItem("peno_bg_job", JSON.stringify({ type: "export", job_id }));
     await pollExport(job_id, false);
   } catch (e) {
     st.innerText = "❌ Error: " + e.message;
-    showAlertBox(e.message, "error");
   } finally {
     btn.disabled = false;
-    btn.innerText = "🎥 Export ထုတ်မည်";
   }
 }
 
@@ -3259,25 +2232,15 @@ async function generateVideo() {
   const prompt = document.getElementById("aiPrompt").value.trim();
   const st = document.getElementById("status");
   const btn = document.getElementById("aiBtn");
-  if (ai_provider === "openai" && !openai_key) {
-    showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-    return;
-  }
-  if (ai_provider === "gemini" && !gemini_key) {
-    showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-    return;
-  }
-  if (!prompt) {
-    showAlertBox("ဇာတ်လမ်း / အကြောင်းအရာ ရေးပေးပါ။", "warn");
-    return;
-  }
+  if (ai_provider === "openai" && !openai_key) { st.innerText = "⚠️ Engine ထဲမှာ ChatGPT Key ထည့်ပါ။"; return; }
+  if (ai_provider === "gemini" && !gemini_key) { st.innerText = "⚠️ Engine ထဲမှာ Gemini Key ထည့်ပါ။"; return; }
+  if (!prompt) { st.innerText = "⚠️ ဇာတ်လမ်း ရေးပေးပါ။"; return; }
 
   btn.disabled = true;
   document.getElementById("resultBox").style.display = "none";
   st.innerText = "⏳ Background မှာ AI ဗီဒီယို စတင်နေပါတယ်...";
-  showToast("✨ AI ဗီဒီယို စတင်ဖန်တီးနေပါပြီ...");
   try {
-    const startRes = await fetch(getApiBase() + "/generate_start", {
+    const startRes = await fetch(API_BASE + "/generate_start", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -3297,7 +2260,6 @@ async function generateVideo() {
     await pollExport(job_id, true);
   } catch (e) {
     st.innerText = "❌ Error: " + e.message;
-    showAlertBox(e.message, "error");
   } finally {
     btn.disabled = false;
   }
@@ -3321,12 +2283,12 @@ async function searchVideos() {
   const st = document.getElementById("vbStatus");
   const box = document.getElementById("vbResults");
   const btn = document.getElementById("vbSearchBtn");
-  if (!q) { showAlertBox("ရှာဖွေလိုသော စာသား ရိုက်ထည့်ပါ။", "warn"); return; }
+  if (!q) { st.innerText = "⚠️ ရှာဖွေလိုသော စာသား ရိုက်ထည့်ပါ။"; return; }
   btn.disabled = true;
   st.innerText = "⏳ Video များ ရှာဖွေနေပါတယ်...";
   box.innerHTML = "";
   try {
-    const res = await fetch(getApiBase() + "/video_search", {
+    const res = await fetch(API_BASE + "/video_search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: q })
@@ -3341,22 +2303,22 @@ async function searchVideos() {
       st.innerText = "⚠️ ကိုက်ညီသော Video မတွေ့ပါ။";
       return;
     }
-    st.innerText = `✅ Video ${list.length} ခု တွေ့ရှိပါပြီ`;
+    st.innerText = `✅ Video ${list.length} ခု တွေ့ရှိပါပြီ (နှိပ်ပြီး တိုက်ရိုက်ထည့်နိုင်ပါတယ်)`;
     box.innerHTML = list.map(v => {
-      const safeTitle = escHtml(v.title || "Untitled");
-      const safeCh = escHtml(v.channel || "");
-      const safeUrl = escHtml(v.url || "");
+      const safeTitle = String(v.title || "Untitled").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const safeCh = String(v.channel || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const safeUrl = String(v.url || "").replace(/"/g, "&quot;");
       const dur = fmtVbDur(v.duration);
       const thumbHtml = v.thumb
-        ? `<img src="${escHtml(v.thumb)}" style="width:88px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#111;" loading="lazy">`
-        : `<div style="width:88px;height:52px;border-radius:8px;background:#222;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🎬</div>`;
-      return `<div style="display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:7px;">
+        ? `<img src="${String(v.thumb).replace(/"/g, "&quot;")}" style="width:92px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#111;" loading="lazy">`
+        : `<div style="width:92px;height:56px;border-radius:8px;background:#222;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🎬</div>`;
+      return `<div style="display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px;">
         ${thumbHtml}
         <div style="flex:1;min-width:0;">
-          <div style="font-size:11.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${safeTitle}</div>
-          <div style="font-size:10px;color:var(--muted);margin-top:2px;">${safeCh}${dur ? " • " + dur : ""}</div>
+          <div style="font-size:12px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${safeTitle}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px;">${safeCh}${dur ? " • " + dur : ""}</div>
         </div>
-        <button type="button" class="btn" data-url="${safeUrl}" onclick="pickSearchedVideo(this.getAttribute('data-url'))" style="width:auto;margin:0;padding:6px 10px;font-size:11px;flex-shrink:0;">⬇️ ယူမည်</button>
+        <button type="button" class="btn" data-url="${safeUrl}" onclick="pickSearchedVideo(this.getAttribute('data-url'))" style="width:auto;margin:0;padding:7px 11px;font-size:12px;flex-shrink:0;">⬇️ ယူမည်</button>
       </div>`;
     }).join("");
   } catch (e) {
@@ -3384,10 +2346,10 @@ function renderTrLinesEditor() {
   cont.innerHTML = p.lines.map((txt, idx) => `
     <div class="line-item" style="align-items:center;">
       <div class="line-num">${idx + 1}</div>
-      <textarea oninput="updateLine(${idx}, this.value)">${escHtml(txt)}</textarea>
-      <button type="button" class="del-btn" style="padding:4px 6px;font-size:11px;" onclick="removeTrLine(${idx})">🗑️</button>
+      <textarea oninput="updateLine(${idx}, this.value)">${txt}</textarea>
+      <button type="button" class="del-btn" style="padding:4px 6px;font-size:12px;" onclick="removeTrLine(${idx})">🗑️</button>
     </div>
-  `).join("") + `<button type="button" class="btn btn-sec" onclick="addTrLine()" style="margin-top:6px;padding:7px;font-size:11px;">➕ စာတန်းအသစ် ထည့်မည်</button>`;
+  `).join("") + `<button type="button" class="btn btn-sec" onclick="addTrLine()" style="margin-top:6px;padding:8px;font-size:12px;">➕ စာတန်းအသစ် ထည့်မည်</button>`;
 }
 
 function removeTrLine(idx) {
@@ -3396,7 +2358,6 @@ function removeTrLine(idx) {
   p.lines.splice(idx, 1);
   renderTrLinesEditor();
   renderLinesEditor();
-  saveAppState();
 }
 
 function addTrLine() {
@@ -3405,20 +2366,19 @@ function addTrLine() {
   p.lines.push("စာတန်းအသစ်...");
   renderTrLinesEditor();
   renderLinesEditor();
-  saveAppState();
 }
 
 function applyManualSubtitles() {
   const p = getActiveProj();
-  if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ရွေးပေးပါ။", "warn"); return; }
+  const st = document.getElementById("status");
+  if (!p) { st.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်ရွေးပါ။"; return; }
   const raw = document.getElementById("trManualText").value.trim();
-  if (!raw) { showAlertBox("စာတန်းထိုးချင်တဲ့ စာသား ရေးထည့်ပါ။", "warn"); return; }
+  if (!raw) { st.innerText = "⚠️ စာတန်းထိုးချင်တဲ့ စာသား ရေးထည့်ပါ။"; return; }
   p.lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
   renderTrLinesEditor();
   renderLinesEditor();
   updateTrActiveInfo();
-  saveAppState();
-  showToast(`✅ စာသား ${p.lines.length} ကြောင်း ထည့်ပြီးပါပြီ!`);
+  st.innerText = `✅ ကိုယ်ပိုင်စာသား ${p.lines.length} ကြောင်း ထည့်ပြီးပါပြီ! အောက်က Export နှိပ်နိုင်ပါပြီ။`;
 }
 
 async function runVideoTranslate() {
@@ -3429,23 +2389,16 @@ async function runVideoTranslate() {
   const st = document.getElementById("status");
   const btn = document.getElementById("trRunBtn");
   const manualTxt = document.getElementById("trManualText").value.trim();
-  if (!p) { showAlertBox("ဗီဒီယို ဖိုင်အရင်ရွေးပါ (သို့) Recap ထဲမှာ ထည့်ပါ။", "warn"); return; }
+  if (!p) { st.innerText = "⚠️ ဗီဒီယို ဖိုင်အရင်ရွေးပါ (သို့) Recap ထဲမှာ ထည့်ပါ။"; return; }
   if (!manualTxt) {
-    if (ai_provider === "openai" && !openai_key) {
-      showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-      return;
-    }
-    if (ai_provider === "gemini" && !gemini_key) {
-      showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-      return;
-    }
+    if (ai_provider === "openai" && !openai_key) { st.innerText = "⚠️ Engine ထဲမှာ ChatGPT Key ထည့်ပါ။"; return; }
+    if (ai_provider === "gemini" && !gemini_key) { st.innerText = "⚠️ Engine ထဲမှာ Gemini Key ထည့်ပါ။"; return; }
   }
 
   btn.disabled = true;
   st.innerText = "🌐 ဗီဒီယိုကို ဘာသာပြန် စာတန်းထိုးထုတ်နေပါတယ်...";
-  showToast("🌐 ဘာသာပြန် စာတန်းထိုးနေပါတယ်...");
   try {
-    const res = await fetch(getApiBase() + "/project_analyze_start/" + p.id, {
+    const res = await fetch(API_BASE + "/project_analyze_start/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -3466,7 +2419,6 @@ async function runVideoTranslate() {
     st.innerText = "✅ ဘာသာပြန် စာတန်းထိုး ရပါပြီ! စစ်ဆေးပြီး Export ထုတ်နိုင်ပါပြီ။";
   } catch (e) {
     st.innerText = "❌ Error: " + e.message;
-    showAlertBox(e.message, "error");
   } finally {
     btn.disabled = false;
   }
@@ -3479,14 +2431,14 @@ function exportTranslatedVideo() {
   exportProject().finally(() => { window._forceSubOnly = false; });
 }
 
+
 async function searchLiveSports(q) {
   const st = document.getElementById("liveSearchStatus");
   const box = document.getElementById("liveResultsList");
   st.innerText = "⏳ Live ပွဲစဉ်များ ရှာဖွေနေပါတယ်...";
-  showToast("⚽ Live ပွဲစဉ် ရှာနေပါတယ်...");
   box.innerHTML = "";
   try {
-    const res = await fetch(getApiBase() + "/video_search", {
+    const res = await fetch(API_BASE + "/video_search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: q })
@@ -3497,24 +2449,23 @@ async function searchLiveSports(q) {
     if (!list.length) { st.innerText = "⚠️ ပွဲစဉ် မတွေ့ပါ။"; return; }
     st.innerText = `✅ ပွဲစဉ် ${list.length} ခု တွေ့ရှိပါပြီ`;
     box.innerHTML = list.map(v => {
-      const safeTitle = escHtml(v.title || "");
-      const safeCh = escHtml(v.channel || "");
-      const safeUrl = escHtml(v.url || "");
+      const safeTitle = String(v.title || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const safeCh = String(v.channel || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const safeUrl = String(v.url || "").replace(/"/g, "&quot;");
       const thumbHtml = v.thumb
-        ? `<img src="${escHtml(v.thumb)}" style="width:82px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;">`
-        : `<div style="width:82px;height:48px;border-radius:8px;background:#222;display:flex;align-items:center;justify-content:center;">⚽</div>`;
-      return `<div style="display:flex;gap:8px;align-items:center;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;padding:7px;">
+        ? `<img src="${String(v.thumb).replace(/"/g, "&quot;")}" style="width:86px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">`
+        : `<div style="width:86px;height:52px;border-radius:8px;background:#222;display:flex;align-items:center;justify-content:center;">⚽</div>`;
+      return `<div style="display:flex;gap:8px;align-items:center;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;padding:8px;">
         ${thumbHtml}
         <div style="flex:1;min-width:0;">
-          <div style="font-size:11.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${safeTitle}</div>
+          <div style="font-size:12px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${safeTitle}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px;">${safeCh}</div>
         </div>
-        <a href="${safeUrl}" target="_blank" rel="noopener" class="btn" style="width:auto;margin:0;padding:6px 10px;font-size:11px;text-decoration:none;">▶️ ကြည့်</a>
+        <a href="${safeUrl}" target="_blank" rel="noopener" class="btn" style="width:auto;margin:0;padding:7px 10px;font-size:11px;text-decoration:none;">▶️ ကြည့်</a>
       </div>`;
     }).join("");
   } catch (e) {
     st.innerText = "❌ " + e.message;
-    showAlertBox(e.message, "error");
   }
 }
 
@@ -3522,7 +2473,7 @@ function playCustomLiveStream() {
   const url = document.getElementById("liveStreamInput").value.trim();
   const wrap = document.getElementById("liveVideoWrap");
   const vid = document.getElementById("liveVideoPlayer");
-  if (!url) { showAlertBox("Stream Link ထည့်ပေးပါ။", "warn"); return; }
+  if (!url) { showToast("⚠️ Stream Link ထည့်ပေးပါ"); return; }
   wrap.style.display = "block";
   if (url.includes(".m3u8") && window.Hls && Hls.isSupported()) {
     const hls = new Hls();
