@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>PENO AI STUDIO PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Serif+Myanmar:wght@400;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0b0d12;
@@ -541,7 +543,7 @@
         <div class="row2">
           <div>
             <label>🔤 မြန်မာဖောင့် (၁၀ မျိုး)</label>
-            <select id="fontFamily">
+            <select id="fontFamily" onchange="updateLivePreview()">
               <option value="padauk_bold">1. Padauk Bold (ထူထဲ)</option>
               <option value="padauk">2. Padauk Classic (ပုံမှန်)</option>
               <option value="padauk_book">3. Padauk Book (သပ်ရပ်)</option>
@@ -568,6 +570,27 @@
               <option value="#2DD4BF">🩵 9. စိမ်းပြာ (Teal)</option>
               <option value="#111827">⚫ 10. အနက် (Black)</option>
             </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label>🎨 စာသားအောက်ခံ (Bg Color)</label>
+            <select id="subBgColor" onchange="onSubBgChange()">
+              <option value="none">🚫 နောက်ခံမထည့် (Transparent)</option>
+              <option value="#000000B8" selected>⚫ အနက် (Black)</option>
+              <option value="#FFFFFFDC">⚪ အဖြူ (White)</option>
+              <option value="#EF4444CC">🔴 အနီ (Red)</option>
+              <option value="#FACC15D8">🟡 အဝါ (Yellow)</option>
+              <option value="#2563EBCC">🔵 အပြာ (Blue)</option>
+              <option value="#16A34ACC">🟢 အစိမ်း (Green)</option>
+              <option value="#EC4899CC">🩷 ပန်းရောင် (Pink)</option>
+              <option value="#7C3AEDCC">🟣 ခရမ်း (Purple)</option>
+              <option value="custom">🎨 ကိုယ်တိုင်ရွေးမည် (Custom)</option>
+            </select>
+          </div>
+          <div id="subBgCustomWrap" style="display:none;">
+            <label>🎨 Custom Bg Color</label>
+            <input type="color" id="subBgCustom" value="#000000" onchange="updateLivePreview()" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);padding:2px;">
           </div>
         </div>
         <label>📏 စာသား Size: <span id="fSizeVal">22</span>pt</label>
@@ -1022,6 +1045,18 @@ function markTrim(which) {
   document.getElementById("status").innerText = `✂️ Trim ${which === "start" ? "Start" : "End"} ကို ${t}s မှာ မှတ်ပြီးပါပြီ!`;
 }
 
+
+function getSelectedSubBg() {
+  const sel = document.getElementById("subBgColor")?.value || "#000000B8";
+  if (sel === "custom") return (document.getElementById("subBgCustom")?.value || "#000000") + "CC";
+  return sel;
+}
+function onSubBgChange() {
+  const sel = document.getElementById("subBgColor").value;
+  document.getElementById("subBgCustomWrap").style.display = (sel === "custom") ? "block" : "none";
+  updateLivePreview();
+}
+
 function updateLivePreview() {
   const ep = document.getElementById("editorPreview");
   const sub = document.getElementById("liveSubPreview");
@@ -1047,8 +1082,27 @@ function updateLivePreview() {
     sub.style.color = document.getElementById("subColor")?.value || "#FFFFFF";
     const fsz = parseInt(document.getElementById("fontSize")?.value || 22, 10);
     sub.style.fontSize = Math.max(11, Math.round(fsz * 0.65)) + "px";
-    const col = sub.style.color.toLowerCase();
-    sub.style.background = (col === "rgb(17, 24, 39)" || col === "#111827") ? "rgba(255,255,255,0.88)" : "rgba(0,0,0,0.68)";
+    const ff = document.getElementById("fontFamily")?.value || "padauk_bold";
+    const fMap = {
+      padauk_bold: ["'Padauk', sans-serif", "700", "normal", "0px"],
+      padauk: ["'Padauk', sans-serif", "400", "normal", "0px"],
+      padauk_book: ["'Padauk', sans-serif", "500", "normal", "0.5px"],
+      padauk_book_bold: ["'Padauk', sans-serif", "700", "normal", "0.5px"],
+      noto_sans: ["'Noto Sans Myanmar', sans-serif", "400", "normal", "0px"],
+      noto_sans_bold: ["'Noto Sans Myanmar', sans-serif", "700", "normal", "1.5px"],
+      noto_serif: ["'Noto Serif Myanmar', serif", "400", "normal", "0px"],
+      noto_serif_bold: ["'Noto Serif Myanmar', serif", "700", "normal", "0.8px"],
+      padauk_italic: ["'Padauk', sans-serif", "700", "italic", "0px"],
+      noto_sans_italic: ["'Noto Sans Myanmar', sans-serif", "700", "italic", "1px"]
+    };
+    const fStyle = fMap[ff] || fMap.padauk_bold;
+    sub.style.fontFamily = fStyle[0];
+    sub.style.fontWeight = fStyle[1];
+    sub.style.fontStyle = fStyle[2];
+    sub.style.letterSpacing = fStyle[3];
+    const bg = getSelectedSubBg();
+    sub.style.background = (bg === "none") ? "transparent" : bg;
+    sub.style.textShadow = (bg === "none") ? "0 1px 4px #000, 0 0 8px #000" : "none";
   }
   if (wm) {
     const wt = document.getElementById("recapWatermark")?.value.trim() || "";
@@ -1433,6 +1487,7 @@ async function exportProject() {
         font_family: document.getElementById("fontFamily").value,
         font_size: parseInt(document.getElementById("fontSize").value, 10),
         sub_color: document.getElementById("subColor").value,
+        sub_bg: getSelectedSubBg(),
         brightness: parseFloat(document.getElementById("brightness").value),
         contrast: parseFloat(document.getElementById("contrast").value),
         saturation: parseFloat(document.getElementById("saturation").value),
