@@ -270,11 +270,19 @@
     <div class="box">
       <div class="box-title">၃။ CapCut-Style Video Editor &amp; Export</div>
 
-      <!-- Live Video Canvas Preview -->
-      <div style="position:relative;overflow:hidden;border-radius:14px;background:#000;border:1px solid var(--border);">
-        <video id="editorPreview" controls playsinline preload="metadata" ontimeupdate="syncTimelineUI()" onloadedmetadata="syncTimelineUI()" style="width:100%;max-height:280px;display:block;transition:transform 0.15s,filter 0.15s;"></video>
-        <div id="liveSubPreview" style="position:absolute;left:8%;right:8%;bottom:14px;text-align:center;pointer-events:none;background:rgba(0,0,0,0.68);color:#fff;padding:5px 10px;border-radius:8px;font-size:14px;line-height:1.35;">စာတန်းထိုး နမူနာ (၂ တန်း)</div>
-        <div id="liveWmPreview" style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.5);color:#fff;padding:2px 8px;border-radius:6px;font-size:11px;pointer-events:none;display:none;"></div>
+      <!-- Live Video Canvas Preview (Touch-Draggable Overlays) -->
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;">
+        <span>✋ စာသား / Logo / Blur ကို လက်နဲ့ဆွဲရွှေ့နိုင်သည်</span>
+        <span id="dragCoordInfo">78%</span>
+      </div>
+      <div id="editorCanvas" style="position:relative;overflow:hidden;border-radius:14px;background:#000;border:1px solid var(--border);user-select:none;">
+        <video id="editorPreview" controls playsinline preload="metadata" ontimeupdate="syncTimelineUI()" onloadedmetadata="syncTimelineUI()" style="width:100%;max-height:300px;display:block;transition:transform 0.15s,filter 0.15s;"></video>
+        <div id="liveBlurBox" style="position:absolute;left:50%;top:84%;width:75%;height:14%;transform:translate(-50%,-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,0.16);border:2px dashed #38bdf8;border-radius:8px;touch-action:none;cursor:move;display:none;z-index:4;">
+          <span style="font-size:10px;color:#38bdf8;font-weight:700;padding:2px 6px;display:block;">🩹 Blur</span>
+        </div>
+        <img id="liveLogoPreview" alt="logo" style="position:absolute;left:86%;top:12%;width:52px;height:auto;transform:translate(-50%,-50%);touch-action:none;cursor:move;display:none;z-index:5;border:1px dashed rgba(255,255,255,0.5);border-radius:6px;" />
+        <div id="liveSubPreview" style="position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);max-width:86%;text-align:center;background:rgba(0,0,0,0.68);color:#fff;padding:5px 10px;border-radius:8px;font-size:14px;line-height:1.35;touch-action:none;cursor:move;z-index:6;border:1px dashed rgba(255,255,255,0.35);">စာတန်းထိုး နမူနာ (၂ တန်း)</div>
+        <div id="liveWmPreview" style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.5);color:#fff;padding:2px 8px;border-radius:6px;font-size:11px;pointer-events:none;display:none;z-index:5;"></div>
       </div>
 
       <!-- CapCut Timeline Scrubber -->
@@ -326,13 +334,33 @@
         <input type="range" id="contrast" min="0.70" max="1.50" step="0.02" value="1.07" oninput="document.getElementById('ctVal').innerText=this.value;updateLivePreview()">
         <label>🌈 Saturation: <span id="satVal">1.14</span></label>
         <input type="range" id="saturation" min="0.50" max="1.80" step="0.02" value="1.14" oninput="document.getElementById('satVal').innerText=this.value;updateLivePreview()">
-        <label>🌫️ Blur ပုံစံ</label>
+        <label>🌫️ နောက်ခံ Blur ပုံစံ</label>
         <select id="blurMode" onchange="updateLivePreview()">
           <option value="bg_only">🖼️ Background Blur (Pro)</option>
           <option value="soft">✨ Soft Blur</option>
           <option value="strong">🌫️ Strong Blur</option>
           <option value="none">🚫 Blur မထည့်</option>
         </select>
+        <label>🩹 စာတန်း/Logo ဖျောက်ရန် (Blur Eraser)</label>
+        <select id="blurEraser" onchange="onBlurEraserChange()">
+          <option value="none">🚫 မဖျောက်ပါ</option>
+          <option value="auto_sub">🤖 Auto (အောက်ခြေ စာတန်းဟောင်း ဖျောက်)</option>
+          <option value="auto_logo_tr">🤖 Auto (ညာအပေါ် Logo ဖျောက်)</option>
+          <option value="auto_both">🤖 Auto (စာတန်း + Logo ၂ ခုလုံး ဖျောက်)</option>
+          <option value="manual">✋ Manual (လက်နဲ့ဆွဲပြီး စိတ်ကြိုက်ဖျောက်)</option>
+        </select>
+        <div id="manualBlurControls" style="display:none;margin-top:8px;">
+          <div class="row2">
+            <div>
+              <label>အကျယ် (Width): <span id="bwVal">75</span>%</label>
+              <input type="range" id="blurW" min="10" max="95" step="5" value="75" oninput="document.getElementById('bwVal').innerText=this.value;syncBlurBoxSize()">
+            </div>
+            <div>
+              <label>အမြင့် (Height): <span id="bhVal">14</span>%</label>
+              <input type="range" id="blurH" min="5" max="40" step="2" value="14" oninput="document.getElementById('bhVal').innerText=this.value;syncBlurBoxSize()">
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Pane 3: Crop, Zoom, Rotate & Aspect -->
@@ -365,49 +393,58 @@
       <div id="cc-text" class="cc-pane">
         <div class="row2">
           <div>
-            <label>🔤 မြန်မာဖောင့်</label>
+            <label>🔤 မြန်မာဖောင့် (၁၀ မျိုး)</label>
             <select id="fontFamily">
-              <option value="padauk_bold">Padauk Bold</option>
-              <option value="padauk">Padauk Classic</option>
-              <option value="noto_sans">Noto Sans Myanmar</option>
-              <option value="noto_serif">Noto Serif Cinema</option>
+              <option value="padauk_bold">1. Padauk Bold (ထူထဲ)</option>
+              <option value="padauk">2. Padauk Classic (ပုံမှန်)</option>
+              <option value="padauk_book">3. Padauk Book (သပ်ရပ်)</option>
+              <option value="padauk_book_bold">4. Padauk Book Bold</option>
+              <option value="noto_sans">5. Noto Sans Myanmar</option>
+              <option value="noto_sans_bold">6. Noto Sans Bold (TikTok)</option>
+              <option value="noto_serif">7. Noto Serif (ရုပ်ရှင်)</option>
+              <option value="noto_serif_bold">8. Noto Serif Bold (Cinema)</option>
+              <option value="padauk_italic">9. Padauk Italic (စောင်း)</option>
+              <option value="noto_sans_italic">10. Noto Sans Italic</option>
             </select>
           </div>
           <div>
-            <label>📍 စာတန်းနေရာ</label>
-            <select id="subPos" onchange="updateLivePreview()">
-              <option value="bottom">⬇️ အောက် (Bottom)</option>
-              <option value="middle">⏺️ အလယ် (Middle)</option>
-              <option value="top">⬆️ အပေါ် (Top)</option>
-            </select>
-          </div>
-        </div>
-        <div class="row2">
-          <div>
-            <label>📏 စာသား Size: <span id="fSizeVal">22</span>pt</label>
-            <input type="range" id="fontSize" min="14" max="36" step="2" value="22" oninput="document.getElementById('fSizeVal').innerText=this.value;updateLivePreview()">
-          </div>
-          <div>
-            <label>🎨 စာသားအရောင်</label>
+            <label>🎨 စာသားအရောင် (၁၀ မျိုး)</label>
             <select id="subColor" onchange="updateLivePreview()">
-              <option value="#FFFFFF">⚪ အဖြူ</option>
-              <option value="#FACC15">🟡 အဝါ</option>
-              <option value="#38BDF8">🔵 အပြာ</option>
+              <option value="#FFFFFF">⚪ 1. အဖြူ (White)</option>
+              <option value="#FACC15">🟡 2. ရွှေဝါ (Gold)</option>
+              <option value="#38BDF8">🔵 3. မိုးပြာ (Sky Blue)</option>
+              <option value="#22C55E">🟢 4. အစိမ်း (Green)</option>
+              <option value="#F97316">🟠 5. လိမ္မော် (Orange)</option>
+              <option value="#EF4444">🔴 6. အနီ (Red)</option>
+              <option value="#EC4899">🩷 7. ပန်းရောင် (Pink)</option>
+              <option value="#A855F7">🟣 8. ခရမ်း (Purple)</option>
+              <option value="#2DD4BF">🩵 9. စိမ်းပြာ (Teal)</option>
+              <option value="#111827">⚫ 10. အနက် (Black)</option>
             </select>
           </div>
         </div>
+        <label>📏 စာသား Size: <span id="fSizeVal">22</span>pt</label>
+        <input type="range" id="fontSize" min="14" max="36" step="2" value="22" oninput="document.getElementById('fSizeVal').innerText=this.value;updateLivePreview()">
+        <label>📍 စာတန်းနေရာ (သို့) Video ပေါ်မှာ လက်နဲ့ဆွဲရွှေ့ပါ</label>
+        <div class="row3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;">
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:8px;font-size:11px;" onclick="setSubPreset(0.50, 0.15)">⬆️ အပေါ်</button>
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:8px;font-size:11px;" onclick="setSubPreset(0.50, 0.50)">⏺️ အလယ်</button>
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:8px;font-size:11px;" onclick="setSubPreset(0.50, 0.78)">⬇️ ပုံမှန်အောက်</button>
+        </div>
+        <select id="subPos" style="display:none;"><option value="bottom" selected>bottom</option></select>
       </div>
 
       <!-- Pane 5: Logo & Watermark -->
       <div id="cc-logo" class="cc-pane">
         <label>🖼️ Logo ပုံထည့်ရန် (PNG/JPG)</label>
-        <input type="file" id="logoFile" accept="image/*" style="width:100%;color:var(--text);" onchange="uploadLogoFile(this.files[0])">
+        <input type="file" id="logoFile" accept="image/*" style="width:100%;color:var(--text);" onchange="previewAndUploadLogo(this.files[0])">
         <div id="logoStatus" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
         <div class="row2">
           <div>
             <label>📍 Logo နေရာ</label>
-            <select id="logoPos">
-              <option value="top_right">↗️ ညာအပေါ်</option>
+            <select id="logoPos" onchange="onLogoPosChange()">
+              <option value="custom">✋ လက်နဲ့ဆွဲထားတဲ့နေရာ</option>
+              <option value="top_right" selected>↗️ ညာအပေါ်</option>
               <option value="top_left">↖️ ဘယ်အပေါ်</option>
               <option value="bottom_right">↘️ ညာအောက်</option>
               <option value="bottom_left">↙️ ဘယ်အောက်</option>
@@ -415,7 +452,7 @@
           </div>
           <div>
             <label>📐 Logo Size: <span id="lgSizeVal">90</span>px</label>
-            <input type="range" id="logoSize" min="40" max="200" step="10" value="90" oninput="document.getElementById('lgSizeVal').innerText=this.value">
+            <input type="range" id="logoSize" min="40" max="200" step="10" value="90" oninput="document.getElementById('lgSizeVal').innerText=this.value;syncLogoPreviewSize()">
           </div>
         </div>
         <label>🏷️ Channel Watermark စာသား</label>
@@ -541,6 +578,122 @@ const API_BASE = "https://movie-recap-api-zqk9.onrender.com";
 let projects = [];
 let activeProjId = null;
 
+
+let subX = 0.50, subY = 0.78;
+let logoX = 0.86, logoY = 0.12;
+let blurX = 0.50, blurY = 0.84;
+
+function makeDraggable(el, onMove) {
+  if (!el) return;
+  let dragging = false;
+  el.addEventListener("pointerdown", e => {
+    dragging = true;
+    el.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  el.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const canvas = document.getElementById("editorCanvas");
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = Math.max(0.06, Math.min(0.94, (e.clientX - rect.left) / rect.width));
+    const ny = Math.max(0.06, Math.min(0.94, (e.clientY - rect.top) / rect.height));
+    el.style.left = (nx * 100).toFixed(1) + "%";
+    el.style.top = (ny * 100).toFixed(1) + "%";
+    onMove(nx, ny);
+  });
+  el.addEventListener("pointerup", e => {
+    dragging = false;
+    try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+  });
+}
+
+function initEditorDraggables() {
+  makeDraggable(document.getElementById("liveSubPreview"), (nx, ny) => {
+    subX = nx; subY = ny;
+    document.getElementById("dragCoordInfo").innerText = `စာသား: ${Math.round(nx*100)}%, ${Math.round(ny*100)}%`;
+  });
+  makeDraggable(document.getElementById("liveLogoPreview"), (nx, ny) => {
+    logoX = nx; logoY = ny;
+    document.getElementById("logoPos").value = "custom";
+    document.getElementById("dragCoordInfo").innerText = `Logo: ${Math.round(nx*100)}%, ${Math.round(ny*100)}%`;
+  });
+  makeDraggable(document.getElementById("liveBlurBox"), (nx, ny) => {
+    blurX = nx; blurY = ny;
+    document.getElementById("blurEraser").value = "manual";
+    document.getElementById("manualBlurControls").style.display = "block";
+    document.getElementById("dragCoordInfo").innerText = `Blur: ${Math.round(nx*100)}%, ${Math.round(ny*100)}%`;
+  });
+}
+
+function setSubPreset(x, y) {
+  subX = x; subY = y;
+  const sub = document.getElementById("liveSubPreview");
+  if (sub) {
+    sub.style.left = (x * 100) + "%";
+    sub.style.top = (y * 100) + "%";
+  }
+  document.getElementById("dragCoordInfo").innerText = `စာသား: ${Math.round(y*100)}%`;
+}
+
+function previewAndUploadLogo(file) {
+  if (!file) return;
+  const lg = document.getElementById("liveLogoPreview");
+  if (lg) {
+    lg.src = URL.createObjectURL(file);
+    lg.style.display = "block";
+    syncLogoPreviewSize();
+  }
+  uploadLogoFile(file);
+}
+
+function syncLogoPreviewSize() {
+  const lg = document.getElementById("liveLogoPreview");
+  const sz = parseInt(document.getElementById("logoSize")?.value || 90, 10);
+  if (lg) lg.style.width = Math.max(28, Math.round(sz * 0.55)) + "px";
+}
+
+function onLogoPosChange() {
+  const pos = document.getElementById("logoPos").value;
+  const map = { top_right: [0.86, 0.12], top_left: [0.14, 0.12], bottom_right: [0.86, 0.86], bottom_left: [0.14, 0.86] };
+  if (map[pos]) {
+    logoX = map[pos][0]; logoY = map[pos][1];
+    const lg = document.getElementById("liveLogoPreview");
+    if (lg) { lg.style.left = (logoX * 100) + "%"; lg.style.top = (logoY * 100) + "%"; }
+  }
+}
+
+function onBlurEraserChange() {
+  const mode = document.getElementById("blurEraser").value;
+  const box = document.getElementById("liveBlurBox");
+  const ctrl = document.getElementById("manualBlurControls");
+  if (mode === "none") {
+    box.style.display = "none";
+    ctrl.style.display = "none";
+  } else if (mode === "manual") {
+    box.style.display = "block";
+    ctrl.style.display = "block";
+    syncBlurBoxSize();
+  } else if (mode === "auto_logo_tr") {
+    box.style.display = "block";
+    ctrl.style.display = "none";
+    blurX = 0.86; blurY = 0.10;
+    box.style.left = "86%"; box.style.top = "10%"; box.style.width = "24%"; box.style.height = "14%";
+  } else {
+    box.style.display = "block";
+    ctrl.style.display = "none";
+    blurX = 0.50; blurY = 0.84;
+    box.style.left = "50%"; box.style.top = "84%"; box.style.width = "84%"; box.style.height = "16%";
+  }
+}
+
+function syncBlurBoxSize() {
+  const box = document.getElementById("liveBlurBox");
+  const w = document.getElementById("blurW")?.value || 75;
+  const h = document.getElementById("blurH")?.value || 14;
+  if (box) { box.style.width = w + "%"; box.style.height = h + "%"; }
+}
+
 window.onload = () => {
   document.getElementById("geminiKey").value = localStorage.getItem("peno_gemini_key") || "";
   document.getElementById("openaiKey").value = localStorage.getItem("peno_openai_key") || "";
@@ -549,6 +702,7 @@ window.onload = () => {
     document.body.classList.add("light");
     document.getElementById("themeBtn").innerText = "🌙";
   }
+  initEditorDraggables();
   renderProjects();
   resumeBackgroundJob();
 };
@@ -671,9 +825,8 @@ function updateLivePreview() {
     sub.style.color = document.getElementById("subColor")?.value || "#FFFFFF";
     const fsz = parseInt(document.getElementById("fontSize")?.value || 22, 10);
     sub.style.fontSize = Math.max(11, Math.round(fsz * 0.65)) + "px";
-    const pos = document.getElementById("subPos")?.value || "bottom";
-    sub.style.top = pos === "top" ? "14px" : (pos === "middle" ? "44%" : "auto");
-    sub.style.bottom = pos === "bottom" ? "14px" : "auto";
+    const col = sub.style.color.toLowerCase();
+    sub.style.background = (col === "rgb(17, 24, 39)" || col === "#111827") ? "rgba(255,255,255,0.88)" : "rgba(0,0,0,0.68)";
   }
   if (wm) {
     const wt = document.getElementById("recapWatermark")?.value.trim() || "";
@@ -1060,12 +1213,21 @@ async function exportProject() {
         blur_mode: document.getElementById("blurMode").value,
         video_speed: parseFloat(document.getElementById("videoSpeed").value),
         sub_pos: document.getElementById("subPos").value,
+        sub_x: subX,
+        sub_y: subY,
         zoom: parseFloat(document.getElementById("videoZoom").value),
         rotate: parseInt(document.getElementById("videoRotate").value, 10),
         fade_io: document.getElementById("optFadeIO").checked,
+        blur_eraser: document.getElementById("blurEraser").value,
+        blur_x: blurX,
+        blur_y: blurY,
+        blur_w: parseFloat(document.getElementById("blurW").value) / 100.0,
+        blur_h: parseFloat(document.getElementById("blurH").value) / 100.0,
         trim_start: parseFloat(document.getElementById("trimStart").value || 0),
         trim_end: parseFloat(document.getElementById("trimEnd").value || 0),
         logo_pos: document.getElementById("logoPos").value,
+        logo_x: logoX,
+        logo_y: logoY,
         logo_size: parseInt(document.getElementById("logoSize").value, 10),
         watermark: document.getElementById("recapWatermark").value.trim(),
         lines: p.lines
