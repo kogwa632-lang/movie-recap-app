@@ -373,6 +373,13 @@
     0% { transform: scale(0.94); }
     100% { transform: scale(1.06); }
   }
+  .key-link-row {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; font-size: 10.5px;
+  }
+  .key-link-row a {
+    color: var(--accent-cyan); text-decoration: none; font-weight: 600; opacity: 0.9;
+  }
+  .key-link-row a:hover { text-decoration: underline; opacity: 1; }
   .live-chip-grid {
     display: flex; flex-wrap: wrap; gap: 6px; padding: 3px 0 6px;
   }
@@ -845,14 +852,26 @@
       <div class="box-title">⚙️ API Engine Settings</div>
       <label>🔑 Gemini API Key (Google AI Studio)</label>
       <input type="password" id="geminiKey" placeholder="AIzaSy...">
+      <div class="key-link-row"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔗 Free Key ယူရန် (Google AI Studio) ↗</a></div>
+
       <label>🤖 Free AI / ChatGPT Key (Groq / OpenRouter / OpenAI)</label>
       <input type="password" id="openaiKey" placeholder="gsk_... (Groq Free) / sk-or-... / sk-...">
+      <div class="key-link-row">
+        <a href="https://console.groq.com/keys" target="_blank" rel="noopener">🔗 Groq Free Key ↗</a>
+        <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">🔗 OpenRouter Free Key ↗</a>
+      </div>
+
       <label>🎙️ ElevenLabs API Key (Optional - လူသံအစစ်နီးပါး)</label>
       <input type="password" id="elevenKey" placeholder="xi-api-key (Optional)...">
+      <div class="key-link-row"><a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">🔗 Free Key ယူရန် (ElevenLabs) ↗</a></div>
+
       <label>🎨 Pollinations API Key (Optional)</label>
       <input type="password" id="polliKey" placeholder="plln_pk_... / sk_...">
+      <div class="key-link-row"><a href="https://enter.pollinations.ai/" target="_blank" rel="noopener">🔗 Free Key ယူရန် (Pollinations) ↗</a></div>
+
       <label>🌐 Cloudflare Proxy URL (Optional - VPN မလိုဘဲ ချိတ်ရန်)</label>
       <input type="text" id="proxyUrl" placeholder="https://peno-api.yourname.workers.dev">
+      <div class="key-link-row"><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">🔗 Free Workers ဖွင့်ရန် (Cloudflare) ↗</a></div>
       <button class="btn" onclick="saveKeys()">💾 Settings သိမ်းဆည်းမည်</button>
       <button class="btn btn-sec" onclick="wakeServer()">⚡ Wake Server (စက်နှိုးရန်)</button>
     </div>
