@@ -606,6 +606,10 @@
         <input type="checkbox" id="alwaysMyVoice" onchange="toggleAlwaysMyVoice(this.checked)">
         <span>🔒 ကိုယ်ပိုင်အသံ အမြဲသုံးမည်</span>
       </label>
+      <label class="check-row">
+        <input type="checkbox" id="useVoiceClone" onchange="if(this.checked){document.getElementById('useCustomAudio').checked=false;}saveAppState()">
+        <span>🧬 အသံနမူနာ (Voice Clone) ဖြင့် AI စကားပြောမည်</span>
+      </label>
       <div class="row2" style="margin-bottom:4px;">
         <button type="button" class="btn btn-sec" id="recMicBtn" onclick="toggleMicRecord()" style="margin-top:0;padding:8px;font-size:11.5px;">🔴 အသံသွင်း</button>
         <button type="button" class="btn btn-sec" onclick="document.getElementById('customAudioFile').click()" style="margin-top:0;padding:8px;font-size:11.5px;">📁 ဖိုင်ရွေး</button>
@@ -1352,7 +1356,7 @@ const PERSIST_IDS = [
   "subColor", "subBgColor", "subBgCustom", "fontSize", "logoPos", "logoSize",
   "recapWatermark", "recapOrigAudio"
 ];
-const PERSIST_CHECKS = ["useCustomAudio", "alwaysMyVoice", "optFadeIO", "optSmartCut", "optMirror", "optAntiCopy"];
+const PERSIST_CHECKS = ["useCustomAudio", "alwaysMyVoice", "useVoiceClone", "optFadeIO", "optSmartCut", "optMirror", "optAntiCopy"];
 
 function saveAppState() {
   try {
@@ -1466,6 +1470,7 @@ function renderVoiceLibrary() {
   const q = (document.getElementById("voiceSearchInput").value || "").trim().toLowerCase();
   const sel = document.getElementById(_voiceSheetTarget.selectId);
   const useCustom = document.getElementById("useCustomAudio").checked;
+  const useClone = !!document.getElementById("useVoiceClone")?.checked;
   const customList = getSavedVoicesMeta().filter(v => !q || v.name.toLowerCase().includes(q));
   const readyList = Array.from(sel.options).filter(o => !q || o.text.toLowerCase().includes(q) || o.value.toLowerCase().includes(q));
 
@@ -2005,6 +2010,8 @@ async function checkServerPill() {
   try {
     const res = await fetch(getApiBase() + "/");
     if (res.ok) {
+      const info = await res.json().catch(() => ({}));
+      window._serverKeys = info.server_keys || {};
       pill.innerText = "🟢 Online";
       pill.style.color = "#22c55e";
     } else {
@@ -2057,7 +2064,7 @@ window.onload = () => {
     document.body.classList.add("light");
     document.getElementById("themeBtn").innerText = "🌙";
   }
-  document.getElementById("apkQuality").value = localStorage.getItem("peno_apk_quality") || "720p";
+  document.getElementById("apkQuality").value = localStorage.getItem("peno_apk_quality") || "480p";
   document.getElementById("apkLang").value = localStorage.getItem("peno_apk_lang") || "my";
   document.getElementById("apkAutoWake").checked = (localStorage.getItem("peno_apk_autowake") !== "0");
   if (document.getElementById("apkAutoWake").checked) { checkServerPill(); }
@@ -2667,7 +2674,7 @@ async function extractTranscript() {
   const st = document.getElementById("status");
   const btn = document.getElementById("transBtn");
   if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
-  if (!gemini_key) {
+  if (!gemini_key && !window._serverKeys?.gemini) {
     showAlertBox("Engine ထဲမှာ Gemini API Key အရင်ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
     return;
   }
@@ -2824,6 +2831,25 @@ async function ensureCustomAudioUploaded(projId) {
   return res.ok;
 }
 
+async function ensureVoiceSampleUploaded(projId) {
+  const blob = await idbGetVideo(SAVED_VOICE_KEY);
+  if (!blob) return false;
+  const name = localStorage.getItem("peno_saved_voice_name") || "voice_sample.webm";
+  const sendSample = async (pid) => {
+    const fd = new FormData();
+    fd.append("file", blob, name);
+    return fetch(getApiBase() + "/project_upload_voice_sample/" + pid, { method: "POST", body: fd });
+  };
+  let res = await sendSample(projId);
+  if (res.status === 404) {
+    const p = getActiveProj();
+    if (p && await rehydrateServerProject(p)) {
+      res = await sendSample(p.id);
+    }
+  }
+  return res.ok;
+}
+
 async function uploadCustomAudio(file) {
   if (!file) return;
   await saveCustomVoiceToDb(file);
@@ -2873,7 +2899,7 @@ async function uploadLogoFile(file) {
 async function pollAnalyze(jobId, proj) {
   const st = document.getElementById("status");
   while (true) {
-    await new Promise(r => setTimeout(r, 2000));
+    await new Promise(r => setTimeout(r, 1000));
     const stRes = await fetch(getApiBase() + "/analyze_status/" + jobId);
     if (!stRes.ok) {
       localStorage.removeItem("peno_bg_job");
@@ -2911,11 +2937,11 @@ async function analyzeProject() {
   const btn = document.getElementById("analyzeBtn");
   if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
   if (!script_text) {
-    if (ai_provider === "openai" && !openai_key) {
+    if (ai_provider === "openai" && !openai_key && !window._serverKeys?.openai) {
       showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
       return;
     }
-    if (ai_provider === "gemini" && !gemini_key) {
+    if (ai_provider === "gemini" && !gemini_key && !window._serverKeys?.gemini) {
       showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
       return;
     }
@@ -3187,7 +3213,7 @@ async function pollExport(jobId, isAi) {
   const base = getApiBase();
 
   while (true) {
-    await new Promise(r => setTimeout(r, 2000));
+    await new Promise(r => setTimeout(r, 1000));
     const stRes = await fetch(base + statusEp + jobId);
     if (!stRes.ok) { localStorage.removeItem("peno_bg_job"); throw new Error("Status Error"); }
     const stData = await stRes.json();
@@ -3248,6 +3274,13 @@ async function exportProject() {
       }
       if (okAud) p._audioUploaded = true;
     }
+    if (useClone && !p._sampleUploaded) {
+      const okSamp = await ensureVoiceSampleUploaded(p.id);
+      if (!okSamp) {
+        throw new Error("အသံနမူနာဖိုင် မတွေ့ပါ — 🔴 အသံသွင်း (သို့) 📁 ဖိုင်ရွေးပြီး နမူနာအရင်ထည့်ပါ။");
+      }
+      p._sampleUploaded = true;
+    }
     const _doExportFetch = () => fetch(getApiBase() + "/project_export/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -3257,6 +3290,7 @@ async function exportProject() {
         voice_speed: parseFloat(document.getElementById("voiceSpeed").value),
         elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
         use_custom_audio: useCustom,
+        use_voice_clone: useClone,
         aspect_ratio: document.getElementById("recapAspect").value,
         quality: document.getElementById("apkQuality")?.value || "720p",
         anti_copy: document.getElementById("optAntiCopy").checked,
@@ -3297,6 +3331,7 @@ async function exportProject() {
     let res = await _doExportFetch();
     if (res.status === 404 && await rehydrateServerProject(p)) {
       if (useCustom) await ensureCustomAudioUploaded(p.id);
+      if (useClone) await ensureVoiceSampleUploaded(p.id);
       res = await _doExportFetch();
     }
     if (!res.ok) {
@@ -3323,11 +3358,11 @@ async function generateVideo() {
   const prompt = document.getElementById("aiPrompt").value.trim();
   const st = document.getElementById("status");
   const btn = document.getElementById("aiBtn");
-  if (ai_provider === "openai" && !openai_key) {
+  if (ai_provider === "openai" && !openai_key && !window._serverKeys?.openai) {
     showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
     return;
   }
-  if (ai_provider === "gemini" && !gemini_key) {
+  if (ai_provider === "gemini" && !gemini_key && !window._serverKeys?.gemini) {
     showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
     return;
   }
@@ -3495,11 +3530,11 @@ async function runVideoTranslate() {
   const manualTxt = document.getElementById("trManualText").value.trim();
   if (!p) { showAlertBox("ဗီဒီယို ဖိုင်အရင်ရွေးပါ (သို့) Recap ထဲမှာ ထည့်ပါ။", "warn"); return; }
   if (!manualTxt) {
-    if (ai_provider === "openai" && !openai_key) {
+    if (ai_provider === "openai" && !openai_key && !window._serverKeys?.openai) {
       showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
       return;
     }
-    if (ai_provider === "gemini" && !gemini_key) {
+    if (ai_provider === "gemini" && !gemini_key && !window._serverKeys?.gemini) {
       showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
       return;
     }
