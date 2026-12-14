@@ -171,6 +171,8 @@
     background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
   }
 
+  button, .btn, .circle-btn, .tab, .chip, .nav-btn, .box-title { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #status:empty, #uploadStatus:empty { display: none; }
 </style>
 </head>
 <body>
@@ -196,6 +198,7 @@
     </div>
   </div>
 
+  <div class="status" id="status" style="margin:0 0 10px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);empty-cells:hide;"></div>
   <!-- TAB 1: ALL-IN-ONE RECAP -->
   <div id="panel-recap" class="panel active">
     <div class="box">
@@ -203,9 +206,12 @@
       <div class="link-bar">
         <input type="text" id="urlInput" placeholder="Paste a link (TikTok / YT / FB / RedNote)">
         <button class="circle-btn" onclick="importFromUrl()" title="Download Link">⬇️</button>
+        <button class="circle-btn alt" onclick="openVideoBrowser()" title="Search Video">🔍</button>
         <button class="circle-btn alt" onclick="document.getElementById('fileInput').click()" title="Pick Video">📁</button>
         <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="uploadLocalFile(this.files[0])">
       </div>
+      <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status" id="uploadStatus" style="margin-top:8px;font-size:12px;"></div>
       <div id="projectList"></div>
     </div>
 
@@ -395,8 +401,6 @@
     </div>
   </div>
 
-  <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
-  <div class="status" id="status"></div>
   <div class="result box" id="resultBox" style="margin-top:14px;">
     <div class="box-title" id="playerTitle">🎬 ဗီဒီယို Player (နှိပ်ပြီး ကြည့်နိုင်ပါပြီ)</div>
     <video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000;max-height:420px;"></video>
@@ -643,6 +647,29 @@
       </div>
 
       
+  </div>
+</div>
+
+<!-- VIDEO BROWSER MODAL -->
+<div id="videoBrowserModal" class="modal-bg" onclick="if(event.target===this)closeVideoBrowser()">
+  <div class="modal-card" style="max-width:520px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="box-title" style="margin:0;">🔍 Video Browser (တိုက်ရိုက်ရှာရန်)</div>
+      <button type="button" class="del-btn" onclick="closeVideoBrowser()" style="font-size:16px;padding:2px 6px;">✖</button>
+    </div>
+    <div class="link-bar" style="margin-bottom:8px;">
+      <input type="text" id="vbQuery" placeholder="ဇာတ်ကား / Video နာမည် ရိုက်ရှာပါ..." onkeydown="if(event.key==='Enter')searchVideos()">
+      <button class="btn" id="vbSearchBtn" type="button" onclick="searchVideos()" style="width:auto;margin:0;padding:10px 14px;white-space:nowrap;">🔍 ရှာမည်</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://m.youtube.com" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://www.tiktok.com" target="_blank" rel="noopener">🎵 TikTok</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://m.facebook.com/watch" target="_blank" rel="noopener">📘 FB Watch</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://www.xiaohongshu.com" target="_blank" rel="noopener">📕 RedNote</a>
+      <a class="chip" style="text-decoration:none;font-size:11px;padding:5px 9px;" href="https://www.google.com/search?tbm=vid" target="_blank" rel="noopener">🌐 Google Video</a>
+    </div>
+    <div class="status" id="vbStatus" style="margin:4px 0 8px;font-size:12px;"></div>
+    <div id="vbResults" style="max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
   </div>
 </div>
 
@@ -1032,10 +1059,16 @@ function saveApkPrefs() {
   localStorage.setItem("peno_apk_autowake", document.getElementById("apkAutoWake").checked ? "1" : "0");
 }
 
-function clearApkCache() {
+async function clearApkCache() {
   localStorage.removeItem("peno_bg_job");
+  try {
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+  } catch (e) {}
   closeApkSettings();
-  document.getElementById("status").innerText = "🧹 Cache ရှင်းပြီးပါပြီ!";
+  location.href = location.pathname + "?v=" + Date.now();
 }
 
 function markTrim(which) {
@@ -1192,7 +1225,7 @@ function updateLine(idx, val) {
 
 async function importFromUrl() {
   const url = document.getElementById("urlInput").value.trim();
-  const st = document.getElementById("status");
+  const st = document.getElementById("uploadStatus");
   if (!url) { st.innerText = "⚠️ Video Link ထည့်ပေးပါ။"; return; }
   st.innerText = "⏳ Link မှ ဗီဒီယိုကို Server ဆီ ယူနေပါတယ်...";
   try {
@@ -1218,7 +1251,7 @@ async function importFromUrl() {
 
 async function uploadLocalFile(file) {
   if (!file) return;
-  const st = document.getElementById("status");
+  const st = document.getElementById("uploadStatus");
   const pWrap = document.getElementById("progressWrap");
   const pBar = document.getElementById("progressBar");
   if (file.size > 10 * 1024 * 1024 * 1024) { st.innerText = "⚠️ 10GB ထက် မကျော်ရပါ။"; return; }
@@ -1604,6 +1637,75 @@ async function generateVideo() {
   } finally {
     btn.disabled = false;
   }
+}
+
+function openVideoBrowser() {
+  document.getElementById("videoBrowserModal").classList.add("open");
+  setTimeout(() => { document.getElementById("vbQuery").focus(); }, 80);
+}
+function closeVideoBrowser() {
+  document.getElementById("videoBrowserModal").classList.remove("open");
+}
+function fmtVbDur(s) {
+  s = parseInt(s || 0, 10);
+  if (!s) return "";
+  const m = Math.floor(s / 60), r = s % 60;
+  return m + ":" + String(r).padStart(2, "0");
+}
+async function searchVideos() {
+  const q = document.getElementById("vbQuery").value.trim();
+  const st = document.getElementById("vbStatus");
+  const box = document.getElementById("vbResults");
+  const btn = document.getElementById("vbSearchBtn");
+  if (!q) { st.innerText = "⚠️ ရှာဖွေလိုသော စာသား ရိုက်ထည့်ပါ။"; return; }
+  btn.disabled = true;
+  st.innerText = "⏳ Video များ ရှာဖွေနေပါတယ်...";
+  box.innerHTML = "";
+  try {
+    const res = await fetch(API_BASE + "/video_search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || res.statusText);
+    }
+    const data = await res.json();
+    const list = data.results || [];
+    if (!list.length) {
+      st.innerText = "⚠️ ကိုက်ညီသော Video မတွေ့ပါ။";
+      return;
+    }
+    st.innerText = `✅ Video ${list.length} ခု တွေ့ရှိပါပြီ (နှိပ်ပြီး တိုက်ရိုက်ထည့်နိုင်ပါတယ်)`;
+    box.innerHTML = list.map(v => {
+      const safeTitle = String(v.title || "Untitled").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const safeCh = String(v.channel || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const safeUrl = String(v.url || "").replace(/"/g, "&quot;");
+      const dur = fmtVbDur(v.duration);
+      const thumbHtml = v.thumb
+        ? `<img src="${String(v.thumb).replace(/"/g, "&quot;")}" style="width:92px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#111;" loading="lazy">`
+        : `<div style="width:92px;height:56px;border-radius:8px;background:#222;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🎬</div>`;
+      return `<div style="display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px;">
+        ${thumbHtml}
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:12px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${safeTitle}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px;">${safeCh}${dur ? " • " + dur : ""}</div>
+        </div>
+        <button type="button" class="btn" data-url="${safeUrl}" onclick="pickSearchedVideo(this.getAttribute('data-url'))" style="width:auto;margin:0;padding:7px 11px;font-size:12px;flex-shrink:0;">⬇️ ယူမည်</button>
+      </div>`;
+    }).join("");
+  } catch (e) {
+    st.innerText = "❌ " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+function pickSearchedVideo(url) {
+  if (!url) return;
+  document.getElementById("urlInput").value = url;
+  closeVideoBrowser();
+  importFromUrl();
 }
 </script>
 </body>
