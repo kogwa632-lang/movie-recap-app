@@ -3343,6 +3343,7 @@ async function exportProject() {
   const st = document.getElementById("status");
   const btn = document.getElementById("exportBtn");
   const useCustom = document.getElementById("useCustomAudio").checked;
+  const useClone = !!document.getElementById("useVoiceClone")?.checked;
   if (!p) {
     showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn");
     return;
