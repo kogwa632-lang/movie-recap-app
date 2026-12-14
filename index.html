@@ -402,6 +402,7 @@
     <video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000;max-height:420px;"></video>
     <button class="btn" type="button" onclick="playResultVideo()" style="margin-top:10px;">▶️ ဗီဒီယို ဖွင့်ကြည့်မည် (Play)</button>
     <a id="downloadLink" class="dl-btn" download="peno_video.mp4" target="_blank">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
+    <div id="savedExportsList" style="margin-top:10px;"></div>
   </div>
 </div>
 
@@ -426,7 +427,7 @@
           <span style="font-size:10px;color:#38bdf8;font-weight:700;padding:2px 6px;display:block;">🩹 Blur</span>
         </div>
         <img id="liveLogoPreview" alt="logo" style="position:absolute;left:86%;top:12%;width:52px;height:auto;transform:translate(-50%,-50%);touch-action:none;cursor:move;display:none;z-index:5;border:1px dashed rgba(255,255,255,0.5);border-radius:6px;" />
-        <div id="liveSubPreview" style="position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);max-width:86%;text-align:center;background:rgba(0,0,0,0.68);color:#fff;padding:5px 10px;border-radius:8px;font-size:14px;line-height:1.35;touch-action:none;cursor:move;z-index:6;border:1px dashed rgba(255,255,255,0.35);">စာတန်းထိုး နမူနာ (၂ တန်း)</div>
+        <div id="liveSubPreview" style="position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);width:92%;max-width:92%;text-align:center;background:rgba(0,0,0,0.68);color:#fff;padding:3px 8px;border-radius:6px;font-size:11px;line-height:1.3;touch-action:none;cursor:move;z-index:6;white-space:normal;">စာတန်းထိုး နမူနာ (၂ တန်း)</div>
         <div id="liveWmPreview" style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.5);color:#fff;padding:2px 8px;border-radius:6px;font-size:11px;pointer-events:none;display:none;z-index:5;"></div>
       </div>
 
@@ -893,6 +894,7 @@ window.onload = () => {
   if (document.getElementById("apkAutoWake").checked) { fetch(API_BASE + "/").catch(() => {}); }
   initEditorDraggables();
   renderProjects();
+  restoreLastSavedVideo();
   resumeBackgroundJob();
 };
 
@@ -1081,7 +1083,7 @@ function updateLivePreview() {
     sub.style.display = "block";
     sub.style.color = document.getElementById("subColor")?.value || "#FFFFFF";
     const fsz = parseInt(document.getElementById("fontSize")?.value || 22, 10);
-    sub.style.fontSize = Math.max(11, Math.round(fsz * 0.65)) + "px";
+    sub.style.fontSize = Math.max(9, Math.round(fsz * 0.48)) + "px";
     const ff = document.getElementById("fontFamily")?.value || "padauk_bold";
     const fMap = {
       padauk_bold: ["'Padauk', sans-serif", "700", "normal", "0px"],
@@ -1394,7 +1396,44 @@ async function analyzeProject() {
   }
 }
 
-function showVideo(streamUrl, filename, titleText) {
+
+function saveExportedVideo(url, filename, title) {
+  try {
+    let list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]");
+    list = list.filter(x => x.url !== url);
+    list.unshift({ url, filename, title: title || filename, time: new Date().toLocaleTimeString() });
+    localStorage.setItem("peno_saved_videos", JSON.stringify(list.slice(0, 8)));
+    renderSavedExports();
+  } catch (_) {}
+}
+
+function renderSavedExports() {
+  const wrap = document.getElementById("savedExportsList");
+  if (!wrap) return;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]"); } catch (_) {}
+  if (!list.length) { wrap.innerHTML = ""; return; }
+  wrap.innerHTML = `<div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:700;">📂 ထုတ်ပြီးသား ဗီဒီယိုများ (Refresh လုပ်လည်း မပျောက်ပါ)</div>` +
+    list.map((v, i) => `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;background:var(--input-bg);margin-bottom:4px;font-size:11px;">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">🎬 ${v.filename} (${v.time})</span>
+        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onclick="showVideo('${v.url}','${v.filename}','🎬 ${v.filename}');playResultVideo()">▶️</button>
+        <a href="${v.url}" download="${v.filename}" style="color:#22c55e;font-weight:700;text-decoration:none;padding:4px;">⬇️</a>
+      </div>
+    `).join("");
+}
+
+function restoreLastSavedVideo() {
+  try {
+    const list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]");
+    if (list.length) {
+      showVideo(list[0].url, list[0].filename, list[0].title, true);
+      renderSavedExports();
+    }
+  } catch (_) {}
+}
+
+function showVideo(streamUrl, filename, titleText, skipSave) {
   const player = document.getElementById("videoPlayer");
   const dl = document.getElementById("downloadLink");
   const box = document.getElementById("resultBox");
@@ -1405,7 +1444,8 @@ function showVideo(streamUrl, filename, titleText) {
   dl.download = filename || "peno_video.mp4";
   dl.style.display = filename ? "block" : "none";
   box.style.display = "block";
-  box.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (filename && !skipSave) saveExportedVideo(streamUrl, filename, titleText);
+  if (!skipSave) box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function playResultVideo() {
