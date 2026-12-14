@@ -345,6 +345,37 @@
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .v-act-btn.play { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-cyan); }
+  .voice-card.playing {
+    border-color: var(--accent-cyan);
+    background: rgba(37, 99, 235, 0.18);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+  }
+  .voice-card.playing .voice-wave { opacity: 1; }
+  .voice-card.playing .voice-wave span {
+    background: var(--accent-cyan);
+    animation: waveDance 0.65s ease-in-out infinite alternate;
+  }
+  .voice-card.playing .voice-wave span:nth-child(2n) { animation-duration: 0.48s; animation-delay: 0.12s; }
+  .voice-card.playing .voice-wave span:nth-child(3n) { animation-duration: 0.72s; animation-delay: 0.24s; }
+  .voice-card.playing .voice-wave span:nth-child(4n) { animation-duration: 0.55s; animation-delay: 0.08s; }
+  @keyframes waveDance {
+    0% { transform: scaleY(0.35); opacity: 0.65; }
+    100% { transform: scaleY(1.35); opacity: 1; }
+  }
+  .v-act-btn.play.is-playing {
+    background: var(--accent); border-color: var(--accent-cyan); color: #fff;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  }
+  .v-act-btn.play.is-loading {
+    opacity: 0.85; animation: pulseBtn 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes pulseBtn {
+    0% { transform: scale(0.94); }
+    100% { transform: scale(1.06); }
+  }
+  .live-chip-grid {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 3px 0 6px;
+  }
   .new-voice-pill {
     border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-cyan);
     border-radius: 99px; padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
@@ -633,7 +664,7 @@
       <div class="row2">
         <div>
           <label>🎨 စာတန်းအရောင်</label>
-          <select id="trSubColor" onchange="document.getElementById('subColor').value=this.value;updateLivePreview();saveAppState()">
+          <select id="trSubColor" onchange="document.getElementById('subColor').value=this.value;updateLivePreview(); syncAllPickerTriggers();saveAppState()">
             <option value="#FACC15" selected>🟡 ရွှေဝါ (Gold)</option>
             <option value="#FFFFFF">⚪ အဖြူ (White)</option>
             <option value="#38BDF8">🔵 မိုးပြာ (Sky Blue)</option>
@@ -774,19 +805,31 @@
     <div class="box">
       <div class="box-title">⚽ Live Sports</div>
 
-      <div class="chip-row">
+      <div class="live-chip-grid">
         <button type="button" class="chip" onclick="searchLiveSports('football live match today')">⚽ ဘောလုံး Live</button>
+        <button type="button" class="chip" onclick="searchLiveSports('English Premier League live highlights')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 EPL</button>
+        <button type="button" class="chip" onclick="searchLiveSports('La Liga football live highlights')">🇪🇸 La Liga</button>
+        <button type="button" class="chip" onclick="searchLiveSports('UEFA Champions League live highlights')">🏆 Champions League</button>
         <button type="button" class="chip" onclick="searchLiveSports('ONE Championship boxing live')">🥊 ONE လက်ဝှေ့</button>
         <button type="button" class="chip" onclick="searchLiveSports('Myanmar Lethwei live')">🇲🇲 မြန်မာ့လက်ဝှေ့</button>
-        <button type="button" class="chip" onclick="searchLiveSports('Premier League highlights today')">🏆 EPL Highlights</button>
+        <button type="button" class="chip" onclick="searchLiveSports('UFC MMA fight live highlights')">🥋 UFC / MMA</button>
+        <button type="button" class="chip" onclick="searchLiveSports('NBA basketball live highlights')">🏀 NBA</button>
+        <button type="button" class="chip" onclick="searchLiveSports('BWF badminton live match')">🏸 Badminton</button>
+        <button type="button" class="chip" onclick="searchLiveSports('World Snooker live match')">🎱 Snooker</button>
+        <button type="button" class="chip" onclick="searchLiveSports('Formula 1 F1 race highlights')">🏎️ F1 Racing</button>
+        <button type="button" class="chip" onclick="searchLiveSports('MLBB Mobile Legends tournament live')">🎮 MLBB / Esports</button>
       </div>
       <div class="link-bar" style="margin-top:8px;">
         <input type="text" id="liveStreamInput" placeholder="Live Link (m3u8 / mp4 / YouTube) ထည့်ပါ">
         <button class="circle-btn" onclick="playCustomLiveStream()" title="Play Live">▶️</button>
       </div>
+      <div class="row2" style="margin-bottom:6px;">
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.livescore.com/" target="_blank" rel="noopener">📊 LiveScore (ရလဒ်)</a>
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.youtube.com/@ONEChampionship/streams" target="_blank" rel="noopener">🥊 ONE Official Live</a>
+      </div>
       <div class="row2" style="margin-bottom:8px;">
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11.5px;" href="https://www.livescore.com/" target="_blank" rel="noopener">📊 LiveScore (ရလဒ်)</a>
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11.5px;" href="https://www.youtube.com/@ONEChampionship/streams" target="_blank" rel="noopener">🥊 ONE Official Live</a>
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.youtube.com/@NBA/streams" target="_blank" rel="noopener">🏀 NBA Official</a>
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.youtube.com/results?search_query=football+highlights+today" target="_blank" rel="noopener">⚽ Football Highlights</a>
       </div>
       <div id="liveVideoWrap" style="display:none;margin-bottom:10px;">
         <video id="liveVideoPlayer" controls playsinline autoplay style="width:100%;border-radius:12px;background:#000;max-height:260px;"></video>
@@ -1394,15 +1437,18 @@ function renderVoiceLibrary() {
     htmlOut += `<div class="voice-sec-hdr">Your voices (${customList.length})</div>`;
     htmlOut += customList.map((v, i) => {
       const active = useCustom && _activeCustomVoiceId === v.id;
+      const pKey = "custom:" + v.id;
+      const isPlaying = _playingVoiceKey === pKey;
+      const isLoading = _loadingVoiceKey === pKey;
       const orb = ORB_CLASSES[i % ORB_CLASSES.length];
-      return `<div class="voice-card ${active ? "active" : ""}" onclick="selectCustomVoiceItem('${escHtml(v.id)}')">
+      return `<div class="voice-card ${active ? "active" : ""} ${isPlaying ? "playing" : ""} ${isLoading ? "loading" : ""}" data-vkey="${escHtml(pKey)}" onclick="selectCustomVoiceItem('${escHtml(v.id)}')">
         <div class="voice-orb ${orb}"><span class="orb-mic">🎙️</span><span class="orb-chk">✓</span></div>
         <div class="voice-info">
           <div class="voice-name">${escHtml(v.name)}</div>
           ${makeWaveHtml()}
         </div>
         <button type="button" class="v-act-btn" onclick="event.stopPropagation();renameCustomVoice('${escHtml(v.id)}')" title="Rename">✏️</button>
-        <button type="button" class="v-act-btn play" onclick="event.stopPropagation();playCustomVoiceById('${escHtml(v.id)}')" title="Play">▶</button>
+        <button type="button" class="v-act-btn play ${isPlaying ? "is-playing" : ""} ${isLoading ? "is-loading" : ""}" onclick="event.stopPropagation();playCustomVoiceById('${escHtml(v.id)}')" title="Play">${isLoading ? "⏳" : (isPlaying ? "⏹" : "▶")}</button>
       </div>`;
     }).join("");
   }
@@ -1410,14 +1456,17 @@ function renderVoiceLibrary() {
   htmlOut += `<div class="voice-sec-hdr">Ready-made</div>`;
   htmlOut += readyList.map((o, i) => {
     const active = !useCustom && sel.value === o.value;
+    const pKey = "ready:" + o.value;
+    const isPlaying = _playingVoiceKey === pKey;
+    const isLoading = _loadingVoiceKey === pKey;
     const orb = ORB_CLASSES[(i + 1) % ORB_CLASSES.length];
-    return `<div class="voice-card ${active ? "active" : ""}" onclick="selectReadyVoiceItem('${escHtml(o.value)}')">
+    return `<div class="voice-card ${active ? "active" : ""} ${isPlaying ? "playing" : ""} ${isLoading ? "loading" : ""}" data-vkey="${escHtml(pKey)}" onclick="selectReadyVoiceItem('${escHtml(o.value)}')">
       <div class="voice-orb ${orb}"><span class="orb-chk">✓</span></div>
       <div class="voice-info">
         <div class="voice-name">${escHtml(o.text)}</div>
         ${makeWaveHtml()}
       </div>
-      <button type="button" class="v-act-btn play" onclick="event.stopPropagation();playReadyVoiceByKey('${escHtml(o.value)}')" title="Play">▶</button>
+      <button type="button" class="v-act-btn play ${isPlaying ? "is-playing" : ""} ${isLoading ? "is-loading" : ""}" onclick="event.stopPropagation();playReadyVoiceByKey('${escHtml(o.value)}')" title="Play">${isLoading ? "⏳" : (isPlaying ? "⏹" : "▶")}</button>
     </div>`;
   }).join("");
 
@@ -1476,18 +1525,60 @@ async function renameCustomVoice(vid) {
   }
 }
 
+let _playingVoiceKey = null;
+let _loadingVoiceKey = null;
+
+function stopVoiceSamplePlayback() {
+  const aud = document.getElementById("voicePreviewPlayer");
+  if (aud) { aud.pause(); aud.currentTime = 0; }
+  _playingVoiceKey = null;
+  _loadingVoiceKey = null;
+  renderVoiceLibrary();
+}
+
+function attachVoicePlayerHooks(aud) {
+  if (!aud || aud._penoHooked) return;
+  aud._penoHooked = true;
+  aud.addEventListener("ended", () => {
+    _playingVoiceKey = null;
+    _loadingVoiceKey = null;
+    renderVoiceLibrary();
+  });
+  aud.addEventListener("pause", () => {
+    if (aud.ended || aud.currentTime === 0) return;
+    _playingVoiceKey = null;
+    _loadingVoiceKey = null;
+    renderVoiceLibrary();
+  });
+}
+
 async function playCustomVoiceById(vid) {
+  const pKey = "custom:" + vid;
+  if (_playingVoiceKey === pKey) { stopVoiceSamplePlayback(); return; }
   const blob = await idbGetVideo("voice_blob_" + vid);
   if (!blob) { showAlertBox("အသံဖိုင် မတွေ့ပါ။", "warn"); return; }
   const aud = document.getElementById("voicePreviewPlayer");
+  attachVoicePlayerHooks(aud);
+  aud.pause();
+  _loadingVoiceKey = null;
+  _playingVoiceKey = pKey;
+  renderVoiceLibrary();
   aud.src = URL.createObjectURL(blob);
   aud.style.display = "block";
-  aud.play().catch(() => {});
+  aud.play().catch(() => { _playingVoiceKey = null; renderVoiceLibrary(); });
   showToast("🔊 ကိုယ်ပိုင်အသံ ဖွင့်နေပါပြီ");
 }
 
 async function playReadyVoiceByKey(vkey) {
-  showToast("⏳ အသံနမူနာ ထုတ်နေပါတယ်...");
+  const pKey = "ready:" + vkey;
+  if (_playingVoiceKey === pKey) { stopVoiceSamplePlayback(); return; }
+  if (_loadingVoiceKey === pKey) return;
+  const aud = document.getElementById("voicePreviewPlayer");
+  attachVoicePlayerHooks(aud);
+  aud.pause();
+  _playingVoiceKey = null;
+  _loadingVoiceKey = pKey;
+  renderVoiceLibrary();
   try {
     const res = await fetch(getApiBase() + "/voice_preview", {
       method: "POST",
@@ -1502,11 +1593,17 @@ async function playReadyVoiceByKey(vkey) {
     });
     if (!res.ok) throw new Error("Voice Preview Error");
     const blob = await res.blob();
-    const aud = document.getElementById("voicePreviewPlayer");
+    if (_loadingVoiceKey !== pKey) return;
+    _loadingVoiceKey = null;
+    _playingVoiceKey = pKey;
+    renderVoiceLibrary();
     aud.src = URL.createObjectURL(blob);
     aud.style.display = "block";
-    aud.play().catch(() => {});
+    aud.play().catch(() => { _playingVoiceKey = null; renderVoiceLibrary(); });
   } catch (e) {
+    _loadingVoiceKey = null;
+    _playingVoiceKey = null;
+    renderVoiceLibrary();
     showAlertBox(e.message, "error");
   }
 }
@@ -1568,8 +1665,11 @@ let _pickerCtx = null;
 
 function openPickerSheet(selectId, btnId, titleText, voiceSelectId) {
   _pickerCtx = { selectId, btnId, voiceSelectId };
+  const sel = document.getElementById(selectId);
   document.getElementById("pickerSheetTitle").innerText = titleText || "ရွေးချယ်ပါ";
-  document.getElementById("pickerSearchInput").value = "";
+  const srch = document.getElementById("pickerSearchInput");
+  srch.value = "";
+  srch.style.display = (sel && sel.options.length > 7) ? "block" : "none";
   renderPickerSheetList();
   document.getElementById("pickerSheetBg").classList.add("open");
 }
@@ -1610,6 +1710,8 @@ function pickSheetOption(val) {
   if (_pickerCtx.voiceSelectId) {
     syncVoiceToLang(_pickerCtx.selectId, _pickerCtx.voiceSelectId);
   }
+  sel.dispatchEvent(new Event("change", { bubbles: true }));
+  syncAllPickerTriggers();
   saveAppState();
   closePickerSheet();
 }
@@ -1857,6 +1959,38 @@ async function checkServerPill() {
   }
 }
 
+
+function enhanceAllSelects() {
+  document.querySelectorAll("select").forEach(sel => {
+    if (sel.style.display === "none" || sel.dataset.enhanced === "1") return;
+    sel.dataset.enhanced = "1";
+    sel.style.display = "none";
+    const btnId = sel.id ? (sel.id + "_pickerBtn") : ("picker_" + Math.random().toString(36).slice(2, 8));
+    let title = "ရွေးချယ်ပါ";
+    const prev = sel.previousElementSibling;
+    if (prev && prev.tagName === "LABEL") title = prev.innerText.trim();
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "picker-trigger";
+    btn.id = btnId;
+    btn.dataset.forSelect = sel.id || "";
+    const curOpt = sel.options[sel.selectedIndex];
+    btn.innerHTML = `<span class="lbl">${escHtml(curOpt ? curOpt.text : "")}</span><span>▾</span>`;
+    btn.onclick = () => openPickerSheet(sel.id, btnId, title, null);
+    sel.insertAdjacentElement("afterend", btn);
+  });
+}
+
+function syncAllPickerTriggers() {
+  document.querySelectorAll("button.picker-trigger[data-for-select]").forEach(btn => {
+    const sel = document.getElementById(btn.dataset.forSelect);
+    if (!sel) return;
+    const opt = sel.options[sel.selectedIndex];
+    const lbl = btn.querySelector(".lbl");
+    if (lbl && opt) lbl.innerText = opt.text;
+  });
+}
+
 window.onload = () => {
   document.getElementById("geminiKey").value = localStorage.getItem("peno_gemini_key") || "";
   document.getElementById("openaiKey").value = localStorage.getItem("peno_openai_key") || "";
@@ -1872,7 +2006,7 @@ window.onload = () => {
   document.getElementById("apkAutoWake").checked = (localStorage.getItem("peno_apk_autowake") !== "0");
   if (document.getElementById("apkAutoWake").checked) { checkServerPill(); }
   initEditorDraggables();
-  restoreAppState();
+  enhanceAllSelects(); restoreAppState(); syncAllPickerTriggers();
   renderSavedVoiceBar();
   renderProjects();
   renderLinesEditor();
