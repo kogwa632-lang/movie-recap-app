@@ -199,6 +199,18 @@
   </div>
 
   <div class="status" id="status" style="margin:0 0 10px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);empty-cells:hide;"></div>
+  <div id="adBannerWrap" style="display:flex;justify-content:center;margin:0 auto 10px;min-height:50px;overflow:hidden;border-radius:10px;">
+    <script>
+      atOptions = {
+        'key' : 'da325079e5412a7a4b9cb66c9b87eb76',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bancadeltempoidea.org/22/da325079e5412a7a4b9cb66c9b87eb76"></script>
+  </div>
   <!-- TAB 1: ALL-IN-ONE RECAP -->
   <div id="panel-recap" class="panel active">
     <div class="box">
@@ -407,6 +419,11 @@
     <button class="btn" type="button" onclick="playResultVideo()" style="margin-top:10px;">▶️ ဗီဒီယို ဖွင့်ကြည့်မည် (Play)</button>
     <a id="downloadLink" class="dl-btn" download="peno_video.mp4" target="_blank">⬇️ ဗီဒီယို Download ဆွဲမည်</a>
     <div id="savedExportsList" style="margin-top:10px;"></div>
+  </div>
+  <div id="adNativeWrap" class="box" style="margin-top:14px;padding:10px;text-align:center;">
+    <div style="font-size:10px;color:var(--muted);margin-bottom:6px;letter-spacing:0.5px;">SPONSORED</div>
+    <script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/5f97ea4a8930778c616d259985cbc5f4"></script>
+    <div id="container-5f97ea4a8930778c616d259985cbc5f4"></div>
   </div>
 </div>
 
@@ -1430,6 +1447,60 @@ async function analyzeProject() {
 }
 
 
+const PENO_IDB_NAME = "peno_video_db";
+const PENO_IDB_STORE = "videos";
+let _activeBlobUrl = "";
+
+function openVideoDb() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("no idb"));
+    const req = indexedDB.open(PENO_IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(PENO_IDB_STORE)) {
+        req.result.createObjectStore(PENO_IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbPutVideo(key, blob) {
+  try {
+    const db = await openVideoDb();
+    await new Promise((res, rej) => {
+      const tx = db.transaction(PENO_IDB_STORE, "readwrite");
+      tx.objectStore(PENO_IDB_STORE).put(blob, key);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  } catch (_) {}
+}
+
+async function idbGetVideo(key) {
+  try {
+    const db = await openVideoDb();
+    return await new Promise((res) => {
+      const tx = db.transaction(PENO_IDB_STORE, "readonly");
+      const r = tx.objectStore(PENO_IDB_STORE).get(key);
+      r.onsuccess = () => res(r.result || null);
+      r.onerror = () => res(null);
+    });
+  } catch (_) { return null; }
+}
+
+async function cacheExportedBlob(url) {
+  try {
+    const existing = await idbGetVideo(url);
+    if (existing) return existing;
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    if (blob && blob.size > 0) await idbPutVideo(url, blob);
+    return blob;
+  } catch (_) { return null; }
+}
+
 function saveExportedVideo(url, filename, title) {
   try {
     let list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]");
@@ -1437,6 +1508,7 @@ function saveExportedVideo(url, filename, title) {
     list.unshift({ url, filename, title: title || filename, time: new Date().toLocaleTimeString() });
     localStorage.setItem("peno_saved_videos", JSON.stringify(list.slice(0, 8)));
     renderSavedExports();
+    cacheExportedBlob(url);
   } catch (_) {}
 }
 
@@ -1451,7 +1523,7 @@ function renderSavedExports() {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;background:var(--input-bg);margin-bottom:4px;font-size:11px;">
         <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">🎬 ${v.filename} (${v.time})</span>
         <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onclick="showVideo('${v.url}','${v.filename}','🎬 ${v.filename}');playResultVideo()">▶️</button>
-        <a href="${v.url}" download="${v.filename}" style="color:#22c55e;font-weight:700;text-decoration:none;padding:4px;">⬇️</a>
+        <a href="${v.url}?dl=1" download="${v.filename}" style="color:#22c55e;font-weight:700;text-decoration:none;padding:4px;">⬇️</a>
       </div>
     `).join("");
 }
@@ -1466,14 +1538,42 @@ function restoreLastSavedVideo() {
   } catch (_) {}
 }
 
-function showVideo(streamUrl, filename, titleText, skipSave) {
+async function showVideo(streamUrl, filename, titleText, skipSave) {
   const player = document.getElementById("videoPlayer");
   const dl = document.getElementById("downloadLink");
   const box = document.getElementById("resultBox");
+  const st = document.getElementById("status");
   document.getElementById("playerTitle").innerText = titleText || "🎬 ဗီဒီယို Player (နှိပ်ပြီး ကြည့်နိုင်ပါပြီ)";
-  player.src = streamUrl;
+
+  let playSrc = streamUrl;
+  let dlSrc = filename ? (streamUrl.includes("?") ? streamUrl : streamUrl + "?dl=1") : streamUrl;
+
+  const cachedBlob = await idbGetVideo(streamUrl);
+  if (cachedBlob) {
+    if (_activeBlobUrl) { try { URL.revokeObjectURL(_activeBlobUrl); } catch (_) {} }
+    _activeBlobUrl = URL.createObjectURL(cachedBlob);
+    playSrc = _activeBlobUrl;
+    dlSrc = _activeBlobUrl;
+  }
+
+  player.onerror = async () => {
+    const blob = await idbGetVideo(streamUrl);
+    if (blob && player.src !== _activeBlobUrl) {
+      if (_activeBlobUrl) { try { URL.revokeObjectURL(_activeBlobUrl); } catch (_) {} }
+      _activeBlobUrl = URL.createObjectURL(blob);
+      player.src = _activeBlobUrl;
+      player.load();
+      dl.href = _activeBlobUrl;
+      return;
+    }
+    if (st && player.getAttribute("src") === streamUrl) {
+      st.innerText = "⚠️ Server မှ ယာယီဗီဒီယို သက်တမ်းကုန်သွားပါပြီ (အသစ်ထုတ်သည့် ဗီဒီယိုများကို ဖုန်းထဲတွင် အလိုအလျောက် သိမ်းပေးပါမည်)။";
+    }
+  };
+
+  player.src = playSrc;
   player.load();
-  dl.href = streamUrl;
+  dl.href = dlSrc;
   dl.download = filename || "peno_video.mp4";
   dl.style.display = filename ? "block" : "none";
   box.style.display = "block";
