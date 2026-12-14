@@ -45,16 +45,16 @@
   .container { max-width: 500px; margin: 0 auto; padding: 12px 14px; }
   .banner {
     background: linear-gradient(135deg, #0f172a, #1e3a8a, #0ea5e9);
-    border-radius: 16px; padding: 15px; margin-bottom: 14px;
+    border-radius: 16px; padding: 14px; margin-bottom: 14px;
     border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; gap: 12px;
   }
   .banner-icon {
-    width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,0.15);
+    width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.15);
     display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
   }
   .banner-text h3 { margin: 0 0 3px; font-size: 14px; color: #fff; }
   .banner-text p { margin: 0; font-size: 11px; color: #cbd5e1; }
-  .link-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .link-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
   .link-bar input {
     flex: 1; background: var(--input-bg); border: 1px solid var(--border);
     color: var(--text); border-radius: 99px; padding: 11px 16px; font-size: 14px; outline: none;
@@ -73,11 +73,11 @@
   }
   .vid-card.selected { border-color: var(--accent); background: var(--accent-soft); }
   .vid-thumb {
-    width: 70px; height: 50px; border-radius: 10px; background: #000; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--accent);
+    width: 66px; height: 48px; border-radius: 10px; background: #000; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--accent);
   }
   .vid-meta { flex: 1; min-width: 0; }
-  .vid-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
+  .vid-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
   .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .badge { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--input-bg); color: var(--muted); font-weight: 700; }
   .badge.cc { background: rgba(249,115,22,0.2); color: #fb923c; }
@@ -124,7 +124,7 @@
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
     background: var(--card); border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
+    display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px;
   }
   .nav-item {
     border: none; background: transparent; color: var(--muted);
@@ -144,7 +144,7 @@
   </div>
   <div class="top-actions">
     <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
-    <button class="icon-btn" onclick="switchNav('engine')">👤</button>
+    <button class="icon-btn" onclick="switchNav('engine')">⚙️</button>
   </div>
 </div>
 
@@ -152,34 +152,54 @@
   <div class="banner">
     <div class="banner-icon">🚀</div>
     <div class="banner-text">
-      <h3>PENO AI PRO RECAPPING &amp; EDIT</h3>
-      <p>10GB Upload • Myanmar Fonts • Voice Changer • Pro Editor</p>
+      <h3>ALL-IN-ONE RECAP &amp; AI STUDIO</h3>
+      <p>Gemini + ChatGPT • 10GB • Pro Editor • TT/YT/FB</p>
     </div>
   </div>
 
-  <!-- TAB 1: VIDEOS -->
-  <div id="panel-videos" class="panel active">
-    <div class="link-bar">
-      <input type="text" id="urlInput" placeholder="Paste a link (TikTok / YT / FB / RedNote)">
-      <button class="circle-btn" onclick="importFromUrl()" title="Download Link">⬇️</button>
-      <button class="circle-btn alt" onclick="document.getElementById('fileInput').click()" title="Pick Video (up to 10GB)">📁</button>
-      <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="uploadLocalFile(this.files[0])">
-    </div>
-    <div id="projectList"></div>
-  </div>
-
-  <!-- TAB 2: VOICE -->
-  <div id="panel-voice" class="panel">
+  <!-- TAB 1: ALL-IN-ONE RECAP -->
+  <div id="panel-recap" class="panel active">
     <div class="box">
-      <div id="voiceProjInfo" class="box-title">⚠️ Videos Tab မှာ ဗီဒီယို အရင်ရွေးပါ</div>
+      <div class="box-title">၁။ ဗီဒီယို ထည့်ရန် (10GB အထိ)</div>
+      <div class="link-bar">
+        <input type="text" id="urlInput" placeholder="Paste a link (TikTok / YT / FB / RedNote)">
+        <button class="circle-btn" onclick="importFromUrl()" title="Download Link">⬇️</button>
+        <button class="circle-btn alt" onclick="document.getElementById('fileInput').click()" title="Pick Video">📁</button>
+        <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="uploadLocalFile(this.files[0])">
+      </div>
+      <div id="projectList"></div>
+    </div>
 
-      <label>Recap ပုံစံ</label>
-      <select id="recapMode">
-        <option value="recap">🎬 ဇာတ်လမ်း Recap ပြောမည်</option>
-        <option value="dub">🗣️ ဗီဒီယိုအတိုင်း Dubbing ပြောမည်</option>
-      </select>
+    <div class="box">
+      <div class="box-title">၂။ ဇာတ်ညွှန်း (ChatGPT / Gemini / စာသား) &amp; အသံ</div>
+      <div class="row2">
+        <div>
+          <label>🤖 AI ရွေးချယ်ရန်</label>
+          <select id="recapProvider">
+            <option value="gemini">Gemini 3.5 Flash</option>
+            <option value="openai">ChatGPT (GPT-4o-mini)</option>
+          </select>
+        </div>
+        <div>
+          <label>Recap ပုံစံ</label>
+          <select id="recapMode">
+            <option value="recap">🎬 Recap ပြောမည်</option>
+            <option value="dub">🗣️ Dubbing ပြောမည်</option>
+          </select>
+        </div>
+      </div>
 
-      <label>AI အသံရွေးချယ်ရန် (Voice)</label>
+      <label>📝 စာသားမှ Recap ထုတ်ရန် (Optional - ဗလာထားရင် AI က ဗီဒီယိုကြည့်ရေးမည်)</label>
+      <textarea id="scriptTextInput" placeholder="ChatGPT / Gemini မှ ရေးထားတဲ့ ဇာတ်လမ်းစာသား ရှိရင် ဒီမှာ Paste ချပြီး ထုတ်နိုင်ပါတယ်..."></textarea>
+
+      <button class="btn" id="analyzeBtn" onclick="analyzeProject()">🤖 AI ဖြင့် စာသား (Lines) ထုတ်မည်</button>
+
+      <div id="linesEditorBox" style="display:none;margin-top:12px;">
+        <label>စာသားများ စစ်ဆေး/ပြင်ဆင်ရန်</label>
+        <div id="linesContainer"></div>
+      </div>
+
+      <label>🎙️ AI အသံရွေးချယ်ရန် (Voice)</label>
       <select id="recapVoice">
         <option value="nilar_fast">⚡ နီလာ (သွက်လက် Recap သံ)</option>
         <option value="thiha_normal">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
@@ -191,73 +211,62 @@
 
       <div class="row2">
         <div>
-          <label>🎚️ အသံအနိမ့်အမြင့် (Pitch): <span id="pitchVal">1.00x</span></label>
+          <label>🎚️ Pitch: <span id="pitchVal">1.00x</span></label>
           <input type="range" id="voicePitch" min="0.80" max="1.25" step="0.05" value="1.00" oninput="document.getElementById('pitchVal').innerText=this.value+'x'">
         </div>
         <div>
-          <label>⚡ အသံအမြန်နှုန်း (Speed): <span id="vSpeedVal">1.00x</span></label>
+          <label>⚡ Speed: <span id="vSpeedVal">1.00x</span></label>
           <input type="range" id="voiceSpeed" min="0.85" max="1.35" step="0.05" value="1.00" oninput="document.getElementById('vSpeedVal').innerText=this.value+'x'">
         </div>
       </div>
 
-      <button class="btn" id="analyzeBtn" onclick="analyzeProject()">🤖 AI ဖြင့် စာသား (Lines) ထုတ်မည်</button>
-    </div>
-
-    <div class="box">
-      <div class="box-title">🎤 ကိုယ်ပိုင်အသံ / အပြင်အသံ ဖိုင်သုံးရန်</div>
-      <label class="check-row">
+      <label class="check-row" style="margin-top:8px;">
         <input type="checkbox" id="useCustomAudio">
-        <span>AI အသံအစား အပြင်ကအသံဖိုင် (MP3/WAV/M4A) သုံးမည်</span>
+        <span>🎤 AI အသံအစား အပြင်ကအသံဖိုင် (MP3/WAV/M4A) သုံးမည်</span>
       </label>
-      <input type="file" id="customAudioFile" accept="audio/*" style="width:100%;color:var(--text);margin-top:6px;" onchange="uploadCustomAudio(this.files[0])">
-      <div id="customAudioStatus" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
+      <input type="file" id="customAudioFile" accept="audio/*" style="width:100%;color:var(--text);" onchange="uploadCustomAudio(this.files[0])">
+      <div id="customAudioStatus" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
     </div>
 
-    <div class="box" id="linesEditorBox" style="display:none;">
-      <div class="box-title">📝 စာသားများ စစ်ဆေး/ပြင်ဆင်ရန်</div>
-      <div id="linesContainer"></div>
-      <button class="btn btn-sec" onclick="switchNav('export')">➡️ Export Tab သို့ ဆက်သွားမည်</button>
-    </div>
-  </div>
-
-  <!-- TAB 3: EXPORT & PRO EDITOR -->
-  <div id="panel-export" class="panel">
     <div class="box">
-      <div id="exportProjInfo" class="box-title">⚠️ Videos Tab မှာ ဗီဒီယို အရင်ရွေးပါ</div>
-
-      <label>Platform / Size (TT / YT / FB)</label>
-      <select id="recapAspect">
-        <option value="9:16">📱 9:16 (TikTok / FB Reels / YT Shorts)</option>
-        <option value="16:9">📺 16:9 (YouTube / FB Video)</option>
-        <option value="1:1">🟦 1:1 (Facebook Square)</option>
-        <option value="original">🎞️ မူရင်း Size အတိုင်း</option>
-      </select>
-
+      <div class="box-title">၃။ Pro Video Setting, Editing &amp; Export</div>
       <div class="row2">
         <div>
-          <label>🔤 မြန်မာဖောင့်</label>
-          <select id="fontFamily">
-            <option value="padauk_bold">Padauk Bold (ထူထဲ)</option>
-            <option value="padauk">Padauk (ပုံမှန်)</option>
-            <option value="noto_sans">Noto Sans Myanmar</option>
-            <option value="noto_serif">Noto Serif (Cinema)</option>
+          <label>Platform / Size</label>
+          <select id="recapAspect">
+            <option value="9:16">📱 9:16 (TT/Reels/Shorts)</option>
+            <option value="16:9">📺 16:9 (YT/FB)</option>
+            <option value="1:1">🟦 1:1 (Square)</option>
+            <option value="original">🎞️ မူရင်း Size</option>
           </select>
         </div>
         <div>
-          <label>📏 စာသားအရွယ်: <span id="fSizeVal">22</span>pt</label>
-          <input type="range" id="fontSize" min="14" max="36" step="2" value="22" oninput="document.getElementById('fSizeVal').innerText=this.value">
+          <label>🔤 မြန်မာဖောင့်</label>
+          <select id="fontFamily">
+            <option value="padauk_bold">Padauk Bold</option>
+            <option value="padauk">Padauk Classic</option>
+            <option value="noto_sans">Noto Sans Myanmar</option>
+            <option value="noto_serif">Noto Serif Cinema</option>
+          </select>
         </div>
       </div>
 
       <div class="row2">
         <div>
+          <label>📏 စာသား Size: <span id="fSizeVal">22</span>pt</label>
+          <input type="range" id="fontSize" min="14" max="36" step="2" value="22" oninput="document.getElementById('fSizeVal').innerText=this.value">
+        </div>
+        <div>
           <label>🎨 စာသားအရောင်</label>
           <select id="subColor">
-            <option value="#FFFFFF">⚪ အဖြူ (White)</option>
-            <option value="#FACC15">🟡 အဝါ (Yellow)</option>
-            <option value="#38BDF8">🔵 အပြာ (Cyan)</option>
+            <option value="#FFFFFF">⚪ အဖြူ</option>
+            <option value="#FACC15">🟡 အဝါ</option>
+            <option value="#38BDF8">🔵 အပြာ</option>
           </select>
         </div>
+      </div>
+
+      <div class="row2">
         <div>
           <label>🌫️ Blur ပုံစံ</label>
           <select id="blurMode">
@@ -267,37 +276,35 @@
             <option value="none">🚫 Blur မထည့်</option>
           </select>
         </div>
+        <div>
+          <label>🔊 မူရင်းအသံ</label>
+          <select id="recapOrigAudio">
+            <option value="mute">🔇 ပိတ်မည်</option>
+            <option value="low">🔉 တိုးတိုးထားမည်</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <div class="box">
-      <div class="box-title">🎛️ Pro Video Editing &amp; Color</div>
       <div class="row2">
         <div>
-          <label>✂️ စမယ့်စက္ကန့် (Start)</label>
+          <label>✂️ Start (စက္ကန့်)</label>
           <input type="number" id="trimStart" value="0" min="0" step="1">
         </div>
         <div>
-          <label>✂️ ဆုံးမယ့်စက္ကန့် (0=အဆုံး)</label>
+          <label>✂️ End (0=အဆုံး)</label>
           <input type="number" id="trimEnd" value="0" min="0" step="1">
         </div>
       </div>
 
-      <label>☀️ အလင်း (Brightness): <span id="brVal">0.02</span></label>
+      <label>☀️ Brightness: <span id="brVal">0.02</span></label>
       <input type="range" id="brightness" min="-0.30" max="0.30" step="0.02" value="0.02" oninput="document.getElementById('brVal').innerText=this.value">
-
       <label>🌗 Contrast: <span id="ctVal">1.07</span></label>
       <input type="range" id="contrast" min="0.70" max="1.50" step="0.02" value="1.07" oninput="document.getElementById('ctVal').innerText=this.value">
-
-      <label>🌈 အရောင်အသွေး (Saturation): <span id="satVal">1.14</span></label>
+      <label>🌈 Saturation: <span id="satVal">1.14</span></label>
       <input type="range" id="saturation" min="0.50" max="1.80" step="0.02" value="1.14" oninput="document.getElementById('satVal').innerText=this.value">
-
       <label>⚡ Video Speed: <span id="vidSpdVal">1.05x</span></label>
       <input type="range" id="videoSpeed" min="0.75" max="1.50" step="0.05" value="1.05" oninput="document.getElementById('vidSpdVal').innerText=this.value+'x'">
-    </div>
 
-    <div class="box">
-      <div class="box-title">🛡️ Logo, Watermark &amp; Anti-Copy</div>
       <label>🖼️ Logo ပုံထည့်ရန် (PNG/JPG)</label>
       <input type="file" id="logoFile" accept="image/*" style="width:100%;color:var(--text);" onchange="uploadLogoFile(this.files[0])">
       <div id="logoStatus" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
@@ -321,12 +328,6 @@
       <label>🏷️ Channel Watermark စာသား</label>
       <input type="text" id="recapWatermark" placeholder="ဥပမာ - @PenoMovieRecap">
 
-      <label>🔊 မူရင်းဗီဒီယို အသံ</label>
-      <select id="recapOrigAudio">
-        <option value="mute">🔇 မူရင်းအသံ ပိတ်မည် (Copyright လွတ်ရန်)</option>
-        <option value="low">🔉 မူရင်းအသံ တိုးတိုးလေးထားမည်</option>
-      </select>
-
       <label class="check-row"><input type="checkbox" id="optSmartCut" checked><span>✂️ Smart Cut (အပိုင်းတို ဖြတ်ဆက်)</span></label>
       <label class="check-row"><input type="checkbox" id="optMirror" checked><span>🪞 Mirror (ဘယ်/ညာ ပြောင်းပြန်လှန်)</span></label>
       <label class="check-row"><input type="checkbox" id="optAntiCopy" checked><span>🛡️ Anti-Copy (Crop + Speed + Color)</span></label>
@@ -335,10 +336,15 @@
     </div>
   </div>
 
-  <!-- TAB 4: ENGINE -->
-  <div id="panel-engine" class="panel">
+  <!-- TAB 2: AI VIDEO -->
+  <div id="panel-ai" class="panel">
     <div class="box">
-      <div class="box-title">✨ AI ဗီဒီယို ဖန်တီးစက်</div>
+      <div class="box-title">✨ AI ဗီဒီယို ဖန်တီးစက် (Gemini / ChatGPT)</div>
+      <label>🤖 Script AI ရွေးချယ်ရန်</label>
+      <select id="aiProvider">
+        <option value="gemini">Gemini 3.5 Flash</option>
+        <option value="openai">ChatGPT (GPT-4o-mini)</option>
+      </select>
       <label>အသံရွေးချယ်ရန် (Voice)</label>
       <select id="aiVoice">
         <option value="thiha_normal">🎙️ သီဟ (အသံဩဇာရှိ Trailer သံ)</option>
@@ -366,11 +372,16 @@
       <textarea id="aiPrompt" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
       <button class="btn" id="aiBtn" onclick="generateVideo()">✨ AI ဗီဒီယို ဖန်တီးမည်</button>
     </div>
+  </div>
 
+  <!-- TAB 3: ENGINE (API KEYS) -->
+  <div id="panel-engine" class="panel">
     <div class="box">
       <div class="box-title">⚙️ API Engine Settings</div>
-      <label>🔑 Gemini API Key (မဖြစ်မနေ လိုအပ်သည်)</label>
+      <label>🔑 Gemini API Key (Google AI Studio)</label>
       <input type="password" id="geminiKey" placeholder="AIzaSy...">
+      <label>🤖 ChatGPT / OpenAI API Key (Optional)</label>
+      <input type="password" id="openaiKey" placeholder="sk-...">
       <label>🎨 Pollinations API Key (Optional)</label>
       <input type="password" id="polliKey" placeholder="plln_pk_... / sk_...">
       <button class="btn" onclick="saveKeys()">💾 Settings သိမ်းဆည်းမည်</button>
@@ -378,13 +389,13 @@
     </div>
   </div>
 
-  <!-- TAB 5: HELP -->
+  <!-- TAB 4: HELP -->
   <div id="panel-help" class="panel">
     <div class="box" style="font-size:13px;line-height:1.6;">
       <div class="box-title">📖 PENO AI PRO အသုံးပြုနည်း</div>
-      <p><b>၁။ Videos:</b> Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး 10GB အထိ ဖိုင်ရွေးပါ။</p>
-      <p><b>၂။ Voice:</b> AI စာသားထုတ်ပါ၊ Pitch/Speed ချိန်ပါ (သို့မဟုတ် ကိုယ်ပိုင်အသံဖိုင် MP3/M4A ထည့်ပါ)။</p>
-      <p><b>၃။ Export:</b> မြန်မာဖောင့်၊ စာသားအကြီးအသေး၊ အလင်းအမှောင်၊ Blur၊ Logo နဲ့ Smart Cut ချိန်ပြီး Export နှိပ်ပါ။</p>
+      <p><b>၁။ ဗီဒီယိုထည့်:</b> Recap စာမျက်နှာတစ်ခုထဲမှာပဲ Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။</p>
+      <p><b>၂။ စာသား/အသံ:</b> Gemini (သို့) ChatGPT နဲ့ စာသားထုတ်ပါ—သို့မဟုတ် စာသား box ထဲ Paste ချပြီး ထုတ်နိုင်သလို MP3 အပြင်အသံလည်း ထည့်နိုင်ပါတယ်။</p>
+      <p><b>၃။ Export:</b> ဖောင့်၊ အရောင်၊ Blur၊ Logo နဲ့ Smart Cut ချိန်ပြီး Export နှိပ်ပါ။</p>
     </div>
   </div>
 
@@ -397,9 +408,8 @@
 </div>
 
 <div class="bottom-nav">
-  <button class="nav-item active" id="nav-videos" onclick="switchNav('videos')"><span class="ico">🎞️</span><span>Videos</span></button>
-  <button class="nav-item" id="nav-voice" onclick="switchNav('voice')"><span class="ico">🎙️</span><span>Voice</span></button>
-  <button class="nav-item" id="nav-export" onclick="switchNav('export')"><span class="ico">📤</span><span>Export</span></button>
+  <button class="nav-item active" id="nav-recap" onclick="switchNav('recap')"><span class="ico">🎬</span><span>Recap</span></button>
+  <button class="nav-item" id="nav-ai" onclick="switchNav('ai')"><span class="ico">✨</span><span>AI Video</span></button>
   <button class="nav-item" id="nav-engine" onclick="switchNav('engine')"><span class="ico">⚙️</span><span>Engine</span></button>
   <button class="nav-item" id="nav-help" onclick="switchNav('help')"><span class="ico">❓</span><span>Help</span></button>
 </div>
@@ -411,6 +421,7 @@ let activeProjId = null;
 
 window.onload = () => {
   document.getElementById("geminiKey").value = localStorage.getItem("peno_gemini_key") || "";
+  document.getElementById("openaiKey").value = localStorage.getItem("peno_openai_key") || "";
   document.getElementById("polliKey").value = localStorage.getItem("peno_polli_key") || "";
   if (localStorage.getItem("peno_theme") === "light") {
     document.body.classList.add("light");
@@ -435,6 +446,7 @@ function switchNav(name) {
 
 function saveKeys() {
   localStorage.setItem("peno_gemini_key", document.getElementById("geminiKey").value.trim());
+  localStorage.setItem("peno_openai_key", document.getElementById("openaiKey").value.trim());
   localStorage.setItem("peno_polli_key", document.getElementById("polliKey").value.trim());
   document.getElementById("status").innerText = "✅ Settings သိမ်းပြီးပါပြီ!";
 }
@@ -457,10 +469,6 @@ function getActiveProj() {
 function selectProject(id) {
   activeProjId = id;
   renderProjects();
-  const p = getActiveProj();
-  const info = p ? `🎬 ${p.title} (${p.duration}s)` : "⚠️ Videos Tab မှာ ဗီဒီယို အရင်ရွေးပါ";
-  document.getElementById("voiceProjInfo").innerText = info;
-  document.getElementById("exportProjInfo").innerText = info;
   renderLinesEditor();
 }
 
@@ -474,7 +482,7 @@ function deleteProject(e, id) {
 function renderProjects() {
   const el = document.getElementById("projectList");
   if (!projects.length) {
-    el.innerHTML = `<div class="box" style="text-align:center;color:var(--muted);font-size:13px;">ဗီဒီယို မရှိသေးပါ—အပေါ်မှာ Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ (10GB အထိ)။</div>`;
+    el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:6px;">ဗီဒီယို မရှိသေးပါ—Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။</div>`;
     return;
   }
   el.innerHTML = projects.map(p => `
@@ -531,7 +539,7 @@ async function importFromUrl() {
     projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [] });
     selectProject(data.project_id);
     document.getElementById("urlInput").value = "";
-    st.innerText = "✅ ဗီဒီယို ထည့်ပြီးပါပြီ! Voice Tab ကို သွားပါ။";
+    st.innerText = "✅ ဗီဒီယို ထည့်ပြီးပါပြီ!";
   } catch (e) {
     st.innerText = "❌ " + e.message;
   }
@@ -577,7 +585,7 @@ async function uploadLocalFile(file) {
     pWrap.style.display = "none";
     projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [] });
     selectProject(data.project_id);
-    st.innerText = "✅ ဗီဒီယို တင်ပြီးပါပြီ! Voice Tab ကို သွားပါ။";
+    st.innerText = "✅ ဗီဒီယို တင်ပြီးပါပြီ!";
   } catch (e) {
     pWrap.style.display = "none";
     st.innerText = "❌ Error: " + e.message;
@@ -587,7 +595,7 @@ async function uploadLocalFile(file) {
 async function uploadCustomAudio(file) {
   const p = getActiveProj();
   const ast = document.getElementById("customAudioStatus");
-  if (!p) { ast.innerText = "⚠️ Videos Tab မှာ ဗီဒီယို အရင်တင်ပါ။"; return; }
+  if (!p) { ast.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်တင်ပါ။"; return; }
   if (!file) return;
   ast.innerText = "⏳ အသံဖိုင် တင်နေပါတယ်...";
   const fd = new FormData();
@@ -605,7 +613,7 @@ async function uploadCustomAudio(file) {
 async function uploadLogoFile(file) {
   const p = getActiveProj();
   const lst = document.getElementById("logoStatus");
-  if (!p) { lst.innerText = "⚠️ Videos Tab မှာ ဗီဒီယို အရင်တင်ပါ။"; return; }
+  if (!p) { lst.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်တင်ပါ။"; return; }
   if (!file) return;
   lst.innerText = "⏳ Logo တင်နေပါတယ်...";
   const fd = new FormData();
@@ -622,18 +630,26 @@ async function uploadLogoFile(file) {
 async function analyzeProject() {
   const p = getActiveProj();
   const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
+  const openai_key = localStorage.getItem("peno_openai_key") || document.getElementById("openaiKey").value.trim();
+  const ai_provider = document.getElementById("recapProvider").value;
+  const script_text = document.getElementById("scriptTextInput").value.trim();
   const st = document.getElementById("status");
   const btn = document.getElementById("analyzeBtn");
-  if (!p) { st.innerText = "⚠️ Videos Tab မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
-  if (!gemini_key) { st.innerText = "⚠️ Engine Tab ထဲမှာ Gemini API Key အရင်ထည့်ပါ။"; return; }
+  if (!p) { st.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
 
   btn.disabled = true;
-  st.innerText = "🤖 AI က ဗီဒီယိုတစ်ခုလုံးကို ကြည့်ရှုပြီး မြန်မာစာသား ရေးနေပါတယ်...";
+  st.innerText = script_text
+    ? "🤖 စာသားမှ Recap Lines များ ဖန်တီးနေပါတယ်..."
+    : "🤖 AI က ဗီဒီယိုတစ်ခုလုံးကို ကြည့်ရှုပြီး မြန်မာစာသား ရေးနေပါတယ်...";
   try {
     const res = await fetch(API_BASE + "/project_analyze/" + p.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ gemini_key, mode: document.getElementById("recapMode").value })
+      body: JSON.stringify({
+        gemini_key, openai_key, ai_provider,
+        mode: document.getElementById("recapMode").value,
+        script_text
+      })
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: res.statusText }));
@@ -643,7 +659,7 @@ async function analyzeProject() {
     p.lines = data.lines || [];
     renderProjects();
     renderLinesEditor();
-    st.innerText = `✅ စာသား ${p.lines.length} ပိုင်း ထုတ်ပြီးပါပြီ! စိတ်ကြိုက်ပြင်ပြီး Export Tab သို့ သွားပါ။`;
+    st.innerText = `✅ စာသား ${p.lines.length} ပိုင်း ထုတ်ပြီးပါပြီ!`;
   } catch (e) {
     st.innerText = "❌ Error: " + e.message;
   } finally {
@@ -666,8 +682,8 @@ async function exportProject() {
   const st = document.getElementById("status");
   const btn = document.getElementById("exportBtn");
   const useCustom = document.getElementById("useCustomAudio").checked;
-  if (!p) { st.innerText = "⚠️ Videos Tab မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
-  if (!useCustom && !p.lines.length) { st.innerText = "⚠️ Voice Tab ထဲမှာ AI စာသားထုတ်ပါ (သို့မဟုတ် ကိုယ်ပိုင်အသံ ထည့်ပါ)။"; return; }
+  if (!p) { st.innerText = "⚠️ အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပါ။"; return; }
+  if (!useCustom && !p.lines.length) { st.innerText = "⚠️ AI စာသားထုတ်ပါ (သို့မဟုတ် ကိုယ်ပိုင်အသံ ထည့်ပါ)။"; return; }
 
   btn.disabled = true;
   document.getElementById("resultBox").style.display = "none";
@@ -729,11 +745,14 @@ async function exportProject() {
 
 async function generateVideo() {
   const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
+  const openai_key = localStorage.getItem("peno_openai_key") || document.getElementById("openaiKey").value.trim();
+  const ai_provider = document.getElementById("aiProvider").value;
   const pollinations_key = localStorage.getItem("peno_polli_key") || document.getElementById("polliKey").value.trim();
   const prompt = document.getElementById("aiPrompt").value.trim();
   const st = document.getElementById("status");
   const btn = document.getElementById("aiBtn");
-  if (!gemini_key) { st.innerText = "⚠️ Gemini API Key ထည့်ပါ။"; return; }
+  if (ai_provider === "openai" && !openai_key) { st.innerText = "⚠️ Engine ထဲမှာ ChatGPT Key ထည့်ပါ။"; return; }
+  if (ai_provider === "gemini" && !gemini_key) { st.innerText = "⚠️ Engine ထဲမှာ Gemini Key ထည့်ပါ။"; return; }
   if (!prompt) { st.innerText = "⚠️ ဇာတ်လမ်း ရေးပေးပါ။"; return; }
 
   btn.disabled = true;
@@ -744,7 +763,7 @@ async function generateVideo() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        prompt, gemini_key, pollinations_key,
+        prompt, gemini_key, openai_key, ai_provider, pollinations_key,
         voice: document.getElementById("aiVoice").value,
         aspect_ratio: document.getElementById("aiAspect").value,
         scene_count: parseInt(document.getElementById("aiScenes").value, 10),
