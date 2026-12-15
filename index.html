@@ -817,6 +817,17 @@
     background: linear-gradient(135deg, #38bdf8, #818cf8);
   }
 
+
+  /* === FULL-SCREEN EDGE-TO-EDGE LAYOUT === */
+  html, body { width: 100%; min-height: 100dvh; overflow-x: hidden; }
+  .container { width: 100%; max-width: 100%; margin: 0; padding: 10px 14px; }
+  .studio-sheet { width: 100%; max-width: 100%; height: 96dvh; border-radius: 22px 22px 0 0; }
+  .bottom-nav { width: calc(100% - 16px); max-width: 100%; }
+  .ed-collapsed-bar { width: calc(100% - 20px); max-width: 100%; }
+  .ed-tool-dock { max-width: 100%; }
+  .editor-overlay { width: 100%; height: 100dvh; }
+  .settings-screen { width: 100%; max-width: 100%; height: 100dvh; }
+
 </style>
 </head>
 <body>
@@ -856,19 +867,6 @@
 
   <!-- TAB 1: HOME / VIDEOS (CLEAN 6868.jpg STYLE) -->
   <div id="panel-recap" class="panel active">
-    <div id="adBannerWrap" style="display:flex;justify-content:center;align-items:center;margin:0 0 10px;min-height:66px;padding:6px;overflow:hidden;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,0.22);">
-      <script>
-        atOptions = {
-          'key' : 'da325079e5412a7a4b9cb66c9b87eb76',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bancadeltempoidea.org/22/da325079e5412a7a4b9cb66c9b87eb76"></script>
-    </div>
-
     <!-- STEP 1: CLEAN HOME (Paste link + Video List) -->
     <div id="rcPane-video">
       <div class="link-bar" style="margin-bottom:10px;">
@@ -885,7 +883,7 @@
       <div id="rcHomeQuickCfg" style="display:none;">
       <div class="row2" style="margin-top:8px;">
         <div>
-          <label>🌐 ဘာသာစကား</label>
+          <label data-my="🌐 ဘာသာစကား" data-en="🌐 Language">🌐 ဘာသာစကား</label>
           <select id="recapLang" style="display:none;" onchange="syncVoiceToLang('recapLang','recapVoice');saveAppState()">
             <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
             <option value="en">🇬🇧 English</option>
@@ -967,7 +965,7 @@
     <!-- STEP 3: VOICES -->
     <div id="rcPane-voices" class="box" style="display:none;">
       <div class="box-title">၃။ အသံ ရွေးချယ် &amp; ထုတ်ရန်</div>
-      <label>🎙️ အသံ (Voice)</label>
+      <label data-my="🎙️ အသံ (Voice)" data-en="🎙️ Voice">🎙️ အသံ (Voice)</label>
       <select id="recapVoice" style="display:none;" onchange="saveAppState()">
         <option value="peno_girl" selected>🌸 Peno Girl (လူငယ် ကြည်လင်စွဲဆောင်မှုရှိ Recap)</option>
         <option value="peno_boy">🔥 Peno Boy (လူငယ် ယောကျ်ားပီသ Movie Recap)</option>
@@ -1128,34 +1126,34 @@
   <!-- TAB 1D: SAVED EXPORTS / HISTORY -->
     <!-- TAB: VOICE STUDIO -->
   <div id="panel-voices" class="panel">
-    <div class="box">
-      <div class="box-title" data-my="🎙️ အသံစတူဒီယို (အသံနှင့် Mood စုံလင်)" data-en="🎙️ Voice Studio (Voices &amp; Moods)">🎙️ အသံစတူဒီယို (အသံနှင့် Mood စုံလင်)</div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">App အသံ၊ နိုင်ငံခြားအသံ၊ ကိုယ်ပိုင်အသံသွင်း နှင့် Voice Clone တို့ကို ရွေးချယ်နိုင်ပါတယ်။</div>
-      <label>🎭 Mood (အသံစတိုင်)</label>
-      <div class="chip-row" id="moodChipRow">
-        <button type="button" class="chip" onclick="applyVoiceMood('recap', this)">🎬 Movie Recap</button>
-        <button type="button" class="chip" onclick="applyVoiceMood('youth', this)">✨ Youthful</button>
-        <button type="button" class="chip" onclick="applyVoiceMood('calm', this)">🌙 Calm Story</button>
-        <button type="button" class="chip" onclick="applyVoiceMood('trailer', this)">🦁 Deep Trailer</button>
-        <button type="button" class="chip" onclick="applyVoiceMood('fast', this)">⚡ Fast Viral</button>
-      </div>
-      <label>🌐 ဘာသာစကား / အသံ စစ်ထုတ်ရန်</label>
-      <div class="chip-row" id="voiceHubFilterRow">
-        <button type="button" class="chip active" id="vhChip-peno" onclick="filterVoiceHub('peno', this)">🔥 Peno &amp; MM</button>
-        <button type="button" class="chip" id="vhChip-all" onclick="filterVoiceHub('all', this)">🌐 All Voices</button>
-        <button type="button" class="chip" id="vhChip-custom" onclick="filterVoiceHub('custom', this)">🎤 My Voices</button>
-      </div>
-      <div class="row2" style="margin-top:6px;">
-        <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn');switchVoiceModalTab('upload');">📁 ကိုယ်ပိုင်ဖိုင်</button>
-        <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn');switchVoiceModalTab('record');">🔴 အသံသွင်း</button>
-      </div>
-      <div id="voiceHubList" class="picker-list" style="max-height:52vh;margin-top:8px;"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div class="box-title" style="margin:0;font-size:14.5px;" data-my="🎙️ အသံများ" data-en="🎙️ Voices">🎙️ အသံများ</div>
+      <button type="button" class="ed-export-btn" onclick="openNewVoiceModal()" style="height:34px;padding:0 13px;" title="Add Voice">➕ <span data-my="အသံထပ်တိုး" data-en="Add Voice">အသံထပ်တိုး</span></button>
+    </div>
+
+    <div class="studio-seg-bar" style="margin:0 0 10px;grid-template-columns:repeat(3,1fr);">
+      <button type="button" class="studio-seg-btn active" id="vhChip-peno" onclick="switchVoiceHubTab('peno', this)" data-my="🤖 စက်ထဲက အသံ" data-en="🤖 App Voices">🤖 စက်ထဲက အသံ</button>
+      <button type="button" class="studio-seg-btn" id="vhChip-custom" onclick="switchVoiceHubTab('custom', this)" data-my="🧬 ကိုယ်ပိုင် Clone" data-en="🧬 My Clones">🧬 ကိုယ်ပိုင် Clone</button>
+      <button type="button" class="studio-seg-btn" id="vhChip-key" onclick="switchVoiceHubTab('key', this)" data-my="🔑 Key ထည့်ရန်" data-en="🔑 API Key">🔑 Key ထည့်ရန်</button>
+    </div>
+
+    <div id="vhListPane">
+      <div id="voiceHubList" class="picker-list" style="max-height:62vh;"></div>
+    </div>
+
+    <div id="vhKeyPane" class="box" style="display:none;border-radius:18px;padding:14px;">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;" data-my="လိုအပ်ပါက ကိုယ်ပိုင် ElevenLabs Key သို့မဟုတ် Free Clone URL ထည့်သုံးနိုင်ပါတယ်။" data-en="Optional: Enter your own ElevenLabs API Key or Free Clone Space URL.">လိုအပ်ပါက ကိုယ်ပိုင် ElevenLabs Key သို့မဟုတ် Free Clone URL ထည့်သုံးနိုင်ပါတယ်။</div>
+      <label style="margin-top:0;" data-my="🔑 ElevenLabs API Key (Optional)" data-en="🔑 ElevenLabs API Key (Optional)">🔑 ElevenLabs API Key (Optional)</label>
+      <input type="password" id="vhElevenKey" placeholder="sk_..." oninput="localStorage.setItem('peno_eleven_key',this.value.trim());if(document.getElementById('elevenKey'))document.getElementById('elevenKey').value=this.value.trim();" style="border-radius:12px;margin-bottom:10px;">
+      <label style="margin-top:0;" data-my="🧬 Free Clone URL (Optional)" data-en="🧬 Free Clone URL (Optional)">🧬 Free Clone URL (Optional)</label>
+      <input type="text" id="vhHfCloneUrl" placeholder="https://...-peno.hf.space" oninput="localStorage.setItem('peno_hf_clone_url',this.value.trim());if(document.getElementById('hfCloneUrlInput'))document.getElementById('hfCloneUrlInput').value=this.value.trim();" style="border-radius:12px;margin-bottom:12px;">
+      <button type="button" class="btn" onclick="saveVoiceHubKeys()" style="border-radius:99px;" data-my="💾 Key သိမ်းမည်" data-en="💾 Save Key">💾 Key သိမ်းမည်</button>
     </div>
   </div>
 
   <div id="panel-history" class="panel">
     <div class="result box" id="resultBox" style="margin-bottom:12px;display:none;">
-      <div class="box-title" id="playerTitle">🎬 ဗီဒီယို Player</div>
+      <div class="box-title" id="playerTitle" data-my="🎬 ဗီဒီယို Player" data-en="🎬 Video Player">🎬 ဗီဒီယို Player</div>
       <video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000;max-height:420px;"></video>
       <button class="btn" type="button" onclick="playResultVideo()" style="margin-top:10px;">▶️ Play</button>
       <div class="row2" style="margin-top:8px;">
@@ -1167,6 +1165,11 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <div class="box-title" style="margin:0;" data-my="📂 လုပ်ပြီးသား မှတ်တမ်း" data-en="📂 Saved History">📂 လုပ်ပြီးသား မှတ်တမ်း</div>
         <span id="historyCountBadge" class="badge">0</span>
+      </div>
+      <div class="studio-seg-bar" style="margin:0 0 10px;grid-template-columns:repeat(3,1fr);">
+        <button type="button" class="studio-seg-btn active" id="histTab-recap" onclick="switchHistoryCat('recap', this)" data-my="🎬 Movie Recap" data-en="🎬 Movie Recap">🎬 Movie Recap</button>
+        <button type="button" class="studio-seg-btn" id="histTab-translate" onclick="switchHistoryCat('translate', this)" data-my="🌐 Translate" data-en="🌐 Translate">🌐 Translate</button>
+        <button type="button" class="studio-seg-btn" id="histTab-ai" onclick="switchHistoryCat('ai', this)" data-my="✨ AI Video" data-en="✨ AI Video">✨ AI Video</button>
       </div>
       <div id="historyList" style="display:flex;flex-direction:column;gap:9px;"></div>
     </div>
@@ -1193,80 +1196,105 @@
   </div>
 
   <div id="panel-ai" class="panel">
-    <div class="box">
-      <div class="box-title" data-my="✨ AI ဗီဒီယို ဖန်တီးရန်" data-en="✨ AI Video Generator">✨ AI ဗီဒီယို ဖန်တီးရန်</div>
-      <div class="chip-row">
-        <button type="button" class="chip" onclick="fillAiPrompt('ညအချိန် တောအုပ်ထဲက ထူးဆန်းတဲ့ သရဲဇာတ်လမ်းတို')">👻 သရဲဇာတ်လမ်း</button>
-        <button type="button" class="chip" onclick="fillAiPrompt('မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို')">🐱 ကြောင်လေး</button>
-        <button type="button" class="chip" onclick="fillAiPrompt('နေ့စဉ်ဘဝမှာ စိတ်ဓာတ်ခွန်အားဖြစ်စေမယ့် Motivational အကြောင်းအရာ')">🔥 Motivation</button>
-        <button type="button" class="chip" onclick="fillAiPrompt('သိပ္ပံနဲ့ အာကာသဆိုင်ရာ စိတ်ဝင်စားစရာ ဗဟုသုတ ၅ ချက်')">💡 ဗဟုသုတ</button>
-      </div>
-      <div class="row2">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div class="box-title" style="margin:0;font-size:14px;" data-my="✨ AI ဗီဒီယို ဖန်တီးရန်" data-en="✨ AI Video Generator">✨ AI ဗီဒီယို ဖန်တီးရန်</div>
+      <button type="button" class="picker-trigger" id="aiLangBtn" onclick="openPickerSheet('aiLang','aiLangBtn','🌐 ဘာသာစကား ရွေးချယ်ပါ','aiVoice')" style="width:auto;padding:5px 11px;border-radius:99px;font-size:11.5px;">
+        <span class="lbl">🇲🇲 မြန်မာ</span><span>▾</span>
+      </button>
+    </div>
+
+    <div class="chip-row" style="margin-bottom:10px;">
+      <button type="button" class="chip" onclick="fillAiPrompt('ညအချိန် တောအုပ်ထဲက ထူးဆန်းတဲ့ သရဲဇာတ်လမ်းတို')" data-my="👻 သရဲဇာတ်လမ်း" data-en="👻 Ghost Story">👻 သရဲဇာတ်လမ်း</button>
+      <button type="button" class="chip" onclick="fillAiPrompt('မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို')" data-my="🐱 ကြောင်လေး" data-en="🐱 Rescue Cat">🐱 ကြောင်လေး</button>
+      <button type="button" class="chip" onclick="fillAiPrompt('နေ့စဉ်ဘဝမှာ စိတ်ဓာတ်ခွန်အားဖြစ်စေမယ့် Motivational အကြောင်းအရာ')" data-my="🔥 Motivation" data-en="🔥 Motivation">🔥 Motivation</button>
+      <button type="button" class="chip" onclick="fillAiPrompt('သိပ္ပံနဲ့ အာကာသဆိုင်ရာ စိတ်ဝင်စားစရာ ဗဟုသုတ ၅ ချက်')" data-my="💡 ဗဟုသုတ" data-en="💡 Fun Facts">💡 ဗဟုသုတ</button>
+    </div>
+
+    <div class="box" style="border-radius:18px;padding:12px;margin-bottom:10px;">
+      <label style="margin-top:0;" data-my="📝 ဇာတ်လမ်း / အကြောင်းအရာ" data-en="📝 Story / Topic Prompt">📝 ဇာတ်လမ်း / အကြောင်းအရာ</label>
+      <textarea id="aiPrompt" oninput="saveAppState()" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို" data-ph-my="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို" data-ph-en="e.g. A heartwarming short story about rescuing a kitten on a rainy night" style="border-radius:14px;min-height:82px;margin-bottom:10px;"></textarea>
+
+      <div class="row2" style="margin-bottom:10px;">
         <div>
-          <label>🌐 ဘာသာစကား</label>
-          <select id="aiLang" style="display:none;" onchange="syncVoiceToLang('aiLang','aiVoice');saveAppState()">
-            <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="th">🇹🇭 ไทย (Thai)</option>
-            <option value="zh">🇨🇳 中文 (Chinese)</option>
-            <option value="ja">🇯🇵 日本語 (Japanese)</option>
-            <option value="ko">🇰🇷 한국어 (Korean)</option>
-            <option value="ms">🇲🇾 Bahasa Melayu (Malay)</option>
-            <option value="id">🇮🇩 Bahasa Indonesia</option>
-            <option value="vi">🇻🇳 Tiếng Việt (Vietnamese)</option>
-            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
-            <option value="km">🇰🇭 ភាសាខ្មែរ (Khmer)</option>
-            <option value="lo">🇱🇦 ພາສາລາວ (Lao)</option>
-            <option value="fil">🇵🇭 Filipino (Tagalog)</option>
-            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
-            <option value="es">🇪🇸 Español (Spanish)</option>
-            <option value="fr">🇫🇷 Français (French)</option>
-            <option value="de">🇩🇪 Deutsch (German)</option>
-            <option value="pt">🇧🇷 Português (Portuguese)</option>
-            <option value="ru">🇷🇺 Русский (Russian)</option>
-            <option value="ar">🇸🇦 العربية (Arabic)</option>
-            <option value="it">🇮🇹 Italiano (Italian)</option>
-            <option value="tr">🇹🇷 Türkçe (Turkish)</option>
-          </select>
-          <button type="button" class="picker-trigger" id="aiLangBtn" onclick="openPickerSheet('aiLang','aiLangBtn','🌐 ဘာသာစကား ရွေးချယ်ပါ','aiVoice')">
-            <span class="lbl">🇲🇲 မြန်မာ (Burmese)</span><span>▾</span>
+          <label style="margin-top:0;" data-my="🎙️ အသံ (Voice)" data-en="🎙️ Voice">🎙️ အသံ (Voice)</label>
+          <button type="button" class="picker-trigger" id="aiVoiceBtn" onclick="openVoiceLibrarySheet('aiVoice','aiVoiceBtn')" style="border-radius:99px;">
+            <span class="lbl">👩 နီလာ (မ)</span><span>▾</span>
           </button>
         </div>
         <div>
-          <label>🤖 Script AI</label>
-          <select id="aiProvider" onchange="saveAppState()">
+          <label style="margin-top:0;" data-my="🤖 Script AI" data-en="🤖 Script AI">🤖 Script AI</label>
+          <select id="aiProvider" onchange="saveAppState()" style="border-radius:99px;">
             <option value="gemini">Gemini 3.5 Flash</option>
             <option value="openai">ChatGPT / Groq</option>
           </select>
         </div>
       </div>
-      <label>🎙️ အသံ (Voice)</label>
-            <select id="aiVoice" style="display:none;" onchange="saveAppState()">
-        <option value="nilar_normal" selected>👩 နီလာ (မ)</option>
-        <option value="thiha_normal">👨 သီဟ (ကျား)</option>
-      </select>
-      <button type="button" class="picker-trigger" id="aiVoiceBtn" onclick="openVoiceLibrarySheet('aiVoice','aiVoiceBtn')">
-        <span class="lbl">👩 နီလာ (မ)</span><span>▾</span>
-      </button>
 
-      <label>Size (TT / YT / FB)</label>
-      <select id="aiAspect" onchange="saveAppState()">
-        <option value="9:16">📱 9:16 (TikTok / Reels / Shorts)</option>
-        <option value="16:9">📺 16:9 (YouTube Landscape)</option>
-        <option value="1:1">🟦 1:1 (Facebook Square)</option>
-      </select>
-      <label>ဗီဒီယို အရှည်</label>
-      <select id="aiScenes" onchange="saveAppState()">
-        <option value="4">⚡ Short (၄ ခန်း)</option>
-        <option value="8" selected>🎬 Medium (၈ ခန်း)</option>
-        <option value="12">📽️ Long (၁၂ ခန်း)</option>
-      </select>
-      <label>🏷️ Watermark</label>
-      <input type="text" id="aiWatermark" oninput="saveAppState()" placeholder="ဥပမာ - @PenoMovieRecap">
-      <label>ဇာတ်လမ်း / အကြောင်းအရာ</label>
-      <textarea id="aiPrompt" oninput="saveAppState()" placeholder="ဥပမာ - မိုးရွာတဲ့ညမှာ ကြောင်လေးတစ်ကောင်ကို ကယ်တင်တဲ့ ဇာတ်လမ်းတို"></textarea>
-      <button class="btn" id="aiBtn" onclick="generateVideo()" data-my="✨ ဗီဒီယို ဖန်တီးမည်" data-en="✨ Generate AI Video">✨ ဗီဒီယို ဖန်တီးမည်</button>
+      <label style="margin-top:0;" data-my="📐 Size (TT / YT / FB)" data-en="📐 Aspect Ratio">📐 Size (TT / YT / FB)</label>
+      <div class="seg-group" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+        <button type="button" class="seg-opt active" onclick="setAiAspect('9:16',this)">📱 9:16</button>
+        <button type="button" class="seg-opt" onclick="setAiAspect('16:9',this)">📺 16:9</button>
+        <button type="button" class="seg-opt" onclick="setAiAspect('1:1',this)">🟦 1:1</button>
+      </div>
+
+      <label style="margin-top:0;" data-my="⏱️ ဗီဒီယို အရှည်" data-en="⏱️ Video Length">⏱️ ဗီဒီယို အရှည်</label>
+      <div class="seg-group" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+        <button type="button" class="seg-opt" onclick="setAiScenes(4,this)" data-my="⚡ Short (၄)" data-en="⚡ Short (4)">⚡ Short (၄)</button>
+        <button type="button" class="seg-opt active" onclick="setAiScenes(8,this)" data-my="🎬 Med (၈)" data-en="🎬 Med (8)">🎬 Med (၈)</button>
+        <button type="button" class="seg-opt" onclick="setAiScenes(12,this)" data-my="📽️ Long (၁၂)" data-en="📽️ Long (12)">📽️ Long (၁၂)</button>
+      </div>
+
+      <div class="row2" style="align-items:end;">
+        <div>
+          <label style="margin-top:0;" data-my="🖼️ Logo ပုံ" data-en="🖼️ Logo Image">🖼️ Logo ပုံ</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="btn btn-sec" style="margin:0;flex:1;padding:8px 10px;font-size:11px;border-radius:99px;" onclick="document.getElementById('aiLogoFile').click()" data-my="🖼️ ရွေးမည်" data-en="🖼️ Pick Logo">🖼️ ရွေးမည်</button>
+            <img id="aiLogoPreviewImg" alt="" style="display:none;width:34px;height:34px;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:#000;">
+            <button type="button" id="aiLogoClearBtn" class="del-btn" style="display:none;" onclick="clearAiLogo()" title="Remove">✕</button>
+          </div>
+          <input type="file" id="aiLogoFile" accept="image/*" style="display:none;" onchange="onAiLogoPick(this.files[0])">
+        </div>
+        <div>
+          <label style="margin-top:0;" data-my="🏷️ Logo စာသား" data-en="🏷️ Logo Text">🏷️ Logo စာသား</label>
+          <input type="text" id="aiWatermark" oninput="saveAppState()" placeholder="@PenoMovieRecap" data-ph-my="@PenoMovieRecap" data-ph-en="@PenoMovieRecap" style="border-radius:99px;">
+        </div>
+      </div>
+
+      <div style="display:none;">
+        <select id="aiLang" onchange="syncVoiceToLang('aiLang','aiVoice');saveAppState()">
+          <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="th">🇹🇭 ไทย (Thai)</option>
+          <option value="zh">🇨🇳 中文 (Chinese)</option>
+          <option value="ja">🇯🇵 日本語 (Japanese)</option>
+          <option value="ko">🇰🇷 한국어 (Korean)</option>
+          <option value="ms">🇲🇾 Bahasa Melayu (Malay)</option>
+          <option value="id">🇮🇩 Bahasa Indonesia</option>
+          <option value="vi">🇻🇳 Tiếng Việt (Vietnamese)</option>
+          <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+          <option value="km">🇰🇭 ភាសាខ្មែរ (Khmer)</option>
+          <option value="lo">🇱🇦 ພາສາລາວ (Lao)</option>
+          <option value="fil">🇵🇭 Filipino (Tagalog)</option>
+          <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+          <option value="es">🇪🇸 Español (Spanish)</option>
+          <option value="fr">🇫🇷 Français (French)</option>
+          <option value="de">🇩🇪 Deutsch (German)</option>
+          <option value="pt">🇧🇷 Português (Portuguese)</option>
+          <option value="ru">🇷🇺 Русский (Russian)</option>
+          <option value="ar">🇸🇦 العربية (Arabic)</option>
+          <option value="it">🇮🇹 Italiano (Italian)</option>
+          <option value="tr">🇹🇷 Türkçe (Turkish)</option>
+        </select>
+        <select id="aiVoice" onchange="saveAppState()">
+          <option value="nilar_normal" selected>👩 နီလာ (မ)</option>
+          <option value="thiha_normal">👨 သီဟ (ကျား)</option>
+        </select>
+        <select id="aiAspect" onchange="saveAppState()"><option value="9:16" selected>9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select>
+        <select id="aiScenes" onchange="saveAppState()"><option value="4">4</option><option value="8" selected>8</option><option value="12">12</option></select>
+      </div>
     </div>
+
+    <button class="st-hero-btn" id="aiBtn" onclick="generateVideo()" style="width:100%;margin-top:2px;" data-my="✨ AI ဗီဒီယို ဖန်တီးမည်" data-en="✨ Generate AI Video">✨ AI ဗီဒီယို ဖန်တီးမည်</button>
   </div>
 
   <!-- TAB 2B: LIVE SPORTS (FOOTBALL & BOXING) -->
@@ -1275,12 +1303,12 @@
       <div class="box-title" data-my="⚽ တိုက်ရိုက် အားကစား" data-en="⚽ Live Sports">⚽ တိုက်ရိုက် အားကစား</div>
 
       <div class="live-chip-grid">
-        <button type="button" class="chip" onclick="searchLiveSports('football live match today')">⚽ ဘောလုံး Live</button>
+        <button type="button" class="chip" onclick="searchLiveSports('football live match today')" data-my="⚽ ဘောလုံး Live" data-en="⚽ Football Live">⚽ ဘောလုံး Live</button>
         <button type="button" class="chip" onclick="searchLiveSports('English Premier League live highlights')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 EPL</button>
         <button type="button" class="chip" onclick="searchLiveSports('La Liga football live highlights')">🇪🇸 La Liga</button>
         <button type="button" class="chip" onclick="searchLiveSports('UEFA Champions League live highlights')">🏆 Champions League</button>
-        <button type="button" class="chip" onclick="searchLiveSports('ONE Championship boxing live')">🥊 ONE လက်ဝှေ့</button>
-        <button type="button" class="chip" onclick="searchLiveSports('Myanmar Lethwei live')">🇲🇲 မြန်မာ့လက်ဝှေ့</button>
+        <button type="button" class="chip" onclick="searchLiveSports('ONE Championship boxing live')" data-my="🥊 ONE လက်ဝှေ့" data-en="🥊 ONE Boxing">🥊 ONE လက်ဝှေ့</button>
+        <button type="button" class="chip" onclick="searchLiveSports('Myanmar Lethwei live')" data-my="🇲🇲 မြန်မာ့လက်ဝှေ့" data-en="🇲🇲 Myanmar Lethwei">🇲🇲 မြန်မာ့လက်ဝှေ့</button>
         <button type="button" class="chip" onclick="searchLiveSports('UFC MMA fight live highlights')">🥋 UFC / MMA</button>
         <button type="button" class="chip" onclick="searchLiveSports('NBA basketball live highlights')">🏀 NBA</button>
         <button type="button" class="chip" onclick="searchLiveSports('BWF badminton live match')">🏸 Badminton</button>
@@ -1289,11 +1317,11 @@
         <button type="button" class="chip" onclick="searchLiveSports('MLBB Mobile Legends tournament live')">🎮 MLBB / Esports</button>
       </div>
       <div class="link-bar" style="margin-top:8px;">
-        <input type="text" id="liveStreamInput" placeholder="Live Link (m3u8 / mp4 / YouTube) ထည့်ပါ">
+        <input type="text" id="liveStreamInput" placeholder="Live Link (m3u8 / mp4 / YouTube) ထည့်ပါ" data-ph-my="Live Link (m3u8 / mp4 / YouTube) ထည့်ပါ" data-ph-en="Paste Live Link (m3u8 / mp4 / YouTube)">
         <button class="circle-btn" onclick="playCustomLiveStream()" title="Play Live">▶️</button>
       </div>
       <div class="row2" style="margin-bottom:6px;">
-        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.livescore.com/" target="_blank" rel="noopener">📊 LiveScore (ရလဒ်)</a>
+        <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.livescore.com/" target="_blank" rel="noopener" data-my="📊 LiveScore (ရလဒ်)" data-en="📊 LiveScore">📊 LiveScore (ရလဒ်)</a>
         <a class="btn btn-sec" style="margin-top:0;text-align:center;text-decoration:none;font-size:11px;" href="https://www.youtube.com/@ONEChampionship/streams" target="_blank" rel="noopener">🥊 ONE Official Live</a>
       </div>
       <div class="row2" style="margin-bottom:8px;">
@@ -1592,7 +1620,6 @@
     <button type="button" class="ed-topbar-ico active" id="edQuickCC" onclick="openEdDock('cc')" title="Captions">CC</button>
     <button type="button" class="ed-topbar-ico" id="edQuickMute" onclick="toggleEdMute()" title="Original Audio">🔇</button>
     <button type="button" class="ed-topbar-ico" id="edQuickBorder" onclick="openEdDock('border')" title="Border">⬜</button>
-    <button type="button" class="ed-topbar-ico" id="edQuickVid" onclick="openEdDock('video')" title="Video Settings">⚙️</button>
     <button type="button" class="ed-export-btn" onclick="exportFromEditor()">⬆️ <span data-my="ထုတ်" data-en="Export">Export</span></button>
   </div>
 
@@ -1838,8 +1865,14 @@
             <option value="top_left">top_left</option><option value="bottom_right">bottom_right</option><option value="bottom_left">bottom_left</option>
           </select>
         </div>
-        <label style="margin-top:4px;">🏷️ Watermark Text</label>
-        <input type="text" id="recapWatermark" oninput="updateLivePreview();saveAppState()" placeholder="e.g. @PenoMovieRecap">
+        <div class="cap-row" style="margin-top:6px;">
+          <span class="cap-lbl" data-my="🏷️ Logo စာသား / Watermark" data-en="🏷️ Logo Text / Watermark">🏷️ Logo စာသား / Watermark</span>
+          <div class="seg-group">
+            <button type="button" class="seg-opt" id="edWmOff" onclick="setEdWmShow(false)">Off</button>
+            <button type="button" class="seg-opt active" id="edWmOn" onclick="setEdWmShow(true)">On</button>
+          </div>
+        </div>
+        <input type="text" id="recapWatermark" oninput="updateLivePreview();saveAppState()" placeholder="ဥပမာ - @PenoMovieRecap" data-ph-my="ဥပမာ - @PenoMovieRecap" data-ph-en="e.g. @PenoMovieRecap">
       </div>
 
       <!-- 4. VIDEO -->
@@ -3303,6 +3336,17 @@ function setEdTitlePos(x, y, btn) {
   if (el) { el.style.left = x; el.style.top = y; }
 }
 
+
+function setEdWmShow(on) {
+  document.getElementById("edWmOn")?.classList.toggle("active", !!on);
+  document.getElementById("edWmOff")?.classList.toggle("active", !on);
+  const inp = document.getElementById("recapWatermark");
+  if (!on && inp) { inp.dataset.prevWm = inp.value; inp.value = ""; }
+  else if (on && inp && !inp.value && inp.dataset.prevWm) { inp.value = inp.dataset.prevWm; }
+  updateLivePreview();
+  saveAppState();
+}
+
 function setEdLogoSize(px, btn) {
   markSeg(btn);
   const el = document.getElementById("logoSize");
@@ -3565,7 +3609,9 @@ function applyApkLanguage(lang) {
   const hdr = document.getElementById("setHdrTitle");
   if (hdr) hdr.innerText = isEn ? "Settings" : "ဆက်တင်";
   document.querySelectorAll("[data-my][data-en]").forEach(el => {
-    el.innerText = isEn ? el.dataset.en : el.dataset.my;
+    const val = isEn ? el.dataset.en : el.dataset.my;
+    if (el.tagName === "OPTION") el.text = val;
+    else el.innerText = val;
   });
   document.querySelectorAll("[data-ph-my][data-ph-en]").forEach(el => {
     el.placeholder = isEn ? el.dataset.phEn : el.dataset.phMy;
@@ -4446,12 +4492,28 @@ async function cacheExportedBlob(url) {
   } catch (_) { return null; }
 }
 
-function saveExportedVideo(url, filename, title) {
+let _historyCat = "recap";
+function switchHistoryCat(cat, btn) {
+  _historyCat = cat || "recap";
+  ["recap","translate","ai"].forEach(c => document.getElementById("histTab-" + c)?.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  else document.getElementById("histTab-" + _historyCat)?.classList.add("active");
+  renderHistoryPanel();
+}
+function inferHistoryCat(v) {
+  if (v && v.cat) return v.cat;
+  const s = ((v?.filename || "") + " " + (v?.title || "") + " " + (v?.url || "")).toLowerCase();
+  if (s.includes("ai_video") || s.includes("peno_ai_video") || s.includes("generate_download")) return "ai";
+  if (s.includes("translate") || s.includes("sub")) return "translate";
+  return "recap";
+}
+function saveExportedVideo(url, filename, title, cat) {
   try {
     let list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]");
     const prev = list.find(x => x.url === url);
+    const resolvedCat = cat || inferHistoryCat({ url, filename, title });
     list = list.filter(x => x.url !== url);
-    list.unshift({ url, filename, title: title || filename, time: new Date().toLocaleTimeString(), downloaded: !!(prev && prev.downloaded) });
+    list.unshift({ url, filename, title: title || filename, cat: resolvedCat, time: new Date().toLocaleTimeString(), downloaded: !!(prev && prev.downloaded) });
     localStorage.setItem("peno_saved_videos", JSON.stringify(list.slice(0, 20)));
     renderHistoryPanel();
     cacheExportedBlob(url);
@@ -4477,17 +4539,19 @@ async function renderHistoryPanel() {
   const box = document.getElementById("historyList");
   const cnt = document.getElementById("historyCountBadge");
   if (!box) return;
-  let list = [];
-  try { list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]"); } catch (_) {}
-  if (cnt) cnt.innerText = list.length;
-  if (!list.length) {
+  let allList = [];
+  try { allList = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]"); } catch (_) {}
+  const filtered = allList.map((v, origIdx) => ({ v, origIdx })).filter(item => inferHistoryCat(item.v) === _historyCat);
+  if (cnt) cnt.innerText = filtered.length;
+  if (!filtered.length) {
+    const lbl = _historyCat === "translate" ? "Movie Translate" : (_historyCat === "ai" ? "AI Video" : "Movie Recap");
     box.innerHTML = `<div style="text-align:center;padding:28px 12px;color:var(--muted);font-size:12px;">
       <div style="font-size:32px;margin-bottom:6px;">🎬</div>
-      လုပ်ပြီးသား ဗီဒီယို မရှိသေးပါ။<br>Recap (သို့) AI Video မှ Export ထုတ်လိုက်ပါ!
+      ${lbl} မှတ်တမ်း မရှိသေးပါ။
     </div>`;
     return;
   }
-  const cards = await Promise.all(list.map(async (v, i) => {
+  const cards = await Promise.all(filtered.map(async ({ v, origIdx: i }) => {
     const cached = await idbGetVideo(v.url);
     const sizeMb = cached ? (cached.size / (1024 * 1024)).toFixed(1) + " MB" : "Cloud";
     const sUrl = escHtml(v.url);
@@ -4814,6 +4878,45 @@ async function exportProject() {
   }
 }
 
+
+
+function setAiAspect(val, btn) {
+  markSeg(btn);
+  const el = document.getElementById("aiAspect");
+  if (el) el.value = val;
+  saveAppState();
+}
+function setAiScenes(val, btn) {
+  markSeg(btn);
+  const el = document.getElementById("aiScenes");
+  if (el) el.value = String(val);
+  saveAppState();
+}
+
+let _aiLogoB64 = "";
+function onAiLogoPick(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    _aiLogoB64 = String(reader.result || "");
+    const img = document.getElementById("aiLogoPreviewImg");
+    const clr = document.getElementById("aiLogoClearBtn");
+    if (img) { img.src = _aiLogoB64; img.style.display = "block"; }
+    if (clr) clr.style.display = "inline-flex";
+    showToast("✅ AI Video Logo ထည့်ပြီးပါပြီ!");
+  };
+  reader.readAsDataURL(file);
+}
+function clearAiLogo() {
+  _aiLogoB64 = "";
+  const inp = document.getElementById("aiLogoFile");
+  const img = document.getElementById("aiLogoPreviewImg");
+  const clr = document.getElementById("aiLogoClearBtn");
+  if (inp) inp.value = "";
+  if (img) { img.src = ""; img.style.display = "none"; }
+  if (clr) clr.style.display = "none";
+}
+
 async function generateVideo() {
   const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
   const openai_key = localStorage.getItem("peno_openai_key") || document.getElementById("openaiKey").value.trim();
@@ -4844,7 +4947,8 @@ async function generateVideo() {
         scene_count: parseInt(document.getElementById("aiScenes").value, 10),
         font_family: document.getElementById("fontFamily").value,
         font_size: parseInt(document.getElementById("fontSize").value, 10),
-        watermark: document.getElementById("aiWatermark").value.trim()
+        watermark: document.getElementById("aiWatermark").value.trim(),
+        logo_b64: _aiLogoB64 || ""
       })
     });
     if (!startRes.ok) throw new Error("Generate Start Error");
@@ -5669,6 +5773,36 @@ function applyVoiceMood(mood, btn) {
 }
 
 let _voiceHubMode = "peno";
+
+function switchVoiceHubTab(tab, btn) {
+  ["peno","custom","key"].forEach(t => document.getElementById("vhChip-" + t)?.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  else document.getElementById("vhChip-" + tab)?.classList.add("active");
+  const listPane = document.getElementById("vhListPane");
+  const keyPane = document.getElementById("vhKeyPane");
+  if (tab === "key") {
+    if (listPane) listPane.style.display = "none";
+    if (keyPane) keyPane.style.display = "block";
+    const ek = document.getElementById("vhElevenKey");
+    const hf = document.getElementById("vhHfCloneUrl");
+    if (ek) ek.value = localStorage.getItem("peno_eleven_key") || "";
+    if (hf) hf.value = localStorage.getItem("peno_hf_clone_url") || "";
+  } else {
+    if (keyPane) keyPane.style.display = "none";
+    if (listPane) listPane.style.display = "block";
+    if (typeof filterVoiceHub === "function") filterVoiceHub(tab, btn);
+  }
+}
+function saveVoiceHubKeys() {
+  const ek = document.getElementById("vhElevenKey")?.value.trim() || "";
+  const hf = document.getElementById("vhHfCloneUrl")?.value.trim() || "";
+  localStorage.setItem("peno_eleven_key", ek);
+  localStorage.setItem("peno_hf_clone_url", hf);
+  if (document.getElementById("elevenKey")) document.getElementById("elevenKey").value = ek;
+  if (document.getElementById("hfCloneUrlInput")) document.getElementById("hfCloneUrlInput").value = hf;
+  showToast("✅ Key သိမ်းပြီးပါပြီ!");
+}
+
 function filterVoiceHub(mode, btn) {
   _voiceHubMode = mode || "peno";
   const row = document.getElementById("voiceHubFilterRow");
