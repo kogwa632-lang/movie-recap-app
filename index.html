@@ -635,7 +635,7 @@
         <span>🔒 ကိုယ်ပိုင်အသံ အမြဲသုံးမည်</span>
       </label>
       <label class="check-row">
-        <input type="checkbox" id="useVoiceClone" onchange="if(this.checked){document.getElementById('useCustomAudio').checked=false;}saveAppState()">
+        <input type="checkbox" id="useVoiceClone" onchange="if(this.checked){document.getElementById('useCustomAudio').checked=false;document.getElementById('alwaysMyVoice').checked=false;}saveAppState()">
         <span>🧬 အသံနမူနာ (Voice Clone) ဖြင့် AI စကားပြောမည်</span>
       </label>
       <div class="row2" style="margin-bottom:4px;">
@@ -1588,12 +1588,13 @@ async function selectCustomVoiceItem(vid) {
     await idbPutVideo(SAVED_VOICE_KEY, blob);
     localStorage.setItem("peno_saved_voice_name", item.name);
   }
-  document.getElementById("useCustomAudio").checked = true;
-  document.getElementById("alwaysMyVoice").checked = true;
+  const isClone = !!document.getElementById("useVoiceClone")?.checked;
+  document.getElementById("useCustomAudio").checked = !isClone;
+  document.getElementById("alwaysMyVoice").checked = !isClone;
   const btn = document.getElementById(_voiceSheetTarget.btnId);
   if (btn) btn.querySelector(".lbl").innerText = "🎙️ " + item.name;
   const p = getActiveProj();
-  if (p) p._audioUploaded = false;
+  if (p) { p._audioUploaded = false; p._sampleUploaded = false; }
   renderSavedVoiceBar();
   saveAppState();
   closeVoiceSheet();
@@ -1606,6 +1607,7 @@ function selectReadyVoiceItem(val) {
   sel.value = val;
   document.getElementById("useCustomAudio").checked = false;
   document.getElementById("alwaysMyVoice").checked = false;
+  if (document.getElementById("useVoiceClone")) document.getElementById("useVoiceClone").checked = false;
   const opt = sel.options[sel.selectedIndex];
   if (btn && opt) btn.querySelector(".lbl").innerText = opt.text;
   saveAppState();
@@ -2872,7 +2874,7 @@ async function renderSavedVoiceBar() {
   if (blob) {
     bar.style.display = "flex";
     lbl.innerText = "🎙️ သိမ်းထားသောအသံ: " + name;
-    if (document.getElementById("alwaysMyVoice")?.checked) {
+    if (document.getElementById("alwaysMyVoice")?.checked && !document.getElementById("useVoiceClone")?.checked) {
       document.getElementById("useCustomAudio").checked = true;
     }
   } else {
