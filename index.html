@@ -1143,9 +1143,28 @@
     <div class="studio-body">
       <div id="stPane-script" class="studio-pane active">
         <div class="box" style="margin-bottom:8px;">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700;">၁။ AI ဖြင့် ဇာတ်ညွှန်း (Script) ထုတ်ပါ</div>
-          <button type="button" class="btn" style="margin-top:0;" onclick="analyzeProject()">🤖 AI စာသားထုတ်မည်</button>
-          <button type="button" class="btn btn-sec" onclick="extractTranscript()">📜 Transcript ယူမည်</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn btn-sec" style="margin-top:0;flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:12px;">🤖 Open ChatGPT</a>
+            <label class="check-row" style="gap:6px;padding:0 6px;flex-shrink:0;">
+              <span style="font-size:11.5px;font-weight:800;">Manual</span>
+              <input type="checkbox" id="manualScriptToggle" checked onchange="document.getElementById('manualScriptArea').style.display=this.checked?'block':'none';">
+            </label>
+          </div>
+          <div id="manualScriptArea">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Open ChatGPT / Gemini, paste the prompt, then paste the answer below.</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+              <span class="line-num" style="margin-top:0;border-radius:99px;">1</span>
+              <button type="button" class="btn" id="stCopyPromptBtn" style="margin-top:0;flex:1;background:linear-gradient(135deg,#c2410c,#9a3412);" onclick="copyStudioManualPrompt()">📋 Copy prompt</button>
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:36px;height:36px;" title="Open ChatGPT">🌀</a>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:36px;height:36px;" title="Open Gemini">✦</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+              <span class="line-num" style="margin-top:0;border-radius:99px;">2</span>
+              <button type="button" class="btn" style="margin-top:0;flex:1;background:linear-gradient(135deg,#9a3412,#7c2d12);" onclick="pasteStudioManualAnswer()">📋 Paste answer</button>
+            </div>
+            <textarea id="manualAnswerInput" placeholder="Or paste the answer here" oninput="applyStudioAnswerText(this.value)" style="min-height:74px;margin-bottom:6px;"></textarea>
+          </div>
+          <button type="button" class="btn btn-sec" style="margin-top:4px;" onclick="analyzeProject()">⚡ Auto AI စာသားထုတ်မည်</button>
         </div>
         <div id="studioLinesScript"></div>
       </div>
@@ -1236,12 +1255,16 @@
     </div>
 
     <div id="vPane-upload" style="display:none;flex-direction:column;gap:8px;padding:6px 0;overflow-y:auto;">
-      <div style="font-size:11.5px;color:var(--muted);">သင့်ဖုန်းထဲက အသံဖိုင်ကို ရွေးပြီး တိုက်ရိုက်သုံး (သို့) AI Voice Clone လုပ်နိုင်ပါတယ်။</div>
-      <div class="seg-group" style="width:100%;justify-content:center;">
-        <button type="button" class="seg-opt active" id="vModeDirect" style="flex:1;" onclick="setCustomVoiceUseMode('direct')">🎤 ကိုယ်ပိုင်အသံ တိုက်ရိုက်သုံး</button>
-        <button type="button" class="seg-opt" id="vModeClone" style="flex:1;" onclick="setCustomVoiceUseMode('clone')">🧬 AI Voice Clone</button>
+      <div style="font-size:11px;color:var(--muted);line-height:1.45;">
+        • <b>🧬 AI Voice Clone</b>: သင့်အသံနမူနာဖြင့် AI က စာသားအသစ်များ ဖတ်ပေးမည် (ElevenLabs Key လိုအပ်သည်)။<br>
+        • <b>🎤 Direct Audio Dub</b>: သင့်အသံဖိုင်ကို Video နှင့် တိုက်ရိုက်တွဲပေးမည်။
       </div>
-      <button type="button" class="btn" onclick="document.getElementById('customAudioFile').click()">📁 ဖုန်းထဲမှ အသံဖိုင် ရွေးမည်</button>
+      <div class="seg-group" style="width:100%;justify-content:center;">
+        <button type="button" class="seg-opt" id="vModeDirect" style="flex:1;" onclick="setCustomVoiceUseMode('direct')">🎤 Direct Audio Dub</button>
+        <button type="button" class="seg-opt active" id="vModeClone" style="flex:1;" onclick="setCustomVoiceUseMode('clone')">🧬 AI Voice Clone</button>
+      </div>
+      <input type="password" id="voiceCloneElevenKey" placeholder="🔑 ElevenLabs API Key (AI Voice Clone အတွက်)" oninput="localStorage.setItem('peno_eleven_key',this.value.trim());if(document.getElementById('elevenKey'))document.getElementById('elevenKey').value=this.value.trim();">
+      <button type="button" class="btn" style="margin-top:2px;" onclick="document.getElementById('customAudioFile').click()">📁 ဖုန်းထဲမှ အသံဖိုင် ရွေးမည်</button>
       <div id="vModalCustomList" class="picker-list" style="gap:6px;"></div>
     </div>
 
@@ -1822,6 +1845,8 @@ function makeWaveHtml() {
 
 function openVoiceLibrarySheet(selectId, btnId) {
   _voiceSheetTarget = { selectId, btnId };
+  const ek = document.getElementById("voiceCloneElevenKey");
+  if (ek) ek.value = localStorage.getItem("peno_eleven_key") || "";
   document.getElementById("voiceSearchInput").value = "";
   switchVoiceModalTab("app");
   renderVoiceLibrary();
@@ -3072,6 +3097,13 @@ async function rehydrateServerProject(p) {
   return false;
 }
 
+function buildLocalFallbackPrompt(p) {
+  const langSel = document.getElementById("recapLang");
+  const langTxt = (langSel && langSel.selectedIndex >= 0) ? langSel.options[langSel.selectedIndex].text : "Burmese";
+  const mode = document.getElementById("recapMode")?.value === "dub" ? "dubbing subtitle" : "engaging movie recap narration";
+  return `Write a natural ${mode} script in ${langTxt} for a ${p.duration}s video titled "${p.title || "Video"}".\nSplit into short, connected lines (1 sentence per line, separated by new lines, no numbering or timestamps).`;
+}
+
 async function extractTranscript() {
   const p = getActiveProj();
   const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
@@ -3079,39 +3111,89 @@ async function extractTranscript() {
   const btn = document.getElementById("transBtn");
   if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
 
-
-  btn.disabled = true;
-  st.innerText = "📜 ဗီဒီယိုမှ Transcript ထုတ်နေပါတယ်...";
-  showToast("📜 Transcript ထုတ်နေပါတယ်...");
+  if (btn) btn.disabled = true;
+  st.innerText = "📜 Prompt ပြင်ဆင်နေပါတယ်...";
   try {
-    let res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ gemini_key, language: document.getElementById("recapLang").value })
-    });
-    if (res.status === 404 && await rehydrateServerProject(p)) {
-      res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
+    let promptOut = "";
+    try {
+      let res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ gemini_key, language: document.getElementById("recapLang").value })
       });
+      if (res.status === 404 && await rehydrateServerProject(p)) {
+        res = await fetch(getApiBase() + "/project_transcript/" + p.id, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ gemini_key, language: document.getElementById("recapLang").value })
+        });
+      }
+      if (res.ok) {
+        const data = await res.json();
+        promptOut = data.manual_prompt || "";
+      }
+    } catch (_) {}
+    if (!promptOut) {
+      promptOut = buildLocalFallbackPrompt(p);
     }
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ detail: res.statusText }));
-      throw new Error(err.detail || res.statusText);
-    }
-    const data = await res.json();
-    document.getElementById("manualPromptText").value = data.manual_prompt;
+    document.getElementById("manualPromptText").value = promptOut;
     document.getElementById("manualPromptBox").style.display = "block";
     saveAppState();
-    st.innerText = "✅ Transcript Prompt ရပါပြီ! Copy ယူပြီး ChatGPT/Gemini မှာ သွားထုတ်နိုင်ပါပြီ။";
-    showToast("✅ Transcript Prompt ရပါပြီ!");
-  } catch (e) {
-    st.innerText = "❌ Error: " + e.message;
-    showAlertBox(e.message, "error");
+    st.innerText = "✅ Prompt ရပါပြီ! Copy ယူပြီး ChatGPT/Gemini မှာ သွားထုတ်နိုင်ပါပြီ။";
+    showToast("✅ Prompt ရပါပြီ!");
+    return promptOut;
   } finally {
-    btn.disabled = false;
+    if (btn) btn.disabled = false;
   }
+}
+
+async function copyStudioManualPrompt() {
+  const p = getActiveProj();
+  if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
+  const btn = document.getElementById("stCopyPromptBtn");
+  if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing prompt..."; }
+  try {
+    const promptTxt = await extractTranscript();
+    if (promptTxt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(promptTxt).catch(() => {});
+      }
+      showToast("📋 Prompt ကို Copy ယူပြီးပါပြီ — ChatGPT မှာ Paste ချပါ!");
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerText = "📋 Copy prompt"; }
+  }
+}
+
+function applyStudioAnswerText(raw) {
+  const p = getActiveProj();
+  if (!p) return;
+  const lines = String(raw || "").split(/\n+/).map(s => s.replace(/^\d+[\.\)]\s*/, "").trim()).filter(Boolean);
+  p.lines = lines;
+  renderProjects();
+  renderLinesEditor();
+  syncStudioLines();
+  saveAppState();
+}
+
+async function pasteStudioManualAnswer() {
+  const box = document.getElementById("manualAnswerInput");
+  try {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      const txt = await navigator.clipboard.readText();
+      if (txt && txt.trim()) {
+        box.value = txt.trim();
+      }
+    }
+  } catch (_) {}
+  if (!box.value.trim()) {
+    box.focus();
+    showToast("📋 အကွက်ထဲကို ဖိပြီး Paste ချပေးပါ");
+    return;
+  }
+  applyStudioAnswerText(box.value);
+  const p = getActiveProj();
+  showToast(`✅ စာသား ${p ? p.lines.length : 0} ကြောင်း ထည့်ပြီးပါပြီ!`);
 }
 
 function showToast(msg) {
