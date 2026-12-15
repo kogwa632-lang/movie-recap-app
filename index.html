@@ -139,6 +139,7 @@
     border-radius: 99px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
   .chip:active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-cyan); }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   label { display: block; font-size: 10.5px; color: var(--muted); margin: 5px 0 3px; font-weight: 700; }
   select, input[type="text"], input[type="number"], input[type="password"], textarea {
     width: 100%; background: var(--input-bg); color: var(--text);
@@ -700,14 +701,8 @@
       <select id="recapVoice" style="display:none;" onchange="saveAppState()">
         <option value="peno_girl" selected>🌸 Peno Girl (လူငယ် ကြည်လင်စွဲဆောင်မှုရှိ Recap)</option>
         <option value="peno_boy">🔥 Peno Boy (လူငယ် ယောကျ်ားပီသ Movie Recap)</option>
-        <option value="nilar_soft">🌸 နီလာ (နူးညံ့သံ)</option>
-        <option value="thiha_soft">🎙️ သီဟ (တည်ငြိမ်သံ)</option>
-        <option value="nilar_normal">👩 နီလာ (ပုံမှန်သံ)</option>
-        <option value="nilar_fast">⚡ နီလာ (သွက်လက်သံ)</option>
-        <option value="thiha_normal">🎬 သီဟ (Trailer သံ)</option>
-        <option value="thiha_deep">🦁 သီဟ (အသံနက်)</option>
-        <option value="kid">🐣 ကလေးအသံ</option>
-        <option value="elder">👴 လူကြီးအသံ</option>
+        <option value="nilar_normal">👩 နီလာ (ရိုးရိုးအသံ)</option>
+        <option value="thiha_normal">🎙️ သီဟ (ရိုးရိုးအသံ)</option>
         <option value="en_female">🇬🇧 English Female (Ava)</option>
         <option value="en_male">🇬🇧 English Male (Andrew)</option>
         <option value="th_female">🇹🇭 Thai Female</option>
@@ -895,9 +890,9 @@
       </div>
       <label>🌐 ဘာသာစကား / အသံ စစ်ထုတ်ရန်</label>
       <div class="chip-row">
-        <button type="button" class="chip" onclick="filterVoiceHub('peno')">🔥 Peno &amp; MM</button>
-        <button type="button" class="chip" onclick="filterVoiceHub('all')">🌐 All Foreign</button>
-        <button type="button" class="chip" onclick="filterVoiceHub('custom')">🎤 My Voices</button>
+        <button type="button" class="chip" onclick="filterVoiceHub('peno', this)">🔥 Peno &amp; MM</button>
+        <button type="button" class="chip" onclick="filterVoiceHub('all', this)">🌐 All Foreign</button>
+        <button type="button" class="chip" onclick="filterVoiceHub('custom', this)">🎤 My Voices</button>
       </div>
       <div id="voiceHubList" class="picker-list" style="max-height:52vh;margin-top:8px;"></div>
     </div>
@@ -975,10 +970,8 @@
       <select id="aiVoice" style="display:none;" onchange="saveAppState()">
         <option value="peno_girl" selected>🌸 Peno Girl (လူငယ် ကြည်လင်စွဲဆောင်မှုရှိ)</option>
         <option value="peno_boy">🔥 Peno Boy (လူငယ် ယောကျ်ားပီသ Recap)</option>
-        <option value="nilar_soft">🌸 နီလာ (နူးညံ့အသက်ပါ)</option>
-        <option value="thiha_soft">🎙️ သီဟ (နူးညံ့တည်ငြိမ်)</option>
-        <option value="thiha_normal">🎬 သီဟ (Trailer သံ)</option>
-        <option value="nilar_fast">⚡ နီလာ (သွက်လက်)</option>
+        <option value="nilar_normal">👩 နီလာ (ရိုးရိုးအသံ)</option>
+        <option value="thiha_normal">🎙️ သီဟ (ရိုးရိုးအသံ)</option>
         <option value="en_female">🇬🇧 English Female</option>
         <option value="en_male">🇬🇧 English Male</option>
         <option value="th_female">🇹🇭 Thai Female</option>
@@ -1244,13 +1237,13 @@
 
     <div id="vPane-record" style="display:none;flex-direction:column;gap:10px;padding:10px 0;text-align:center;">
       <div style="font-size:12px;color:var(--muted);">Mic ဖြင့် အသံသွင်းပြီး တိုက်ရိုက်သုံး (သို့) Voice Clone အဖြစ် သိမ်းဆည်းနိုင်ပါတယ်။</div>
-      <input type="text" id="newVoiceNameInput" placeholder="အသံနာမည် (ဥပမာ - ကျွန်ုပ်၏ အသံ)">
+      <input type="text" id="vRecNameInput" placeholder="အသံနာမည် (ဥပမာ - ကျွန်ုပ်၏ အသံ)">
       <div class="seg-group" style="width:100%;justify-content:center;">
         <button type="button" class="seg-opt active" id="vRecModeDirect" style="flex:1;" onclick="setCustomVoiceUseMode('direct')">🎤 တိုက်ရိုက်သုံး</button>
         <button type="button" class="seg-opt" id="vRecModeClone" style="flex:1;" onclick="setCustomVoiceUseMode('clone')">🧬 Voice Clone</button>
       </div>
-      <button type="button" class="btn" id="modalRecBtn" onclick="toggleModalMicRecord()" style="padding:13px;font-size:13px;border-radius:99px;">🔴 အသံစတင်သွင်းမည်</button>
-      <div id="newVoiceStatus" style="font-size:11.5px;color:var(--accent-cyan);"></div>
+      <button type="button" class="btn" id="vRecBtn" onclick="toggleSheetMicRecord()" style="padding:13px;font-size:13px;border-radius:99px;">🔴 အသံစတင်သွင်းမည်</button>
+      <div id="vRecStatus" style="font-size:11.5px;color:var(--accent-cyan);"></div>
     </div>
   </div>
 </div>
@@ -1816,7 +1809,10 @@ function makeWaveHtml() {
 function openVoiceLibrarySheet(selectId, btnId) {
   _voiceSheetTarget = { selectId, btnId };
   document.getElementById("voiceSearchInput").value = "";
+  switchVoiceModalTab("app");
   renderVoiceLibrary();
+  const listEl = document.getElementById("voiceLibraryList");
+  if (listEl) listEl.scrollTop = 0;
   document.getElementById("voiceSheetBg").classList.add("open");
 }
 
@@ -1889,7 +1885,7 @@ async function selectCustomVoiceItem(vid) {
   document.getElementById("useCustomAudio").checked = !isClone;
   document.getElementById("alwaysMyVoice").checked = !isClone;
   const btn = document.getElementById(_voiceSheetTarget.btnId);
-  if (btn) btn.querySelector(".lbl").innerText = "🎙️ " + item.name;
+  if (btn) btn.querySelector(".lbl").innerText = (isClone ? "🧬 Clone: " : "🎙️ ") + item.name;
   const p = getActiveProj();
   if (p) { p._audioUploaded = false; p._sampleUploaded = false; }
   renderSavedVoiceBar();
@@ -2434,6 +2430,7 @@ window.onload = () => {
   renderSavedVoiceBar();
   renderProjects();
   renderLinesEditor();
+  if (typeof filterVoiceHub === "function") filterVoiceHub("peno");
   updateTrActiveInfo();
   restoreLastSavedVideo();
   resumeBackgroundJob();
@@ -2473,6 +2470,7 @@ function switchNav(name, silent) {
   if (navBtn) navBtn.classList.add("active");
   const panel = document.getElementById("panel-" + name);
   if (panel) panel.classList.add("active");
+  if (name === "voices" && typeof filterVoiceHub === "function") filterVoiceHub("peno");
   if (!silent) saveAppState();
 }
 
@@ -3241,27 +3239,36 @@ async function ensureVoiceSampleUploaded(projId) {
 
 async function uploadCustomAudio(file) {
   if (!file) return;
+  const isClone = !!document.getElementById("useVoiceClone")?.checked;
   await saveCustomVoiceToDb(file);
-  document.getElementById("useCustomAudio").checked = true;
+  document.getElementById("useCustomAudio").checked = !isClone;
+  document.getElementById("alwaysMyVoice").checked = !isClone;
+  const btn = document.getElementById(_voiceSheetTarget.btnId || "recapVoiceBtn");
+  if (btn) btn.querySelector(".lbl").innerText = (isClone ? "🧬 Clone: " : "🎙️ ") + file.name;
+  renderModalCustomList();
   saveAppState();
   const p = getActiveProj();
   const ast = document.getElementById("customAudioStatus");
   if (!p) {
-    ast.innerText = "💾 ကိုယ်ပိုင်အသံ သိမ်းပြီး: " + file.name + " (ဗီဒီယိုထည့်ရင် အလိုအလျောက် သုံးပါမည်)";
+    if (ast) ast.innerText = "💾 ကိုယ်ပိုင်အသံ သိမ်းပြီး: " + file.name;
     showToast("💾 ကိုယ်ပိုင်အသံ သိမ်းပြီးပါပြီ!");
+    closeVoiceSheet();
     return;
   }
-  ast.innerText = "⏳ အသံဖိုင် တင်နေပါတယ်...";
+  if (ast) ast.innerText = "⏳ အသံဖိုင် တင်နေပါတယ်...";
   const fd = new FormData();
   fd.append("file", file);
+  const ep = isClone ? "/project_upload_voice_sample/" : "/project_upload_audio/";
   try {
-    const res = await fetch(getApiBase() + "/project_upload_audio/" + p.id, { method: "POST", body: fd });
+    const res = await fetch(getApiBase() + ep + p.id, { method: "POST", body: fd });
     if (!res.ok) throw new Error("Audio Upload Error");
-    p._audioUploaded = true;
-    ast.innerText = "✅ အသံဖိုင် ထည့်ပြီး & သိမ်းပြီး: " + file.name;
-    showToast("✅ ကိုယ်ပိုင်အသံ ထည့်ပြီးပါပြီ!");
+    if (isClone) p._sampleUploaded = true;
+    else p._audioUploaded = true;
+    if (ast) ast.innerText = "✅ အသံဖိုင် ထည့်ပြီး & သိမ်းပြီး: " + file.name;
+    showToast(isClone ? "🧬 Voice Clone နမူနာ ထည့်ပြီးပါပြီ!" : "✅ ကိုယ်ပိုင်အသံ ထည့်ပြီးပါပြီ!");
+    closeVoiceSheet();
   } catch (e) {
-    ast.innerText = "❌ " + e.message;
+    if (ast) ast.innerText = "❌ " + e.message;
     showAlertBox(e.message, "error");
   }
 }
@@ -4241,7 +4248,7 @@ function switchVoiceModalTab(tab) {
   });
   if (tab === "upload") renderModalCustomList();
   if (tab === "record") {
-    const inp = document.getElementById("newVoiceNameInput");
+    const inp = document.getElementById("vRecNameInput");
     if (inp && !inp.value) inp.value = "ကျွန်ုပ်၏ အသံ " + (getSavedVoicesMeta().length + 1);
   }
 }
@@ -4258,6 +4265,9 @@ function setCustomVoiceUseMode(mode) {
   if (uc) uc.checked = !isClone;
   if (amv) amv.checked = !isClone;
   if (uvc) uvc.checked = isClone;
+  const rBtn = document.getElementById("recapVoiceBtn");
+  const curName = localStorage.getItem("peno_saved_voice_name");
+  if (rBtn && curName) rBtn.querySelector(".lbl").innerText = (isClone ? "🧬 Clone: " : "🎙️ ") + curName;
   saveAppState();
   showToast(isClone ? "🧬 Voice Clone Mode (AI က သင့်အသံဖြင့် ဖတ်မည်)" : "🎤 ကိုယ်ပိုင်အသံ တိုက်ရိုက်သုံး Mode");
 }
@@ -4280,6 +4290,8 @@ function renderModalCustomList() {
 }
 
 function applyVoiceMood(mood, btn) {
+  document.querySelectorAll("#moodChipRow .chip").forEach(c => c.classList.remove("active"));
+  if (btn) btn.classList.add("active");
   const presets = {
     recap:   { pitch: "1.00", speed: "1.05", label: "🎬 Movie Recap Mood" },
     youth:   { pitch: "1.05", speed: "1.05", label: "✨ Youthful Mood" },
@@ -4297,7 +4309,11 @@ function applyVoiceMood(mood, btn) {
   showToast(m.label + " သတ်မှတ်ပြီး!");
 }
 
-function filterVoiceHub(mode) {
+function filterVoiceHub(mode, btn) {
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+  }
   const box = document.getElementById("voiceHubList");
   const sel = document.getElementById("recapVoice");
   if (!box || !sel) return;
@@ -4312,7 +4328,7 @@ function filterVoiceHub(mode) {
       </div>`).join("") : '<div style="text-align:center;color:var(--muted);padding:16px;">ကိုယ်ပိုင်အသံ မရှိသေးပါ</div>';
   } else {
     const opts = Array.from(sel.options).filter(o => {
-      if (mode === "peno") return ["peno_girl", "peno_boy", "nilar_soft", "thiha_soft", "nilar_normal", "nilar_fast", "thiha_normal", "thiha_deep", "kid", "elder"].includes(o.value);
+      if (mode === "peno") return ["peno_girl", "peno_boy", "nilar_normal", "thiha_normal"].includes(o.value);
       return true;
     });
     htmlOut = opts.map((o, i) => `
@@ -4339,11 +4355,42 @@ function pickHubVoice(val) {
   if (opt) showToast("✅ ရွေးပြီး: " + opt.text);
 }
 
-const _origSwitchNav = switchNav;
-switchNav = function(name, silent) {
-  _origSwitchNav(name, silent);
-  if (name === "voices") filterVoiceHub("peno");
-};
+
+
+
+let _sheetRec = null, _sheetChunks = [];
+async function toggleSheetMicRecord() {
+  const btn = document.getElementById("vRecBtn");
+  const st = document.getElementById("vRecStatus");
+  if (_sheetRec && _sheetRec.state === "recording") {
+    _sheetRec.stop();
+    btn.innerText = "🔴 အသံစတင်သွင်းမည်";
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    _sheetChunks = [];
+    _sheetRec = new MediaRecorder(stream);
+    _sheetRec.ondataavailable = e => { if (e.data.size > 0) _sheetChunks.push(e.data); };
+    _sheetRec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(_sheetChunks, { type: "audio/webm" });
+      const customName = (document.getElementById("vRecNameInput")?.value || "").trim() || ("ကျွန်ုပ်၏ အသံ " + (getSavedVoicesMeta().length + 1));
+      const vid = "v_" + Date.now();
+      await idbPutVideo("voice_blob_" + vid, blob);
+      const list = getSavedVoicesMeta();
+      list.unshift({ id: vid, name: customName });
+      setSavedVoicesMeta(list);
+      await selectCustomVoiceItem(vid);
+      st.innerText = "✅ သိမ်းဆည်းပြီးပါပြီ!";
+    };
+    _sheetRec.start();
+    btn.innerText = "⏹️ အသံသွင်းတာ ရပ်မည်";
+    st.innerText = "🎙️ အသံသွင်းနေပါတယ်... ပြီးရင် ရပ်မည် နှိပ်ပါ";
+  } catch (e) {
+    st.innerText = "❌ Mic ခွင့်ပြုချက် မရပါ: " + e.message;
+  }
+}
 
 </script>
 </body>
