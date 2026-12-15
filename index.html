@@ -434,6 +434,133 @@
     border-radius: 99px; padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
 
+
+  /* === PENO PRO STUDIO UI OVERHAUL (Dark Sleek + Royal Blue) === */
+  :root {
+    --bg: #0b0e14;
+    --bg-glass: rgba(11, 14, 20, 0.92);
+    --card: #151a24;
+    --card-glass: rgba(21, 26, 36, 0.96);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --input-bg: #1c2331;
+    --accent: #3b82f6;
+    --accent-strong: #2563eb;
+    --accent-cyan: #38bdf8;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+  }
+  .bottom-nav {
+    margin: 0 10px 8px; border-radius: 99px; border: 1px solid var(--border);
+    padding: 5px 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  }
+  .nav-item { border-radius: 99px; padding: 6px 4px; transition: all 0.18s ease; }
+  .nav-item.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 10px rgba(255,255,255,0.2); }
+  body.light .nav-item.active { background: var(--accent); color: #ffffff; }
+
+  .vid-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 10px; margin-bottom: 9px; gap: 11px; transition: border-color 0.15s, transform 0.1s;
+  }
+  .vid-card:active { transform: scale(0.99); }
+  .vid-card.selected { border-color: var(--accent); background: linear-gradient(135deg, rgba(37,99,235,0.16), rgba(15,23,42,0.9)); }
+  .vid-thumb {
+    width: 78px; height: 54px; border-radius: 11px; overflow: hidden; position: relative;
+    background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--border);
+  }
+  .vid-thumb video, .vid-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge { border-radius: 8px; padding: 2px 7px; font-size: 10px; background: rgba(255,255,255,0.06); }
+  .badge.cc { background: rgba(59,130,246,0.22); color: #60a5fa; }
+
+  /* 4-Step Studio Modal Sheet */
+  .studio-sheet-bg {
+    position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .studio-sheet-bg.open { display: flex; }
+  .studio-sheet {
+    width: 100%; max-width: 500px; height: 88vh; background: var(--bg);
+    border-top: 1px solid var(--border); border-radius: 24px 24px 0 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 -12px 40px rgba(0,0,0,0.65);
+  }
+  .studio-hdr {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px;
+    border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .studio-seg-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    margin: 10px 14px 6px; padding: 4px; border-radius: 99px;
+    background: var(--card); border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .studio-seg-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 7px 4px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .studio-seg-btn.active {
+    background: var(--input-bg); color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .studio-body { flex: 1; overflow-y: auto; padding: 8px 14px 24px; }
+  .studio-pane { display: none; }
+  .studio-pane.active { display: block; }
+
+  /* Segmented Pills & Visual Swatches (like 6615.jpg) */
+  .seg-group {
+    display: inline-flex; background: var(--input-bg); border: 1px solid var(--border);
+    border-radius: 99px; padding: 3px; gap: 2px;
+  }
+  .seg-opt {
+    border: none; background: transparent; color: var(--muted);
+    padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .seg-opt.active { background: var(--accent); color: #fff; }
+  .cap-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cap-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .font-card-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
+  }
+  .font-card {
+    background: var(--input-bg); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 4px; text-align: center; cursor: pointer; color: var(--text);
+    font-size: 13px; position: relative;
+  }
+  .font-card.active { border-color: var(--accent); background: var(--accent-soft); }
+  .font-card.active::after {
+    content: "✓"; position: absolute; top: -5px; right: -5px;
+    width: 16px; height: 16px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+  .swatch-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .swatch-dot {
+    width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent;
+    cursor: pointer; transition: transform 0.12s;
+  }
+  .swatch-dot.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); transform: scale(1.1); }
+
+  /* Editor Timeline Segment Pills (6614.jpg) */
+  .ed-tl-track {
+    display: flex; gap: 4px; overflow-x: auto; padding: 6px 0; scrollbar-width: none;
+  }
+  .ed-tl-pill {
+    flex: 0 0 auto; min-width: 44px; padding: 6px 10px; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 800;
+    border: 2px solid transparent; cursor: pointer; text-align: center;
+  }
+  .ed-tl-pill.active { border-color: #fff; box-shadow: 0 0 12px rgba(56,189,248,0.55); }
+  .thumb-drop-box {
+    width: 100%; max-width: 240px; aspect-ratio: 9/14; margin: 4px auto 12px;
+    border-radius: 16px; background: var(--card); border: 1.5px dashed var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--muted); overflow: hidden; position: relative;
+  }
+  .thumb-drop-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
 </style>
 </head>
 <body>
@@ -954,6 +1081,74 @@
   </div>
 </div>
 
+
+<!-- 4-STEP RECAP STUDIO SHEET (Script / Voices / Thumbnail / Editor) -->
+<div id="studioSheetBg" class="studio-sheet-bg" onclick="if(event.target===this)closeStudioSheet()">
+  <div class="studio-sheet">
+    <div style="width:38px;height:4px;border-radius:99px;background:var(--muted);opacity:0.4;margin:8px auto 0;flex-shrink:0;"></div>
+    <div class="studio-hdr">
+      <div class="vid-thumb" id="studioHdrThumb" style="width:48px;height:36px;border-radius:9px;">🎬</div>
+      <div style="flex:1;min-width:0;">
+        <div id="studioHdrTitle" style="font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Video Project</div>
+        <div id="studioHdrSub" style="font-size:10.5px;color:var(--muted);">0:00 • 0 lines</div>
+      </div>
+      <button type="button" class="icon-btn" onclick="openPickerSheet('recapLang','recapLangBtn','🌐 ဘာသာစကား ရွေးချယ်ပါ','recapVoice')" title="Language" style="width:auto;padding:0 10px;border-radius:99px;font-size:11px;font-weight:700;">🌐 ▾</button>
+      <button type="button" class="icon-btn" onclick="closeStudioSheet()">✕</button>
+    </div>
+
+    <div class="studio-seg-bar">
+      <button type="button" class="studio-seg-btn active" id="stTab-script" onclick="switchStudioTab('script')">✨ Script</button>
+      <button type="button" class="studio-seg-btn" id="stTab-voices" onclick="switchStudioTab('voices')">🎙️ Voices</button>
+      <button type="button" class="studio-seg-btn" id="stTab-thumb" onclick="switchStudioTab('thumb')">🖼️ Thumb</button>
+      <button type="button" class="studio-seg-btn" id="stTab-editor" onclick="switchStudioTab('editor')">✂️ Editor</button>
+    </div>
+
+    <div class="studio-body">
+      <div id="stPane-script" class="studio-pane active">
+        <div class="box" style="margin-bottom:8px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700;">၁။ AI ဖြင့် ဇာတ်ညွှန်း (Script) ထုတ်ပါ</div>
+          <button type="button" class="btn" style="margin-top:0;" onclick="analyzeProject()">🤖 AI စာသားထုတ်မည်</button>
+          <button type="button" class="btn btn-sec" onclick="extractTranscript()">📜 Transcript ယူမည်</button>
+        </div>
+        <div id="studioLinesScript"></div>
+      </div>
+
+      <div id="stPane-voices" class="studio-pane">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+          <button type="button" class="picker-trigger" style="flex:1;" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn')">
+            <span class="lbl" id="studioVoiceLbl">🌸 နီလာ (နူးညံ့သံ)</span><span>▾</span>
+          </button>
+          <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:8px 12px;" onclick="previewVoice()">🔊 စမ်းမည်</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span id="studioLinesCountLbl" style="font-size:11.5px;font-weight:700;color:var(--muted);">0/0 lines</span>
+          <span style="font-size:11.5px;font-weight:700;color:#22c55e;">✓ Ready</span>
+        </div>
+        <div id="studioLinesVoices"></div>
+      </div>
+
+      <div id="stPane-thumb" class="studio-pane">
+        <div class="thumb-drop-box" id="studioThumbPreview">
+          <div style="font-size:28px;margin-bottom:6px;">🖼️</div>
+          <div style="font-size:11.5px;">No thumbnail yet</div>
+        </div>
+        <div class="row2">
+          <button type="button" class="btn btn-sec" style="margin-top:0;" onclick="document.getElementById('thumbUploadInput').click()">⬆️ Upload</button>
+          <button type="button" class="btn btn-sec" style="margin-top:0;" onclick="pickThumbFromVideo()">🎞️ Pick a frame</button>
+        </div>
+        <input type="file" id="thumbUploadInput" accept="image/*" style="display:none;" onchange="handleThumbUpload(this.files[0])">
+        <button type="button" class="btn" onclick="makeAiThumbnail()">✨ Make with AI</button>
+      </div>
+
+      <div id="stPane-editor" class="studio-pane" style="text-align:center;padding-top:34px;">
+        <button type="button" class="btn" style="border-radius:99px;padding:14px 28px;font-size:14px;width:auto;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 25px rgba(37,99,235,0.45);" onclick="closeStudioSheet();openEditorForActive();">✂️ Open editor</button>
+        <div id="studioEditorReadyLbl" style="margin-top:12px;font-size:11.5px;color:#22c55e;font-weight:700;">✓ All voices are ready</div>
+        <button type="button" class="btn btn-sec" style="margin-top:20px;border-radius:99px;" onclick="closeStudioSheet();exportProject();">🎥 တိုက်ရိုက် Export ထုတ်မည်</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- UNIVERSAL COMPACT BOTTOM SHEET PICKER -->
 <div id="pickerSheetBg" class="popover-bg" onclick="if(event.target===this)closePickerSheet()">
   <div id="pickerPopoverCard" class="popover-card">
@@ -1139,70 +1334,95 @@
       </div>
 
       <div id="cc-text" class="cc-pane">
-        <div class="row2">
-          <div>
-            <label>🔤 မြန်မာဖောင့် (၁၀ မျိုး)</label>
-            <select id="fontFamily" onchange="updateLivePreview();saveAppState()">
-              <option value="padauk_bold">1. Padauk Bold (လှပထူထဲ)</option>
-              <option value="noto_sans_bold">2. Noto Sans Bold (TikTok)</option>
-              <option value="noto_serif_bold">3. Noto Serif Bold (ရုပ်ရှင်)</option>
-              <option value="tharlon">4. Tharlon Classic (သာလွန်)</option>
-              <option value="padauk_book_bold">5. Padauk Book Bold (သပ်ရပ်)</option>
-              <option value="noto_sans">6. Noto Sans Myanmar</option>
-              <option value="noto_serif">7. Noto Serif (စာအုပ်စတိုင်)</option>
-              <option value="padauk">8. Padauk Regular (ပုံမှန်)</option>
-              <option value="padauk_book">9. Padauk Book (ပါးလွှာ)</option>
-              <option value="padauk_italic">10. Padauk Italic (စောင်း)</option>
-            </select>
-          </div>
-          <div>
-            <label>🎨 စာသားအရောင် (၁၀ မျိုး)</label>
-            <select id="subColor" onchange="updateLivePreview();saveAppState()">
-              <option value="#FFFFFF">⚪ 1. အဖြူ (White)</option>
-              <option value="#FACC15">🟡 2. ရွှေဝါ (Gold)</option>
-              <option value="#38BDF8">🔵 3. မိုးပြာ (Sky Blue)</option>
-              <option value="#22C55E">🟢 4. အစိမ်း (Green)</option>
-              <option value="#F97316">🟠 5. လိမ္မော် (Orange)</option>
-              <option value="#EF4444">🔴 6. အနီ (Red)</option>
-              <option value="#EC4899">🩷 7. ပန်းရောင် (Pink)</option>
-              <option value="#A855F7">🟣 8. ခရမ်း (Purple)</option>
-              <option value="#2DD4BF">🩵 9. စိမ်းပြာ (Teal)</option>
-              <option value="#111827">⚫ 10. အနက် (Black)</option>
-            </select>
+        <div class="cap-row">
+          <span class="cap-lbl">Show</span>
+          <div class="seg-group">
+            <button type="button" class="seg-opt" id="capShowOff" onclick="setCapShow(false)">Off</button>
+            <button type="button" class="seg-opt active" id="capShowOn" onclick="setCapShow(true)">On</button>
           </div>
         </div>
-        <div class="row2">
-          <div>
-            <label>🎨 စာသားအောက်ခံ (Bg Color)</label>
-            <select id="subBgColor" onchange="onSubBgChange();saveAppState()">
-              <option value="none">🚫 နောက်ခံမထည့် (Transparent)</option>
-              <option value="#000000B8" selected>⚫ အနက် (Black)</option>
-              <option value="#FFFFFFDC">⚪ အဖြူ (White)</option>
-              <option value="#EF4444CC">🔴 အနီ (Red)</option>
-              <option value="#FACC15D8">🟡 အဝါ (Yellow)</option>
-              <option value="#2563EBCC">🔵 အပြာ (Blue)</option>
-              <option value="#16A34ACC">🟢 အစိမ်း (Green)</option>
-              <option value="#EC4899CC">🩷 ပန်းရောင် (Pink)</option>
-              <option value="#7C3AEDCC">🟣 ခရမ်း (Purple)</option>
-              <option value="custom">🎨 ကိုယ်တိုင်ရွေးမည် (Custom)</option>
-            </select>
-          </div>
-          <div id="subBgCustomWrap" style="display:none;">
-            <label>🎨 Custom Bg Color</label>
-            <input type="color" id="subBgCustom" value="#000000" onchange="updateLivePreview();saveAppState()" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);padding:2px;">
+        <label style="margin-bottom:6px;">Font</label>
+        <div class="font-card-grid">
+          <button type="button" class="font-card active" data-ff="padauk_bold" onclick="pickCapFont('padauk_bold', this)" style="font-family:'Padauk',sans-serif;font-weight:700;">ဒရုန်းကို</button>
+          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:700;">ဒရုန်းကို</button>
+          <button type="button" class="font-card" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">ဒရုန်းကို</button>
+          <button type="button" class="font-card" data-ff="tharlon" onclick="pickCapFont('tharlon', this)" style="font-family:'Tharlon',sans-serif;">ဒရုန်းကို</button>
+        </div>
+        <div class="cap-row">
+          <span class="cap-lbl">Size</span>
+          <div class="seg-group">
+            <button type="button" class="seg-opt" onclick="setCapSize(16, this)">Small</button>
+            <button type="button" class="seg-opt active" onclick="setCapSize(22, this)">Medium</button>
+            <button type="button" class="seg-opt" onclick="setCapSize(30, this)">Large</button>
           </div>
         </div>
-        <label>📏 စာသား Size: <span id="fSizeVal">22</span>pt</label>
-        <input type="range" id="fontSize" min="14" max="36" step="2" value="22" oninput="document.getElementById('fSizeVal').innerText=this.value;updateLivePreview();saveAppState()">
-        <label>📍 စာတန်းနေရာ (သို့) Video ပေါ်မှာ လက်နဲ့ဆွဲရွှေ့ပါ</label>
-        <div class="row3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;">
-          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="setSubPreset(0.50, 0.15)">⬆️ အပေါ်</button>
-          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="setSubPreset(0.50, 0.50)">⏺️ အလယ်</button>
-          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;" onclick="setSubPreset(0.50, 0.78)">⬇️ ပုံမှန်အောက်</button>
+        <div class="cap-row">
+          <span class="cap-lbl">Background</span>
+          <div class="seg-group">
+            <button type="button" class="seg-opt" onclick="setCapBg('none', this)">None</button>
+            <button type="button" class="seg-opt active" onclick="setCapBg('#000000B8', this)">Soft</button>
+            <button type="button" class="seg-opt" onclick="setCapBg('#000000E6', this)">Solid</button>
+          </div>
         </div>
-        <select id="subPos" style="display:none;"><option value="bottom" selected>bottom</option></select>
+        <div class="cap-row" style="align-items:flex-start;flex-direction:column;">
+          <span class="cap-lbl">Color</span>
+          <div class="swatch-row">
+            <button type="button" class="swatch-dot active" style="background:#FFFFFF;" onclick="setCapColor('#FFFFFF', this)"></button>
+            <button type="button" class="swatch-dot" style="background:#FACC15;" onclick="setCapColor('#FACC15', this)"></button>
+            <button type="button" class="swatch-dot" style="background:#F97316;" onclick="setCapColor('#F97316', this)"></button>
+            <button type="button" class="swatch-dot" style="background:#22C55E;" onclick="setCapColor('#22C55E', this)"></button>
+            <button type="button" class="swatch-dot" style="background:#38BDF8;" onclick="setCapColor('#38BDF8', this)"></button>
+            <button type="button" class="swatch-dot" style="background:#EC4899;" onclick="setCapColor('#EC4899', this)"></button>
+            <button type="button" class="swatch-dot" style="background:#111827;border-color:#475569;" onclick="setCapColor('#111827', this)"></button>
+            <input type="color" id="capCustomColor" value="#FFFFFF" onchange="setCapColor(this.value, null)" style="width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--border);background:transparent;">
+          </div>
+        </div>
+        <div class="cap-row">
+          <span class="cap-lbl">Position</span>
+          <div class="seg-group">
+            <button type="button" class="seg-opt" onclick="setSubPreset(0.50,0.15);markSeg(this)">Top</button>
+            <button type="button" class="seg-opt" onclick="setSubPreset(0.50,0.50);markSeg(this)">Middle</button>
+            <button type="button" class="seg-opt active" onclick="setSubPreset(0.50,0.78);markSeg(this)">Bottom</button>
+          </div>
+        </div>
+        <div style="display:none;">
+          <select id="fontFamily" onchange="updateLivePreview();saveAppState()">
+            <option value="padauk_bold" selected>1. Padauk Bold</option>
+            <option value="noto_sans_bold">2. Noto Sans Bold</option>
+            <option value="noto_serif_bold">3. Noto Serif Bold</option>
+            <option value="tharlon">4. Tharlon</option>
+            <option value="padauk_book_bold">5. Padauk Book Bold</option>
+            <option value="noto_sans">6. Noto Sans</option>
+            <option value="noto_serif">7. Noto Serif</option>
+            <option value="padauk">8. Padauk</option>
+            <option value="padauk_book">9. Padauk Book</option>
+            <option value="padauk_italic">10. Padauk Italic</option>
+          </select>
+          <select id="subColor" onchange="updateLivePreview();saveAppState()">
+            <option value="#FFFFFF" selected>White</option>
+            <option value="#FACC15">Gold</option>
+            <option value="#38BDF8">Blue</option>
+            <option value="#22C55E">Green</option>
+            <option value="#F97316">Orange</option>
+            <option value="#EF4444">Red</option>
+            <option value="#EC4899">Pink</option>
+            <option value="#A855F7">Purple</option>
+            <option value="#2DD4BF">Teal</option>
+            <option value="#111827">Black</option>
+          </select>
+          <select id="subBgColor" onchange="onSubBgChange();saveAppState()">
+            <option value="none">None</option>
+            <option value="#000000B8" selected>Soft</option>
+            <option value="#000000E6">Solid</option>
+            <option value="#FFFFFFDC">White</option>
+            <option value="custom">Custom</option>
+          </select>
+          <div id="subBgCustomWrap"><input type="color" id="subBgCustom" value="#000000"></div>
+          <span id="fSizeVal">22</span>
+          <input type="range" id="fontSize" min="14" max="36" step="2" value="22">
+          <select id="subPos"><option value="bottom" selected>bottom</option></select>
+        </div>
       </div>
-
       <div id="cc-logo" class="cc-pane">
         <label>🖼️ Logo ပုံထည့်ရန် (PNG/JPG)</label>
         <input type="file" id="logoFile" accept="image/*" style="width:100%;color:var(--text);" onchange="previewAndUploadLogo(this.files[0])">
@@ -2527,7 +2747,7 @@ function chooseVideoAction(mode) {
     switchNav("translate");
   } else {
     switchNav("recap");
-    openEditor(_pendingChoiceProjId);
+    openStudioSheet("voices");
   }
 }
 
@@ -2539,7 +2759,7 @@ function renderProjects() {
   }
   el.innerHTML = projects.map(p => `
     <div class="vid-card ${p.id === activeProjId ? 'selected' : ''}" onclick="openActionChoice('${escHtml(p.id)}')">
-      <div class="vid-thumb">🎬</div>
+      <div class="vid-thumb">${p.localUrl ? `<video src="${escHtml(p.localUrl)}#t=0.5" muted playsinline preload="metadata"></video>` : `<video src="${escHtml(getApiBase())}/project_stream/${escHtml(p.id)}#t=0.5" muted playsinline preload="metadata"></video>`}</div>
       <div class="vid-meta">
         <div class="vid-title">${escHtml(p.title)}</div>
         <div class="badges">
@@ -2769,10 +2989,7 @@ async function extractTranscript() {
   const st = document.getElementById("status");
   const btn = document.getElementById("transBtn");
   if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
-  if (!gemini_key && !window._serverKeys?.gemini) {
-    showAlertBox("Engine ထဲမှာ Gemini API Key အရင်ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-    return;
-  }
+
 
   btn.disabled = true;
   st.innerText = "📜 ဗီဒီယိုမှ Transcript ထုတ်နေပါတယ်...";
@@ -3031,16 +3248,7 @@ async function analyzeProject() {
   const st = document.getElementById("status");
   const btn = document.getElementById("analyzeBtn");
   if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
-  if (!script_text) {
-    if (ai_provider === "openai" && !openai_key && !window._serverKeys?.openai) {
-      showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-      return;
-    }
-    if (ai_provider === "gemini" && !gemini_key && !window._serverKeys?.gemini) {
-      showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-      return;
-    }
-  }
+
 
   btn.disabled = true;
   st.innerText = "⏳ Background မှာ စာသားထုတ်ခြင်း စတင်နေပါတယ်...";
@@ -3454,14 +3662,7 @@ async function generateVideo() {
   const prompt = document.getElementById("aiPrompt").value.trim();
   const st = document.getElementById("status");
   const btn = document.getElementById("aiBtn");
-  if (ai_provider === "openai" && !openai_key && !window._serverKeys?.openai) {
-    showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-    return;
-  }
-  if (ai_provider === "gemini" && !gemini_key && !window._serverKeys?.gemini) {
-    showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-    return;
-  }
+
   if (!prompt) {
     showAlertBox("ဇာတ်လမ်း / အကြောင်းအရာ ရေးပေးပါ။", "warn");
     return;
@@ -3625,16 +3826,7 @@ async function runVideoTranslate() {
   const btn = document.getElementById("trRunBtn");
   const manualTxt = document.getElementById("trManualText").value.trim();
   if (!p) { showAlertBox("ဗီဒီယို ဖိုင်အရင်ရွေးပါ (သို့) Recap ထဲမှာ ထည့်ပါ။", "warn"); return; }
-  if (!manualTxt) {
-    if (ai_provider === "openai" && !openai_key && !window._serverKeys?.openai) {
-      showAlertBox("Engine ထဲမှာ ChatGPT / Groq Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-      return;
-    }
-    if (ai_provider === "gemini" && !gemini_key && !window._serverKeys?.gemini) {
-      showAlertBox("Engine ထဲမှာ Gemini API Key ထည့်ပေးပါ။", "warn", "🔑 Engine ထဲသွားမည်", () => switchNav("engine"));
-      return;
-    }
-  }
+
 
   btn.disabled = true;
   st.innerText = "🌐 ဗီဒီယိုကို ဘာသာပြန် စာတန်းထိုးထုတ်နေပါတယ်...";
@@ -3740,6 +3932,146 @@ function pickSearchedVideo(url) {
 }
 </script>
 <div id="toastPop" class="toast-pop"></div>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js">
+// === PENO PRO STUDIO UI HELPERS ===
+let _capShow = true;
+function markSeg(btn) {
+  if (!btn || !btn.parentElement) return;
+  btn.parentElement.querySelectorAll(".seg-opt").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function setCapShow(on) {
+  _capShow = !!on;
+  document.getElementById("capShowOn")?.classList.toggle("active", _capShow);
+  document.getElementById("capShowOff")?.classList.toggle("active", !_capShow);
+  const sub = document.getElementById("liveSubPreview");
+  if (sub) sub.style.display = _capShow ? "block" : "none";
+}
+function pickCapFont(ff, btn) {
+  document.querySelectorAll(".font-card").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const sel = document.getElementById("fontFamily");
+  if (sel) sel.value = ff;
+  updateLivePreview();
+  saveAppState();
+}
+function setCapSize(sz, btn) {
+  markSeg(btn);
+  const el = document.getElementById("fontSize");
+  if (el) el.value = sz;
+  const lbl = document.getElementById("fSizeVal");
+  if (lbl) lbl.innerText = sz;
+  updateLivePreview();
+  saveAppState();
+}
+function setCapBg(bg, btn) {
+  markSeg(btn);
+  const sel = document.getElementById("subBgColor");
+  if (sel) {
+    if (![...sel.options].some(o => o.value === bg)) {
+      const opt = document.createElement("option");
+      opt.value = bg; opt.text = bg; sel.add(opt);
+    }
+    sel.value = bg;
+  }
+  updateLivePreview();
+  saveAppState();
+}
+function setCapColor(col, btn) {
+  document.querySelectorAll(".swatch-dot").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const sel = document.getElementById("subColor");
+  if (sel) {
+    if (![...sel.options].some(o => o.value === col)) {
+      const opt = document.createElement("option");
+      opt.value = col; opt.text = col; sel.add(opt);
+    }
+    sel.value = col;
+  }
+  updateLivePreview();
+  saveAppState();
+}
+
+function openStudioSheet(tab) {
+  const p = getActiveProj();
+  if (!p) return;
+  document.getElementById("studioHdrTitle").innerText = p.title || "Video Project";
+  document.getElementById("studioHdrSub").innerText = `${fmtTime(p.duration)} • ${p.lines.length} lines`;
+  const th = document.getElementById("studioHdrThumb");
+  if (th) {
+    const vSrc = p.localUrl || (getApiBase() + "/project_stream/" + p.id);
+    th.innerHTML = `<video src="${escHtml(vSrc)}#t=0.5" muted playsinline preload="metadata"></video>`;
+  }
+  syncStudioLines();
+  switchStudioTab(tab || "voices");
+  document.getElementById("studioSheetBg").classList.add("open");
+}
+function closeStudioSheet() {
+  document.getElementById("studioSheetBg").classList.remove("open");
+}
+function switchStudioTab(tab) {
+  ["script", "voices", "thumb", "editor"].forEach(t => {
+    document.getElementById("stTab-" + t)?.classList.toggle("active", t === tab);
+    document.getElementById("stPane-" + t)?.classList.toggle("active", t === tab);
+  });
+  syncStudioLines();
+}
+function syncStudioLines() {
+  const p = getActiveProj();
+  const n = p ? p.lines.length : 0;
+  const vBtn = document.getElementById("recapVoiceBtn");
+  const vLbl = document.getElementById("studioVoiceLbl");
+  if (vBtn && vLbl) vLbl.innerText = vBtn.querySelector(".lbl")?.innerText || "Voice";
+  const cLbl = document.getElementById("studioLinesCountLbl");
+  if (cLbl) cLbl.innerText = `${n}/${n} lines`;
+  const eLbl = document.getElementById("studioEditorReadyLbl");
+  if (eLbl) eLbl.innerText = n ? `✓ All ${n} voices are ready` : "⚠️ Script အရင်ထုတ်ပါ";
+  const gridHtml = (p && n) ? (`<div class="lines-grid">` + p.lines.map((txt, idx) => `
+    <div class="line-card">
+      <div class="line-card-head">
+        <span class="line-num">${idx + 1}</span>
+        <span class="line-ok">✓</span>
+      </div>
+      <textarea oninput="updateLine(${idx}, this.value)">${escHtml(txt)}</textarea>
+    </div>`).join("") + `</div>`) : `<div style="text-align:center;color:var(--muted);padding:18px;font-size:11.5px;">Script စာသား မရှိသေးပါ — ✨ Script Tab မှာ AI စာသားထုတ်ပါ</div>`;
+  const s1 = document.getElementById("studioLinesScript");
+  const s2 = document.getElementById("studioLinesVoices");
+  if (s1) s1.innerHTML = gridHtml;
+  if (s2) s2.innerHTML = gridHtml;
+}
+function handleThumbUpload(file) {
+  if (!file) return;
+  const box = document.getElementById("studioThumbPreview");
+  if (box) box.innerHTML = `<img src="${URL.createObjectURL(file)}" alt="thumb">`;
+  showToast("✅ Thumbnail ထည့်ပြီးပါပြီ!");
+}
+function pickThumbFromVideo() {
+  const p = getActiveProj();
+  if (!p) return;
+  const vid = document.createElement("video");
+  vid.crossOrigin = "anonymous";
+  vid.muted = true;
+  vid.src = p.localUrl || (getApiBase() + "/project_stream/" + p.id);
+  vid.onloadeddata = () => { vid.currentTime = Math.min(1.5, (vid.duration || 2) / 2); };
+  vid.onseeked = () => {
+    const cv = document.createElement("canvas");
+    cv.width = vid.videoWidth || 480; cv.height = vid.videoHeight || 854;
+    cv.getContext("2d").drawImage(vid, 0, 0, cv.width, cv.height);
+    const url = cv.toDataURL("image/jpeg", 0.9);
+    const box = document.getElementById("studioThumbPreview");
+    if (box) box.innerHTML = `<img src="${url}" alt="thumb">`;
+    showToast("🎞️ Video မှ Frame ယူပြီးပါပြီ!");
+  };
+}
+function makeAiThumbnail() {
+  const p = getActiveProj();
+  const q = encodeURIComponent((p?.title || "cinematic movie poster") + ", dramatic lighting, high detail");
+  const url = `https://image.pollinations.ai/prompt/${q}?width=512&height=896&nologo=true`;
+  const box = document.getElementById("studioThumbPreview");
+  if (box) box.innerHTML = `<img src="${url}" alt="ai-thumb">`;
+  showToast("✨ AI Thumbnail ဖန်တီးနေပါပြီ!");
+}
+
+</script>
 </body>
 </html>
