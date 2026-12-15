@@ -1430,7 +1430,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <span id="studioLinesCountLbl" style="font-size:12px;font-weight:800;color:var(--muted);">0/0 lines</span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <button type="button" class="ed-topbar-ico active" id="stEditToggleBtn" onclick="toggleStudioLineEdit()" title="Edit Lines" style="width:30px;height:30px;font-size:12px;">✏️</button>
+            <button type="button" class="ed-topbar-ico" id="stEditToggleBtn" onclick="toggleStudioLineEdit()" title="Edit Lines" style="width:30px;height:30px;font-size:12px;">✏️</button>
             <span id="studioVoicedBadge" style="font-size:11.5px;font-weight:800;color:#22c55e;">✓ All voiced</span>
           </div>
         </div>
@@ -1535,6 +1535,39 @@
     </div>
     <input type="file" id="newVoiceFileInput" accept="audio/*" style="display:none;" onchange="addNewVoiceFromFile(this.files[0])">
     <div id="newVoiceStatus" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;"></div>
+  </div>
+</div>
+
+<!-- LINE VOICE PLAYER & EDIT MODAL (6893.jpg) -->
+<div id="lineVoiceModal" class="modal-bg" style="z-index:75;" onclick="if(event.target===this)closeLineVoiceModal()">
+  <div class="modal-card" style="max-width:380px;border-radius:22px;padding:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span id="lvLineNum" class="line-num" style="margin:0;width:28px;height:28px;border-radius:50%;font-size:12px;">1</span>
+        <span id="lvLineTotal" style="font-size:13px;font-weight:700;color:var(--muted);">/ 1</span>
+      </div>
+      <button type="button" class="ed-topbar-ico" onclick="closeLineVoiceModal()" style="width:32px;height:32px;">✕</button>
+    </div>
+
+    <div style="position:relative;background:var(--input-bg);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:12px;">
+      <textarea id="lvLineText" readonly oninput="onLvTextChange(this.value)" style="border:none;background:transparent;padding:0;min-height:92px;font-size:14px;line-height:1.55;resize:none;"></textarea>
+      <button type="button" id="lvEditBtn" onclick="toggleLvTextEdit()" title="Edit text" style="position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;">✏️</button>
+    </div>
+
+    <div id="lvVoiceMeta" style="font-size:12px;color:#22c55e;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+      <span>✓</span><span id="lvVoiceInfo">Voice ready</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+      <button type="button" id="lvPlayBtn" onclick="playCurrentLineVoice()" style="width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;font-size:16px;cursor:pointer;flex-shrink:0;box-shadow:0 4px 14px rgba(249,115,22,0.4);">▶</button>
+      <button type="button" id="lvMakeAgainBtn" onclick="playCurrentLineVoice(true)" style="flex:1;height:44px;border-radius:99px;border:1px solid rgba(249,115,22,0.35);background:rgba(249,115,22,0.14);color:#fb923c;font-size:12.5px;font-weight:800;cursor:pointer;">🔄 Make again</button>
+      <button type="button" onclick="closeLineVoiceModal();toggleMicRecord();" style="height:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(249,115,22,0.35);background:rgba(249,115,22,0.14);color:#fb923c;font-size:12.5px;font-weight:800;cursor:pointer;">🎙️ Record</button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <button type="button" onclick="stepLineVoice(-1)" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:16px;cursor:pointer;">←</button>
+      <button type="button" onclick="stepLineVoice(1)" style="width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(249,115,22,0.38);">→</button>
+    </div>
   </div>
 </div>
 
@@ -1963,26 +1996,7 @@
   </div>
 </div>
 
-<!-- ACTION CHOICE MODAL (Recap / Translate) -->
-<div id="actionChoiceModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="modal-card" style="max-width:360px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <div style="font-size:14px;font-weight:800;color:var(--text);">ဘာလုပ်မလဲ ရွေးပါ</div>
-      <button type="button" class="del-btn" onclick="document.getElementById('actionChoiceModal').classList.remove('open')">✕</button>
-    </div>
-    <div id="choiceVidTitle" style="font-size:11px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
-    <div class="choice-card" onclick="chooseVideoAction('recap')">
-      <div class="choice-ico">🗣️</div>
-      <div style="flex:1;"><div style="font-size:13px;font-weight:800;">Recap</div><div style="font-size:11px;color:var(--muted);">စာသား၊ AI အသံ နှင့် Video Editor</div></div>
-      <div style="color:var(--muted);">›</div>
-    </div>
-    <div class="choice-card" onclick="chooseVideoAction('translate')">
-      <div class="choice-ico">🌐</div>
-      <div style="flex:1;"><div style="font-size:13px;font-weight:800;">Translate</div><div style="font-size:11px;color:var(--muted);">မူရင်းအသံအတိုင်း စာတန်းထိုး ဘာသာပြန်</div></div>
-      <div style="color:var(--muted);">›</div>
-    </div>
-  </div>
-</div>
+
 
 <!-- CONFIRM REMOVE VIDEO MODAL -->
 <div id="confirmRemoveModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
@@ -3168,7 +3182,7 @@ function openEditor(id) {
 // === PRO STUDIO & EDITOR INTERACTIVE LOGIC ===
 let _edBorderOn = false, _edBorderSize = 2, _edBorderColor = "#FACC15";
 let _edTitleOn = false;
-let _stLineEditOn = true;
+let _stLineEditOn = false;
 
 function toggleStudioMode() {
   const sel = document.getElementById("recapMode");
@@ -3206,10 +3220,8 @@ function cycleStudioPitch() {
 function toggleStudioLineEdit() {
   _stLineEditOn = !_stLineEditOn;
   document.getElementById("stEditToggleBtn")?.classList.toggle("active", _stLineEditOn);
-  document.querySelectorAll("#studioLinesVoices textarea").forEach(ta => {
-    ta.readOnly = !_stLineEditOn;
-    ta.style.opacity = _stLineEditOn ? "1" : "0.78";
-  });
+  syncStudioLines();
+  showToast(_stLineEditOn ? "✏️ စာသား Edit Mode ဖွင့်ထားပါတယ်" : "🔊 စာသားကိုနှိပ်ပြီး အသံနားထောင်နိုင်ပါပြီ");
 }
 
 function openEdDock(tab) {
@@ -3705,7 +3717,7 @@ function openActionChoice(id) {
 }
 
 function chooseVideoAction(mode) {
-  document.getElementById("actionChoiceModal").classList.remove("open");
+  
   if (!_pendingChoiceProjId) return;
   if (mode === "translate") {
     switchNav("translate");
@@ -5234,6 +5246,110 @@ function setCapColor(col, btn) {
 }
 
 
+
+let _lvIdx = 0;
+let _lvAudioCache = {};
+let _lvAudioEl = null;
+
+function openLineVoiceModal(idx) {
+  const p = (_studioMode === "translate") ? getTrProj() : getActiveProj();
+  if (!p || !p.lines || !p.lines.length) return;
+  _lvIdx = Math.max(0, Math.min(idx, p.lines.length - 1));
+  const ta = document.getElementById("lvLineText");
+  if (ta) { ta.value = p.lines[_lvIdx] || ""; ta.readOnly = true; }
+  document.getElementById("lvEditBtn")?.classList.remove("active");
+  if (document.getElementById("lvLineNum")) document.getElementById("lvLineNum").innerText = _lvIdx + 1;
+  if (document.getElementById("lvLineTotal")) document.getElementById("lvLineTotal").innerText = "/ " + p.lines.length;
+  const vLbl = document.getElementById("studioVoiceLbl")?.innerText || "AI Voice";
+  if (document.getElementById("lvVoiceInfo")) document.getElementById("lvVoiceInfo").innerText = "Voice ready • " + vLbl;
+  if (document.getElementById("lvPlayBtn")) document.getElementById("lvPlayBtn").innerText = "▶";
+  document.getElementById("lineVoiceModal")?.classList.add("open");
+}
+
+function closeLineVoiceModal() {
+  if (_lvAudioEl) { try { _lvAudioEl.pause(); } catch (_) {} }
+  document.getElementById("lineVoiceModal")?.classList.remove("open");
+}
+
+function toggleLvTextEdit() {
+  const ta = document.getElementById("lvLineText");
+  const btn = document.getElementById("lvEditBtn");
+  if (!ta) return;
+  ta.readOnly = !ta.readOnly;
+  if (btn) btn.style.color = ta.readOnly ? "var(--muted)" : "#fb923c";
+  if (!ta.readOnly) ta.focus();
+}
+
+function onLvTextChange(val) {
+  updateLine(_lvIdx, val);
+  const p = (_studioMode === "translate") ? getTrProj() : getActiveProj();
+  if (p) delete _lvAudioCache[p.id + "_" + _lvIdx];
+}
+
+function stepLineVoice(dir) {
+  const p = (_studioMode === "translate") ? getTrProj() : getActiveProj();
+  if (!p || !p.lines || !p.lines.length) return;
+  const nxt = (_lvIdx + dir + p.lines.length) % p.lines.length;
+  if (_lvAudioEl) { try { _lvAudioEl.pause(); } catch (_) {} }
+  openLineVoiceModal(nxt);
+}
+
+async function playCurrentLineVoice(forceRegen) {
+  const p = (_studioMode === "translate") ? getTrProj() : getActiveProj();
+  if (!p || !p.lines) return;
+  const text = (document.getElementById("lvLineText")?.value || p.lines[_lvIdx] || "").trim();
+  if (!text) return;
+  const playBtn = document.getElementById("lvPlayBtn");
+  const infoEl = document.getElementById("lvVoiceInfo");
+  if (!_lvAudioEl) {
+    _lvAudioEl = new Audio();
+    _lvAudioEl.onended = () => { if (playBtn) playBtn.innerText = "▶"; };
+  }
+  if (!forceRegen && !_lvAudioEl.paused && _lvAudioEl.dataset.idx === String(_lvIdx)) {
+    _lvAudioEl.pause();
+    if (playBtn) playBtn.innerText = "▶";
+    return;
+  }
+  const vkey = document.getElementById("recapVoice")?.value || "nilar_normal";
+  const pitch = parseFloat(document.getElementById("voicePitch")?.value || "1.0");
+  const speed = parseFloat(document.getElementById("voiceSpeed")?.value || "1.0");
+  const cacheKey = `${p.id}_${_lvIdx}_${vkey}_${pitch}_${speed}`;
+  try {
+    let url = !forceRegen ? _lvAudioCache[cacheKey] : null;
+    if (!url) {
+      if (playBtn) playBtn.innerText = "⏳";
+      if (infoEl) infoEl.innerText = "Generating voice...";
+      const res = await fetch(getApiBase() + "/voice_preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          voice: vkey,
+          voice_pitch: pitch,
+          voice_speed: speed,
+          text: text.slice(0, 400),
+          elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
+          gemini_key: localStorage.getItem("peno_gemini_key") || "",
+          hf_clone_url: localStorage.getItem("peno_hf_clone_url") || ""
+        })
+      });
+      if (!res.ok) throw new Error("Voice Error (" + res.status + ")");
+      const blob = await res.blob();
+      url = URL.createObjectURL(blob);
+      _lvAudioCache[cacheKey] = url;
+    }
+    _lvAudioEl.src = url;
+    _lvAudioEl.dataset.idx = String(_lvIdx);
+    await _lvAudioEl.play();
+    if (playBtn) playBtn.innerText = "⏸";
+    const vLbl = document.getElementById("studioVoiceLbl")?.innerText || vkey;
+    if (infoEl) infoEl.innerText = "Playing • " + vLbl;
+  } catch (e) {
+    if (playBtn) playBtn.innerText = "▶";
+    if (infoEl) infoEl.innerText = "❌ " + e.message;
+    showAlertBox(e.message, "error");
+  }
+}
+
 let _studioMode = "recap";
 function openTranslateStudio(id) {
   selectTrProject(id);
@@ -5300,18 +5416,27 @@ function syncStudioLines() {
   if (cLbl) cLbl.innerText = `${n}/${n} lines`;
   const eLbl = document.getElementById("studioEditorReadyLbl");
   if (eLbl) eLbl.innerText = n ? `✓ All ${n} voices are ready` : "⚠️ Script အရင်ထုတ်ပါ";
-  const gridHtml = (p && n) ? (`<div class="lines-grid">` + p.lines.map((txt, idx) => `
+  const emptyMsg = `<div style="text-align:center;color:var(--muted);padding:18px;font-size:11.5px;">Script စာသား မရှိသေးပါ — ✨ Script Tab မှာ AI စာသားထုတ်ပါ</div>`;
+  const scriptHtml = (p && n) ? (`<div class="lines-grid">` + p.lines.map((txt, idx) => `
     <div class="line-card">
       <div class="line-card-head">
         <span class="line-num">${idx + 1}</span>
         <span class="line-ok">✓</span>
       </div>
       <textarea oninput="updateLine(${idx}, this.value)">${escHtml(txt)}</textarea>
-    </div>`).join("") + `</div>`) : `<div style="text-align:center;color:var(--muted);padding:18px;font-size:11.5px;">Script စာသား မရှိသေးပါ — ✨ Script Tab မှာ AI စာသားထုတ်ပါ</div>`;
+    </div>`).join("") + `</div>`) : emptyMsg;
+  const voiceHtml = (p && n) ? (`<div class="lines-grid">` + p.lines.map((txt, idx) => `
+    <div class="line-card" onclick="if(!_stLineEditOn)openLineVoiceModal(${idx})" style="cursor:pointer;">
+      <div class="line-card-head">
+        <span class="line-num">${idx + 1}</span>
+        <span class="line-ok">✓</span>
+      </div>
+      <textarea ${_stLineEditOn ? '' : 'readonly'} style="cursor:${_stLineEditOn ? 'text' : 'pointer'};" oninput="updateLine(${idx}, this.value)">${escHtml(txt)}</textarea>
+    </div>`).join("") + `</div>`) : emptyMsg;
   const s1 = document.getElementById("studioLinesScript");
   const s2 = document.getElementById("studioLinesVoices");
-  if (s1) s1.innerHTML = gridHtml;
-  if (s2) s2.innerHTML = gridHtml;
+  if (s1) s1.innerHTML = scriptHtml;
+  if (s2) s2.innerHTML = voiceHtml;
 }
 function handleThumbUpload(file) {
   if (!file) return;
@@ -5470,7 +5595,7 @@ function saverDownloadCurrent() {
 function saverSendToStudio() {
   if (!_saverProjId) return;
   switchNav("recap");
-  openActionChoice(_saverProjId);
+  openRecapStudio(_saverProjId);
 }
 
 
