@@ -1847,6 +1847,8 @@ function openVoiceLibrarySheet(selectId, btnId) {
   _voiceSheetTarget = { selectId, btnId };
   const ek = document.getElementById("voiceCloneElevenKey");
   if (ek) ek.value = localStorage.getItem("peno_eleven_key") || "";
+  const isClone = document.getElementById("useVoiceClone")?.checked !== false && !document.getElementById("useCustomAudio")?.checked;
+  if (isClone) setCustomVoiceUseMode("clone");
   document.getElementById("voiceSearchInput").value = "";
   switchVoiceModalTab("app");
   renderVoiceLibrary();
@@ -1920,7 +1922,8 @@ async function selectCustomVoiceItem(vid) {
     await idbPutVideo(SAVED_VOICE_KEY, blob);
     localStorage.setItem("peno_saved_voice_name", item.name);
   }
-  const isClone = !!document.getElementById("useVoiceClone")?.checked;
+  const isClone = !!document.getElementById("vModeClone")?.classList.contains("active") || !!document.getElementById("useVoiceClone")?.checked;
+  if (document.getElementById("useVoiceClone")) document.getElementById("useVoiceClone").checked = isClone;
   document.getElementById("useCustomAudio").checked = !isClone;
   document.getElementById("alwaysMyVoice").checked = !isClone;
   const btn = document.getElementById(_voiceSheetTarget.btnId);
@@ -3335,7 +3338,8 @@ async function ensureVoiceSampleUploaded(projId) {
 
 async function uploadCustomAudio(file) {
   if (!file) return;
-  const isClone = !!document.getElementById("useVoiceClone")?.checked;
+  const isClone = !!document.getElementById("vModeClone")?.classList.contains("active") || !!document.getElementById("useVoiceClone")?.checked;
+  if (document.getElementById("useVoiceClone")) document.getElementById("useVoiceClone").checked = isClone;
   await saveCustomVoiceToDb(file);
   document.getElementById("useCustomAudio").checked = !isClone;
   document.getElementById("alwaysMyVoice").checked = !isClone;
