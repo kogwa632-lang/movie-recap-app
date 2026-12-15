@@ -3696,11 +3696,12 @@ function confirmDeleteProject() {
 }
 
 let _pendingChoiceProjId = null;
+function openRecapStudio(id) {
+  selectProject(id);
+  openStudioSheet("script", "recap");
+}
 function openActionChoice(id) {
-  _pendingChoiceProjId = id;
-  const p = projects.find(x => x.id === id);
-  document.getElementById("choiceVidTitle").innerText = p ? p.title : "";
-  document.getElementById("actionChoiceModal").classList.add("open");
+  openRecapStudio(id);
 }
 
 function chooseVideoAction(mode) {
@@ -3754,7 +3755,7 @@ function renderProjects() {
     return;
   }
   el.innerHTML = projects.map(p => `
-    <div class="vid-card ${p.id === activeProjId ? 'selected' : ''}" onclick="openActionChoice('${escHtml(p.id)}')">
+    <div class="vid-card ${p.id === activeProjId ? 'selected' : ''}" onclick="openRecapStudio('${escHtml(p.id)}')">
       <div class="vid-thumb">${p.localUrl ? `<video src="${escHtml(p.localUrl)}#t=0.5" muted playsinline preload="metadata"></video>` : `<video src="${escHtml(getApiBase())}/project_stream/${escHtml(p.id)}#t=0.5" muted playsinline preload="metadata"></video>`}</div>
       <div class="vid-meta">
         <div class="vid-title">${escHtml(p.title)}</div>
