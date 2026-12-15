@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>PENO AI STUDIO PRO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,10 +200,10 @@
   }
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-    background: var(--card-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: var(--card-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(5, 1fr);
-    padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); gap: 4px;
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom)); gap: 2px;
   }
   .nav-item {
     border: none; background: transparent; color: var(--muted);
@@ -574,6 +577,47 @@
   }
   .thumb-drop-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+
+  /* === STORE-READY PRO POLISH === */
+  @keyframes panelFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel.active { animation: panelFade 0.18s ease-out; }
+  .box {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+  }
+  .btn {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.32);
+    border-radius: 12px;
+    letter-spacing: 0.2px;
+  }
+  .btn-sec {
+    background: var(--input-bg);
+    box-shadow: none;
+    border: 1px solid var(--border);
+  }
+  .nav-item { font-size: 9.5px; padding: 5px 2px; gap: 2px; }
+  .nav-item span.ico { font-size: 16px; }
+  .studio-seg-btn.active {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.38);
+  }
+  .brand-title {
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .pro-pill {
+    display: inline-block; font-size: 8.5px; font-weight: 900; padding: 1px 5px;
+    border-radius: 99px; background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff; margin-left: 4px; vertical-align: middle; letter-spacing: 0.5px;
+    -webkit-text-fill-color: #fff;
+  }
 </style>
 </head>
 <body>
@@ -919,20 +963,20 @@
   
   <!-- TAB 1D: SAVED EXPORTS / HISTORY -->
   <div id="panel-history" class="panel">
-  <div class="result box" id="resultBox" style="margin-bottom:12px;display:none;">
-    <div class="box-title" id="playerTitle">🎬 ဗီဒီယို Player</div>
-    <video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000;max-height:420px;"></video>
-    <button class="btn" type="button" onclick="playResultVideo()" style="margin-top:10px;">▶️ Play</button>
-    <div class="row2" style="margin-top:8px;">
-      <button id="downloadLink" type="button" class="dl-btn" style="margin-top:0;border:none;cursor:pointer;" onclick="smartDownloadActive()">⬇️ Download</button>
-      <button class="btn btn-sec" type="button" onclick="shareResultVideo()" style="margin-top:0;padding:10px;">📤 Share</button>
+    <div class="result box" id="resultBox" style="margin-bottom:12px;display:none;">
+      <div class="box-title" id="playerTitle">🎬 ဗီဒီယို Player</div>
+      <video id="videoPlayer" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000;max-height:420px;"></video>
+      <button class="btn" type="button" onclick="playResultVideo()" style="margin-top:10px;">▶️ Play</button>
+      <div class="row2" style="margin-top:8px;">
+        <button id="downloadLink" type="button" class="dl-btn" style="margin-top:0;border:none;cursor:pointer;" onclick="smartDownloadActive()">⬇️ Download</button>
+        <button class="btn btn-sec" type="button" onclick="shareResultVideo()" style="margin-top:0;padding:10px;">📤 Share</button>
+      </div>
     </div>
     <div class="box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <div class="box-title" style="margin:0;">📂 လုပ်ပြီးသား မှတ်တမ်း (History)</div>
         <span id="historyCountBadge" class="badge">0</span>
       </div>
-
       <div id="historyList" style="display:flex;flex-direction:column;gap:9px;"></div>
     </div>
   </div>
@@ -1324,7 +1368,7 @@
           <span style="font-size:10px;color:#38bdf8;font-weight:700;padding:2px 6px;display:block;">🩹 Blur</span>
         </div>
         <img id="liveLogoPreview" alt="logo" style="position:absolute;left:86%;top:12%;width:52px;height:auto;transform:translate(-50%,-50%);touch-action:none;cursor:move;display:none;z-index:5;border:1px dashed rgba(255,255,255,0.5);border-radius:6px;" />
-        <div id="liveSubPreview" style="position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);width:90%;max-width:90%;text-align:center;background:transparent;color:#fff;padding:2px 6px;border-radius:4px;font-size:9.5px;text-shadow:0 1px 4px #000,0 0 6px #000;line-height:1.3;touch-action:none;cursor:move;z-index:6;white-space:normal;">စာတန်းထိုး နမူနာ (၂ တန်း)</div>
+        <div id="liveSubPreview" style="position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);width:90%;max-width:90%;text-align:center;background:transparent;color:#fff;padding:2px 6px;border-radius:4px;font-size:9.5px;text-shadow:0 1px 4px #000,0 0 6px #000;line-height:1.3;touch-action:none;cursor:move;z-index:6;white-space:normal;"><span id="liveSubPreviewText">စာတန်းထိုး နမူနာ (၂ တန်း)</span><img id="liveSubPreviewImg" alt="" style="display:none;max-width:100%;height:auto;margin:0 auto;pointer-events:none;border-radius:4px;"></div>
         <div id="liveWmPreview" style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.5);color:#fff;padding:2px 8px;border-radius:6px;font-size:11px;pointer-events:none;display:none;z-index:5;"></div>
       </div>
     </div>
@@ -1678,6 +1722,7 @@
 
 <div class="bottom-nav">
   <button class="nav-item active" id="nav-recap" onclick="switchNav('recap')"><span class="ico">🎬</span><span>Recap</span></button>
+  <button class="nav-item" id="nav-translate" onclick="switchNav('translate')"><span class="ico">🌐</span><span>Translate</span></button>
   <button class="nav-item" id="nav-history" onclick="switchNav('history')"><span class="ico">📂</span><span>မှတ်တမ်း</span></button>
   <button class="nav-item" id="nav-ai" onclick="switchNav('ai')"><span class="ico">✨</span><span>AI Video</span></button>
   <button class="nav-item" id="nav-live" onclick="switchNav('live')"><span class="ico">⚽</span><span>Live</span></button>
@@ -2930,7 +2975,10 @@ function updateLivePreview() {
   const p = (_editorTargetWall === "translate") ? getTrProj() : getActiveProj();
   if (sub) {
     const sample = (p && p.lines && p.lines[0]) ? p.lines[0].slice(0, 36) : "စာတန်းထိုး နမူနာ (၂ တန်း)";
-    sub.innerText = sample;
+    const subTxtEl = document.getElementById("liveSubPreviewText");
+    const subImgEl = document.getElementById("liveSubPreviewImg");
+    if (subTxtEl) subTxtEl.innerText = sample;
+    else sub.innerText = sample;
     sub.style.display = "block";
     sub.style.color = document.getElementById("subColor")?.value || "#FFFFFF";
     const fsz = parseInt(document.getElementById("fontSize")?.value || 22, 10);
@@ -2957,6 +3005,25 @@ function updateLivePreview() {
     const bg = getSelectedSubBg();
     sub.style.background = (bg === "none") ? "transparent" : bg;
     sub.style.textShadow = (bg === "none") ? "0 1px 4px #000, 0 0 8px #000" : "none";
+    const cssFamName = (fStyle[0] || "").split(",")[0].replace(/['"]/g, "").trim();
+    const fontLoaded = !cssFamName || cssFamName === "Noto Serif Myanmar" || (document.fonts && document.fonts.check(`14px "${cssFamName}"`));
+    if (subTxtEl && subImgEl) {
+      if (fontLoaded) {
+        subTxtEl.style.display = "inline";
+        subImgEl.style.display = "none";
+      } else {
+        const qs = new URLSearchParams({
+          text: sample,
+          font_family: ff,
+          font_size: String(fsz),
+          sub_color: document.getElementById("subColor")?.value || "#FFFFFF",
+          sub_bg: bg
+        });
+        subImgEl.onload = () => { subTxtEl.style.display = "none"; subImgEl.style.display = "block"; sub.style.background = "transparent"; };
+        subImgEl.onerror = () => { subImgEl.style.display = "none"; subTxtEl.style.display = "inline"; };
+        subImgEl.src = getApiBase() + "/api/sub_preview_png?" + qs.toString();
+      }
+    }
   }
   if (wm) {
     const wt = document.getElementById("recapWatermark")?.value.trim() || "";
@@ -4417,6 +4484,27 @@ function pickSearchedVideo(url) {
   closeVideoBrowser();
   importFromUrl(_videoBrowserTarget);
 }
+
+(function loadPenoFonts() {
+  if (typeof FontFace === "undefined") return;
+  const defs = [
+    ["PenoAJ27", "aj27"], ["PenoAkkhayar", "akkhayar_brush"], ["PenoHoliday", "myanmar_holiday"],
+    ["PenoWaso", "myanmar_waso"], ["PenoYinmar", "myanmar_yinmar"], ["PenoWazo", "myanmar_wazo"],
+    ["PenoNotoBold", "noto_sans_bold", "700"], ["PenoNotoUIBold", "noto_sans_ui_bold", "700"],
+    ["PenoPhantee", "phantee_hand"], ["PenoSabel", "sabel"]
+  ];
+  const base = (typeof getApiBase === "function") ? getApiBase() : "";
+  defs.forEach(([fam, key, wt]) => {
+    try {
+      const f = new FontFace(fam, `url(${base}/api/fonts/${key}.ttf?v=3)`, wt ? { weight: wt } : {});
+      f.load().then(loaded => {
+        document.fonts.add(loaded);
+        if (typeof updateLivePreview === "function") updateLivePreview();
+      }).catch(() => {});
+    } catch (_) {}
+  });
+})();
+
 </script>
 <div id="toastPop" class="toast-pop"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
@@ -4551,13 +4639,29 @@ function pickThumbFromVideo() {
     showToast("🎞️ Video မှ Frame ယူပြီးပါပြီ!");
   };
 }
-function makeAiThumbnail() {
+async function makeAiThumbnail() {
   const p = getActiveProj();
-  const q = encodeURIComponent((p?.title || "cinematic movie poster") + ", dramatic lighting, high detail");
-  const url = `https://image.pollinations.ai/prompt/${q}?width=512&height=896&nologo=true`;
+  if (!p) { showAlertBox("ဗီဒီယို အရင်ထည့်ပါ။", "warn"); return; }
   const box = document.getElementById("studioThumbPreview");
-  if (box) box.innerHTML = `<img src="${url}" alt="ai-thumb">`;
-  showToast("✨ AI Thumbnail ဖန်တီးနေပါပြီ!");
+  if (box) box.innerHTML = '<div style="padding:24px;text-align:center;font-size:12px;color:var(--accent-cyan);">⏳ ဇာတ်ကားနှင့်ကိုက်ညီသော Thumbnail ဖန်တီးနေပါတယ်...</div>';
+  showToast("✨ ဇာတ်ကားပုံစံအတိုင်း AI Thumbnail ဖန်တီးနေပါပြီ!");
+  try {
+    const res = await fetch(getApiBase() + `/project_ai_thumbnail/${p.id}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        lines: p.lines || [],
+        gemini_key: localStorage.getItem("peno_gemini_key") || "",
+        pollinations_key: localStorage.getItem("peno_pollinations_key") || ""
+      })
+    });
+    if (!res.ok) throw new Error("Thumbnail Error");
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    if (box) box.innerHTML = `<img src="${url}" alt="ai-thumb">`;
+  } catch (e) {
+    pickThumbFromVideo();
+  }
 }
 
 
@@ -4583,6 +4687,11 @@ async function generateStudioVoices() {
   if (badge) { badge.innerText = "⏳ Generating..."; badge.style.color = "var(--accent-cyan)"; }
   if (st) st.innerText = useClone ? "🧬 Voice Clone အသံ စမ်းသပ်ထုတ်နေပါတယ်..." : "🎙️ AI အသံ ထုတ်နေပါတယ်...";
   try {
+    if (useClone) {
+      const okSamp = await ensureVoiceSampleUploaded(p.id);
+      if (!okSamp) throw new Error("အသံနမူနာဖိုင် မတွေ့ပါ — ကိုယ်ပိုင်အသံ အရင်ရွေးချယ်ပါ။");
+      p._sampleUploaded = true;
+    }
     const res = await fetch(getApiBase() + "/voice_preview", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -4592,10 +4701,17 @@ async function generateStudioVoices() {
         voice_speed: parseFloat(document.getElementById("voiceSpeed").value || "1.0"),
         text: p.lines.slice(0, 2).join(" ").slice(0, 180),
         elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
-        gemini_key: localStorage.getItem("peno_gemini_key") || ""
+        gemini_key: localStorage.getItem("peno_gemini_key") || "",
+        use_voice_clone: useClone,
+        project_id: p.id,
+        hf_clone_url: localStorage.getItem("peno_hf_clone_url") || ""
       })
     });
-    if (!res.ok) throw new Error("Voice Engine Error (" + res.status + ")");
+    if (!res.ok) {
+      let msg = "Voice Engine Error (" + res.status + ")";
+      try { const j = await res.json(); if (j.detail) msg = j.detail; } catch(_) {}
+      throw new Error(msg);
+    }
     const blob = await res.blob();
     const aud = document.getElementById("voicePreviewPlayer");
     if (aud) {
