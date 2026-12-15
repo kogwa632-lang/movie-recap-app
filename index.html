@@ -783,9 +783,9 @@
     <div class="box">
       <div class="box-title">၃။ Edit &amp; Export</div>
       <div class="chip-row">
-        <button type="button" class="chip" onclick="applyQuickPreset('tiktok')">🔥 TikTok Viral</button>
-        <button type="button" class="chip" onclick="applyQuickPreset('cinema')">🎬 Cinema Recap</button>
-        <button type="button" class="chip" onclick="applyQuickPreset('maxcopy')">🛡️ Max Anti-Copy</button>
+        <button type="button" class="chip active" onclick="runAutoRecap()">⚡ Auto Recap</button>
+        <button type="button" class="chip" onclick="applyQuickPreset('tiktok')">🔥 TikTok</button>
+        <button type="button" class="chip" onclick="applyQuickPreset('cinema')">🎬 Cinema</button>
       </div>
       
       <button class="btn btn-sec" type="button" onclick="openEditorForActive()" style="margin-top:0;">✂️ Pro Editor</button>
@@ -867,6 +867,15 @@
         </div>
       </div>
 
+      <label>🔤 စာလုံးဖောင့် (Font Style)</label>
+      <select id="trFontFamily" onchange="document.getElementById('fontFamily').value=this.value;updateLivePreview();syncAllPickerTriggers();saveAppState()">
+        <option value="noto_serif_bold" selected>1. ✨ မြန်မာ Serif (နံပါတ် ၃ အလှ)</option>
+        <option value="tharlon">2. 🖋️ သာလွန် (Tharlon Classic)</option>
+        <option value="padauk_italic">3. ✍️ စာလုံးစောင်း (Italic Style)</option>
+        <option value="noto_sans_bold">4. 💥 ခေါင်းစဉ်ထူ (Heavy Wide)</option>
+        <option value="padauk_book_bold">5. 📖 စာအုပ်ဖောင့် (Book Bold)</option>
+      </select>
+
       <label>📝 ကိုယ်ပိုင်စာတန်း (Optional)</label>
       <textarea id="trManualText" oninput="saveAppState()" placeholder="တစ်ကြောင်းချင်း ရေးထည့်ပါ"></textarea>
       <button class="btn btn-sec" type="button" onclick="applyManualSubtitles()">✍️ စာတန်းထိုးထည့်မည်</button>
@@ -891,7 +900,7 @@
         <div class="box-title" style="margin:0;">📂 လုပ်ပြီးသား မှတ်တမ်း (History)</div>
         <span id="historyCountBadge" class="badge">0</span>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">Export ထုတ်ပြီးသား ဗီဒီယိုများအားလုံးကို ဤနေရာတွင် သိမ်းဆည်းထားပါသည်။ ဒေါင်းလုဒ်ဆွဲပြီးပါက <span style="color:#22c55e;font-weight:700;">✓</span> မှန်ချက် ပေါ်လာပါမည်။</div>
+
       <div id="historyList" style="display:flex;flex-direction:column;gap:9px;"></div>
     </div>
   </div>
@@ -1243,37 +1252,27 @@
     </div>
 
     <div id="vPane-upload" style="display:none;flex-direction:column;gap:8px;padding:6px 0;overflow-y:auto;">
-      <div style="font-size:11px;color:var(--muted);line-height:1.45;">
-        • <b>🧬 AI Voice Clone</b>: သင့်အသံနမူနာဖြင့် AI က စာသားအသစ်များ ဖတ်ပေးမည် (ElevenLabs Key လိုအပ်သည်)။<br>
-        • <b>🎤 Direct Audio Dub</b>: သင့်အသံဖိုင်ကို Video နှင့် တိုက်ရိုက်တွဲပေးမည်။
-      </div>
       <div class="seg-group" style="width:100%;justify-content:center;">
-        <button type="button" class="seg-opt" id="vModeDirect" style="flex:1;" onclick="setCustomVoiceUseMode('direct')">🎤 Direct Audio Dub</button>
+        <button type="button" class="seg-opt" id="vModeDirect" style="flex:1;" onclick="setCustomVoiceUseMode('direct')">🎤 Direct Dub</button>
         <button type="button" class="seg-opt active" id="vModeClone" style="flex:1;" onclick="setCustomVoiceUseMode('clone')">🧬 AI Voice Clone</button>
       </div>
-      <input type="password" id="voiceCloneElevenKey" placeholder="🔑 ElevenLabs API Key (sk_... ကို Paste ချပါ)" oninput="localStorage.setItem('peno_eleven_key',this.value.trim());if(document.getElementById('elevenKey'))document.getElementById('elevenKey').value=this.value.trim();">
-      <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:10.5px;color:var(--muted);line-height:1.5;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <b style="color:var(--accent-cyan);">📖 ElevenLabs Key ယူနည်း &amp; ထည့်နည်း</b>
-          <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener" style="color:#fff;background:var(--accent);padding:2px 8px;border-radius:99px;text-decoration:none;font-size:10px;font-weight:700;">🌐 Key ယူရန်</a>
-        </div>
-        ၁။ <b>elevenlabs.io</b> မှာ Google Account နဲ့ Free Sign Up ဝင်ပါ။<br>
-        ၂။ ဘယ်အောက်ထောင့် Profile ➔ <b>API Keys</b> ➔ <b>Create API Key</b> နှိပ်ပြီး Copy ယူပါ။<br>
-        ၃။ ရလာတဲ့ Key (<code>sk_...</code>) ကို အပေါ်အကွက်ထဲ Paste ချလိုက်ရင် အလိုအလျောက် သိမ်းပေးပါမယ်။<br>
-        <span style="color:#facc15;">⚠️ မှတ်ချက်:</span> Voice Clone (ကိုယ်ပိုင်အသံတု) အတွက် ElevenLabs <b>Starter ($5)</b> plan ရှိမှ API Clone ခွင့်ပြုပါတယ်။
+      <input type="text" id="hfCloneUrlInput" placeholder="🆓 Free HuggingFace Clone URL (https://...-peno.hf.space)" oninput="localStorage.setItem('peno_hf_clone_url',this.value.trim());">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="password" id="voiceCloneElevenKey" placeholder="🔑 ElevenLabs Key (Optional)" style="flex:1;" oninput="localStorage.setItem('peno_eleven_key',this.value.trim());if(document.getElementById('elevenKey'))document.getElementById('elevenKey').value=this.value.trim();">
+        <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener" class="btn btn-sec" style="width:auto;margin:0;padding:8px 10px;text-decoration:none;font-size:10.5px;white-space:nowrap;">🌐 Key</a>
       </div>
-      <button type="button" class="btn" style="margin-top:2px;" onclick="document.getElementById('customAudioFile').click()">📁 ဖုန်းထဲမှ အသံဖိုင် ရွေးမည်</button>
+      <button type="button" class="btn" style="margin-top:0;" onclick="document.getElementById('customAudioFile').click()">📁 အသံဖိုင် ရွေးမည်</button>
       <div id="vModalCustomList" class="picker-list" style="gap:6px;"></div>
     </div>
 
-    <div id="vPane-record" style="display:none;flex-direction:column;gap:10px;padding:10px 0;text-align:center;">
-      <div style="font-size:12px;color:var(--muted);">Mic ဖြင့် အသံသွင်းပြီး တိုက်ရိုက်သုံး (သို့) Voice Clone အဖြစ် သိမ်းဆည်းနိုင်ပါတယ်။</div>
-      <input type="text" id="vRecNameInput" placeholder="အသံနာမည် (ဥပမာ - ကျွန်ုပ်၏ အသံ)">
+    <div id="vPane-record" style="display:none;flex-direction:column;gap:8px;padding:8px 0;text-align:center;">
+      <input type="text" id="vRecNameInput" placeholder="အသံနာမည်">
       <div class="seg-group" style="width:100%;justify-content:center;">
-        <button type="button" class="seg-opt active" id="vRecModeDirect" style="flex:1;" onclick="setCustomVoiceUseMode('direct')">🎤 တိုက်ရိုက်သုံး</button>
-        <button type="button" class="seg-opt" id="vRecModeClone" style="flex:1;" onclick="setCustomVoiceUseMode('clone')">🧬 Voice Clone</button>
+        <button type="button" class="seg-opt" id="vRecModeDirect" style="flex:1;" onclick="setCustomVoiceUseMode('direct')">🎤 Direct Dub</button>
+        <button type="button" class="seg-opt active" id="vRecModeClone" style="flex:1;" onclick="setCustomVoiceUseMode('clone')">🧬 Voice Clone</button>
       </div>
       <button type="button" class="btn" id="vRecBtn" onclick="toggleSheetMicRecord()" style="padding:13px;font-size:13px;border-radius:99px;">🔴 အသံစတင်သွင်းမည်</button>
+      <input type="file" id="nativeMicCaptureInput" accept="audio/*" capture="microphone" style="display:none;" onchange="handleNativeMicFile(this.files[0])">
       <div id="vRecStatus" style="font-size:11.5px;color:var(--accent-cyan);"></div>
     </div>
   </div>
@@ -1443,11 +1442,12 @@
           </div>
         </div>
         <label style="margin-bottom:6px;">Font</label>
-        <div class="font-card-grid">
-          <button type="button" class="font-card active" data-ff="padauk_bold" onclick="pickCapFont('padauk_bold', this)" style="font-family:'Padauk',sans-serif;font-weight:700;">ဒရုန်းကို</button>
-          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:700;">ဒရုန်းကို</button>
-          <button type="button" class="font-card" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">ဒရုန်းကို</button>
-          <button type="button" class="font-card" data-ff="tharlon" onclick="pickCapFont('tharlon', this)" style="font-family:'Tharlon',sans-serif;">ဒရုန်းကို</button>
+        <div class="font-card-grid" style="grid-template-columns:repeat(5,1fr);">
+          <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">Serif</button>
+          <button type="button" class="font-card" data-ff="tharlon" onclick="pickCapFont('tharlon', this)" style="font-family:'Tharlon',sans-serif;">Tharlon</button>
+          <button type="button" class="font-card" data-ff="padauk_italic" onclick="pickCapFont('padauk_italic', this)" style="font-family:'Padauk',sans-serif;font-weight:700;font-style:italic;">Italic</button>
+          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:700;letter-spacing:1.2px;">Heavy</button>
+          <button type="button" class="font-card" data-ff="padauk_book_bold" onclick="pickCapFont('padauk_book_bold', this)" style="font-family:'Padauk',sans-serif;font-weight:700;">Book</button>
         </div>
         <div class="cap-row">
           <span class="cap-lbl">Size</span>
@@ -1488,9 +1488,9 @@
         </div>
         <div style="display:none;">
           <select id="fontFamily" onchange="updateLivePreview();saveAppState()">
-            <option value="padauk_bold" selected>1. Padauk Bold</option>
+            <option value="padauk_bold">6. Padauk Bold</option>
             <option value="noto_sans_bold">2. Noto Sans Bold</option>
-            <option value="noto_serif_bold">3. Noto Serif Bold</option>
+            <option value="noto_serif_bold" selected>1. ✨ Noto Serif (နံပါတ် ၃)</option>
             <option value="tharlon">4. Tharlon</option>
             <option value="padauk_book_bold">5. Padauk Book Bold</option>
             <option value="noto_sans">6. Noto Sans</option>
@@ -1604,6 +1604,11 @@
       <button type="button" class="del-btn" onclick="document.getElementById('actionChoiceModal').classList.remove('open')">✕</button>
     </div>
     <div id="choiceVidTitle" style="font-size:11px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+    <div class="choice-card" style="border-color:var(--accent);background:var(--accent-soft);" onclick="chooseVideoAction('auto_recap')">
+      <div class="choice-ico">⚡</div>
+      <div style="flex:1;"><div style="font-size:13px;font-weight:800;color:var(--accent-cyan);">Auto Recap (1-Click)</div><div style="font-size:11px;color:var(--muted);">စာတန်း/Logo ဖျောက် + Anti-Copy + Export</div></div>
+      <div style="color:var(--accent-cyan);">›</div>
+    </div>
     <div class="choice-card" onclick="chooseVideoAction('recap')">
       <div class="choice-ico">🗣️</div>
       <div style="flex:1;"><div style="font-size:13px;font-weight:800;">Recap</div><div style="font-size:11px;color:var(--muted);">စာသား၊ AI အသံ နှင့် Video Editor</div></div>
@@ -1845,6 +1850,8 @@ function openVoiceLibrarySheet(selectId, btnId) {
   _voiceSheetTarget = { selectId, btnId };
   const ek = document.getElementById("voiceCloneElevenKey");
   if (ek) ek.value = localStorage.getItem("peno_eleven_key") || "";
+  const hfu = document.getElementById("hfCloneUrlInput");
+  if (hfu) hfu.value = localStorage.getItem("peno_hf_clone_url") || "";
   const isClone = document.getElementById("useVoiceClone")?.checked !== false && !document.getElementById("useCustomAudio")?.checked;
   if (isClone) setCustomVoiceUseMode("clone");
   document.getElementById("voiceSearchInput").value = "";
@@ -2019,7 +2026,24 @@ async function playReadyVoiceByKey(vkey) {
   _loadingVoiceKey = pKey;
   renderVoiceLibrary();
   try {
-    const res = await fetch(getApiBase() + "/voice_preview", {
+    let res;
+    try {
+      res = await fetch(getApiBase() + "/voice_preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          voice: document.getElementById("recapVoice").value,
+          voice_pitch: parseFloat(document.getElementById("voicePitch").value),
+          voice_speed: parseFloat(document.getElementById("voiceSpeed").value),
+          text: sampleText,
+          elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
+        hf_clone_url: localStorage.getItem("peno_hf_clone_url") || "",
+          gemini_key: localStorage.getItem("peno_gemini_key") || ""
+        })
+      });
+    } catch (_) {
+      await fetch(getApiBase() + "/").catch(() => {});
+      res = await fetch(getApiBase() + "/voice_preview", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -2030,6 +2054,7 @@ async function playReadyVoiceByKey(vkey) {
         elevenlabs_key: localStorage.getItem("peno_eleven_key") || ""
       })
     });
+    }
     if (!res.ok) throw new Error("Voice Preview Error");
     const blob = await res.blob();
     if (_loadingVoiceKey !== pKey) return;
@@ -2860,9 +2885,41 @@ function chooseVideoAction(mode) {
   selectProject(_pendingChoiceProjId);
   if (mode === "translate") {
     switchNav("translate");
+  } else if (mode === "auto_recap") {
+    switchNav("recap");
+    runAutoRecap();
   } else {
     switchNav("recap");
     openStudioSheet("voices");
+  }
+}
+
+async function runAutoRecap() {
+  const p = getActiveProj();
+  if (!p) { showAlertBox("ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
+  document.getElementById("recapAspect").value = "9:16";
+  document.getElementById("optMirror").checked = true;
+  document.getElementById("optAntiCopy").checked = true;
+  document.getElementById("optSmartCut").checked = true;
+  document.getElementById("videoZoom").value = "1.08";
+  document.getElementById("zoomVal").innerText = "1.08x";
+  document.getElementById("videoSpeed").value = "1.05";
+  document.getElementById("vidSpdVal").innerText = "1.05x";
+  document.getElementById("blurEraser").value = "auto_both";
+  onBlurEraserChange();
+  document.getElementById("fontFamily").value = "noto_serif_bold";
+  if (document.getElementById("trFontFamily")) document.getElementById("trFontFamily").value = "noto_serif_bold";
+  document.getElementById("subColor").value = "#FACC15";
+  updateCanvasAspect();
+  updateLivePreview();
+  syncAllPickerTriggers();
+  saveAppState();
+  showToast("⚡ Auto Recap စတင်နေပါပြီ...");
+  if (!p.lines || !p.lines.length) {
+    await analyzeProject();
+  }
+  if (p.lines && p.lines.length) {
+    await exportProject();
   }
 }
 
@@ -4535,12 +4592,29 @@ function pickHubVoice(val) {
 
 
 let _sheetRec = null, _sheetChunks = [];
+async function handleNativeMicFile(file) {
+  if (!file) return;
+  const st = document.getElementById("vRecStatus");
+  const customName = (document.getElementById("vRecNameInput")?.value || "").trim() || ("ကျွန်ုပ်၏ အသံ " + (getSavedVoicesMeta().length + 1));
+  const vid = "v_" + Date.now();
+  await idbPutVideo("voice_blob_" + vid, file);
+  const list = getSavedVoicesMeta();
+  list.unshift({ id: vid, name: customName });
+  setSavedVoicesMeta(list);
+  await selectCustomVoiceItem(vid);
+  if (st) st.innerText = "✅ သိမ်းဆည်းပြီးပါပြီ!";
+}
+
 async function toggleSheetMicRecord() {
   const btn = document.getElementById("vRecBtn");
   const st = document.getElementById("vRecStatus");
   if (_sheetRec && _sheetRec.state === "recording") {
     _sheetRec.stop();
     btn.innerText = "🔴 အသံစတင်သွင်းမည်";
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    document.getElementById("nativeMicCaptureInput").click();
     return;
   }
   try {
@@ -4551,20 +4625,13 @@ async function toggleSheetMicRecord() {
     _sheetRec.onstop = async () => {
       stream.getTracks().forEach(t => t.stop());
       const blob = new Blob(_sheetChunks, { type: "audio/webm" });
-      const customName = (document.getElementById("vRecNameInput")?.value || "").trim() || ("ကျွန်ုပ်၏ အသံ " + (getSavedVoicesMeta().length + 1));
-      const vid = "v_" + Date.now();
-      await idbPutVideo("voice_blob_" + vid, blob);
-      const list = getSavedVoicesMeta();
-      list.unshift({ id: vid, name: customName });
-      setSavedVoicesMeta(list);
-      await selectCustomVoiceItem(vid);
-      st.innerText = "✅ သိမ်းဆည်းပြီးပါပြီ!";
+      await handleNativeMicFile(blob);
     };
     _sheetRec.start();
     btn.innerText = "⏹️ အသံသွင်းတာ ရပ်မည်";
-    st.innerText = "🎙️ အသံသွင်းနေပါတယ်... ပြီးရင် ရပ်မည် နှိပ်ပါ";
+    st.innerText = "🎙️ အသံသွင်းနေပါတယ်...";
   } catch (e) {
-    st.innerText = "❌ Mic ခွင့်ပြုချက် မရပါ: " + e.message;
+    document.getElementById("nativeMicCaptureInput").click();
   }
 }
 
