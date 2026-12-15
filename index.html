@@ -8,6 +8,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Serif+Myanmar:wght@400;700&family=Padauk:wght@400;700&family=Tharlon&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: 'PenoAJ27'; src: url('/api/fonts/aj27.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoAkkhayar'; src: url('/api/fonts/akkhayar_brush.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoHoliday'; src: url('/api/fonts/myanmar_holiday.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoWaso'; src: url('/api/fonts/myanmar_waso.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoYinmar'; src: url('/api/fonts/myanmar_yinmar.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoWazo'; src: url('/api/fonts/myanmar_wazo.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoNotoBold'; src: url('/api/fonts/noto_sans_bold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoNotoUIBold'; src: url('/api/fonts/noto_sans_ui_bold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoPhantee'; src: url('/api/fonts/phantee_hand.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'PenoSabel'; src: url('/api/fonts/sabel.ttf') format('truetype'); font-display: swap; }
   :root {
     --bg: #070b14;
     --bg-glass: rgba(7, 11, 20, 0.90);
@@ -697,54 +707,12 @@
       </div>
 
       <label>🎙️ အသံ (Voice)</label>
-      <select id="recapVoice" style="display:none;" onchange="saveAppState()">
-        <option value="peno_girl" selected>🌸 Peno Girl (လူငယ် ကြည်လင်စွဲဆောင်မှုရှိ Recap)</option>
-        <option value="peno_boy">🔥 Peno Boy (လူငယ် ယောကျ်ားပီသ Movie Recap)</option>
-        <option value="nilar_normal">👩 နီလာ · Edge Free (မ)</option>
-        <option value="thiha_normal">👨 သီဟ · Edge Free (ကျား)</option>
-        <option value="gem_zawzaw">🎙️ ဇော်ဇော် · Gemini Free (ကျား)</option>
-        <option value="gem_kyawkyaw">🎬 ကျော်ကျော် · Gemini Free (ကျား)</option>
-        <option value="gem_aungaung">⚡ အောင်အောင် · Gemini Free (ကျား)</option>
-        <option value="gem_thura">🦁 သူရ · Gemini Free (ကျား)</option>
-        <option value="gem_minmin">🌙 မင်းမင်း · Gemini Free (ကျား)</option>
-        <option value="gem_yeye">🔥 ရဲရဲ · Gemini Free (ကျား)</option>
-        <option value="gem_khinkhin">🌸 ခင်ခင် · Gemini Free (မ)</option>
-        <option value="gem_hninhnin">✨ နှင်းနှင်း · Gemini Free (မ)</option>
-        <option value="gem_susu">💫 ဆုဆု · Gemini Free (မ)</option>
-        <option value="gem_thida">🌙 သီတာ · Gemini Free (မ)</option>
-        <option value="en_female">🇬🇧 English Female (Ava)</option>
-        <option value="en_male">🇬🇧 English Male (Andrew)</option>
-        <option value="th_female">🇹🇭 Thai Female</option>
-        <option value="th_male">🇹🇭 Thai Male</option>
-        <option value="zh_female">🇨🇳 Chinese Female</option>
-        <option value="zh_male">🇨🇳 Chinese Male</option>
-        <option value="ja_female">🇯🇵 Japanese Female</option>
-        <option value="ja_male">🇯🇵 Japanese Male</option>
-        <option value="ko_female">🇰🇷 Korean Female</option>
-        <option value="ko_male">🇰🇷 Korean Male</option>
-        <option value="ms-MY-YasminNeural">🇲🇾 Malay Female</option>
-        <option value="ms-MY-OsmanNeural">🇲🇾 Malay Male</option>
-        <option value="id-ID-GadisNeural">🇮🇩 Indonesian Female</option>
-        <option value="id-ID-ArdiNeural">🇮🇩 Indonesian Male</option>
-        <option value="vi-VN-HoaiMyNeural">🇻🇳 Vietnamese Female</option>
-        <option value="vi-VN-NamMinhNeural">🇻🇳 Vietnamese Male</option>
-        <option value="hi-IN-SwaraNeural">🇮🇳 Hindi Female</option>
-        <option value="hi-IN-MadhurNeural">🇮🇳 Hindi Male</option>
-        <option value="km-KH-SreymomNeural">🇰🇭 Khmer Female</option>
-        <option value="lo-LA-KeomanyNeural">🇱🇦 Lao Female</option>
-        <option value="fil-PH-BlessicaNeural">🇵🇭 Filipino Female</option>
-        <option value="ta-IN-PallaviNeural">🇮🇳 Tamil Female</option>
-        <option value="es-ES-ElviraNeural">🇪🇸 Spanish Female</option>
-        <option value="fr-FR-DeniseNeural">🇫🇷 French Female</option>
-        <option value="de-DE-KatjaNeural">🇩🇪 German Female</option>
-        <option value="pt-BR-FranciscaNeural">🇧🇷 Portuguese Female</option>
-        <option value="ru-RU-SvetlanaNeural">🇷🇺 Russian Female</option>
-        <option value="ar-SA-ZariyahNeural">🇸🇦 Arabic Female</option>
-        <option value="it-IT-ElsaNeural">🇮🇹 Italian Female</option>
-        <option value="tr-TR-EmelNeural">🇹🇷 Turkish Female</option>
+            <select id="recapVoice" style="display:none;" onchange="saveAppState()">
+        <option value="nilar_normal" selected>👩 နီလာ (မ)</option>
+        <option value="thiha_normal">👨 သီဟ (ကျား)</option>
       </select>
       <button type="button" class="picker-trigger" id="recapVoiceBtn" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn')">
-        <span class="lbl">🌸 Peno Girl (App / ကိုယ်ပိုင် / အသံသွင်း)</span><span>▾</span>
+        <span class="lbl">👩 နီလာ (မ)</span><span>▾</span>
       </button>
 
       <div class="row2">
@@ -783,9 +751,12 @@
     <div class="box">
       <div class="box-title">၃။ Edit &amp; Export</div>
       <div class="chip-row">
-        <button type="button" class="chip active" onclick="runAutoRecap()">⚡ Auto Recap</button>
-        <button type="button" class="chip" onclick="applyQuickPreset('tiktok')">🔥 TikTok</button>
-        <button type="button" class="chip" onclick="applyQuickPreset('cinema')">🎬 Cinema</button>
+        <button type="button" class="chip active" onclick="applyQuickPreset('auto_recap', this)">⚡ Auto Recap</button>
+        <button type="button" class="chip" onclick="applyQuickPreset('movie', this)">🎬 Movie Recap</button>
+        <button type="button" class="chip" onclick="applyQuickPreset('tiktok', this)">🔥 TikTok Viral</button>
+        <button type="button" class="chip" onclick="applyQuickPreset('shorts', this)">📺 YT Shorts</button>
+        <button type="button" class="chip" onclick="applyQuickPreset('fbreels', this)">🟦 FB Square</button>
+        <button type="button" class="chip" onclick="applyQuickPreset('maxcopy', this)">🛡️ Max Anti-Copy</button>
       </div>
       
       <button class="btn btn-sec" type="button" onclick="openEditorForActive()" style="margin-top:0;">✂️ Pro Editor</button>
@@ -869,11 +840,17 @@
 
       <label>🔤 စာလုံးဖောင့် (Font Style)</label>
       <select id="trFontFamily" onchange="document.getElementById('fontFamily').value=this.value;updateLivePreview();syncAllPickerTriggers();saveAppState()">
-        <option value="noto_serif_bold" selected>1. ✨ မြန်မာ Serif (နံပါတ် ၃ အလှ)</option>
-        <option value="tharlon">2. 🖋️ သာလွန် (Tharlon Classic)</option>
-        <option value="padauk_italic">3. ✍️ စာလုံးစောင်း (Italic Style)</option>
-        <option value="noto_sans_bold">4. 💥 ခေါင်းစဉ်ထူ (Heavy Wide)</option>
-        <option value="padauk_book_bold">5. 📖 စာအုပ်ဖောင့် (Book Bold)</option>
+        <option value="noto_serif_bold" selected>1. ✨ မြန်မာ Serif</option>
+        <option value="aj27">2. 🖋️ AJ 27</option>
+        <option value="akkhayar_brush">3. 🖌️ အက္ခရာ Brush</option>
+        <option value="myanmar_holiday">4. 🎉 Holiday</option>
+        <option value="myanmar_waso">5. 🌸 ဝါဆို (Waso)</option>
+        <option value="myanmar_yinmar">6. 🌿 ယင်းမာ (Yinmar)</option>
+        <option value="myanmar_wazo">7. 📱 ဝါဆို (Wazo)</option>
+        <option value="noto_sans_bold">8. 💥 Noto Bold</option>
+        <option value="noto_sans_ui_bold">9. 💎 Noto UI Bold</option>
+        <option value="phantee_hand">10. ✍️ ဖန်တီး (Hand Written)</option>
+        <option value="sabel">11. 🌼 စပယ် (Sabel)</option>
       </select>
 
       <label>📝 ကိုယ်ပိုင်စာတန်း (Optional)</label>
@@ -974,40 +951,12 @@
         </div>
       </div>
       <label>🎙️ အသံ (Voice)</label>
-      <select id="aiVoice" style="display:none;" onchange="saveAppState()">
-        <option value="peno_girl" selected>🌸 Peno Girl (လူငယ် ကြည်လင်စွဲဆောင်မှုရှိ)</option>
-        <option value="peno_boy">🔥 Peno Boy (လူငယ် ယောကျ်ားပီသ Recap)</option>
-        <option value="nilar_normal">👩 နီလာ (ရိုးရိုးအသံ)</option>
-        <option value="thiha_normal">🎙️ သီဟ (ရိုးရိုးအသံ)</option>
-        <option value="en_female">🇬🇧 English Female</option>
-        <option value="en_male">🇬🇧 English Male</option>
-        <option value="th_female">🇹🇭 Thai Female</option>
-        <option value="zh_female">🇨🇳 Chinese Female</option>
-        <option value="ja_female">🇯🇵 Japanese Female</option>
-        <option value="ko_female">🇰🇷 Korean Female</option>
-        <option value="ms-MY-YasminNeural">🇲🇾 Malay Female</option>
-        <option value="ms-MY-OsmanNeural">🇲🇾 Malay Male</option>
-        <option value="id-ID-GadisNeural">🇮🇩 Indonesian Female</option>
-        <option value="id-ID-ArdiNeural">🇮🇩 Indonesian Male</option>
-        <option value="vi-VN-HoaiMyNeural">🇻🇳 Vietnamese Female</option>
-        <option value="vi-VN-NamMinhNeural">🇻🇳 Vietnamese Male</option>
-        <option value="hi-IN-SwaraNeural">🇮🇳 Hindi Female</option>
-        <option value="hi-IN-MadhurNeural">🇮🇳 Hindi Male</option>
-        <option value="km-KH-SreymomNeural">🇰🇭 Khmer Female</option>
-        <option value="lo-LA-KeomanyNeural">🇱🇦 Lao Female</option>
-        <option value="fil-PH-BlessicaNeural">🇵🇭 Filipino Female</option>
-        <option value="ta-IN-PallaviNeural">🇮🇳 Tamil Female</option>
-        <option value="es-ES-ElviraNeural">🇪🇸 Spanish Female</option>
-        <option value="fr-FR-DeniseNeural">🇫🇷 French Female</option>
-        <option value="de-DE-KatjaNeural">🇩🇪 German Female</option>
-        <option value="pt-BR-FranciscaNeural">🇧🇷 Portuguese Female</option>
-        <option value="ru-RU-SvetlanaNeural">🇷🇺 Russian Female</option>
-        <option value="ar-SA-ZariyahNeural">🇸🇦 Arabic Female</option>
-        <option value="it-IT-ElsaNeural">🇮🇹 Italian Female</option>
-        <option value="tr-TR-EmelNeural">🇹🇷 Turkish Female</option>
+            <select id="aiVoice" style="display:none;" onchange="saveAppState()">
+        <option value="nilar_normal" selected>👩 နီလာ (မ)</option>
+        <option value="thiha_normal">👨 သီဟ (ကျား)</option>
       </select>
       <button type="button" class="picker-trigger" id="aiVoiceBtn" onclick="openVoiceLibrarySheet('aiVoice','aiVoiceBtn')">
-        <span class="lbl">🌸 Peno Girl (လူငယ် Recap)</span><span>▾</span>
+        <span class="lbl">👩 နီလာ (မ)</span><span>▾</span>
       </button>
 
       <label>Size (TT / YT / FB)</label>
@@ -1247,7 +1196,7 @@
     </div>
 
     <div id="vPane-app" style="display:flex;flex-direction:column;flex:1;min-height:0;">
-      <input type="text" id="voiceSearchInput" placeholder="🔍 အသံ / နိုင်ငံခြားအသံ ရှာရန်..." oninput="renderVoiceLibrary()">
+      <input type="text" id="voiceSearchInput" placeholder="🔍 အသံ ရှာရန်..." oninput="renderVoiceLibrary()">
       <div id="voiceLibraryList" class="picker-list" style="gap:7px;"></div>
     </div>
 
@@ -1391,7 +1340,7 @@
           <option value="none">🚫 မဖျောက်ပါ</option>
           <option value="auto_sub">🤖 Auto (အောက်ခြေ စာတန်းဟောင်း ဖျောက်)</option>
           <option value="auto_logo_tr">🤖 Auto (ညာအပေါ် Logo ဖျောက်)</option>
-          <option value="auto_both">🤖 Auto (စာတန်း + Logo ၂ ခုလုံး ဖျောက်)</option>
+          <option value="auto_both" selected>🤖 Auto (စာတန်း + Logo ၂ ခုလုံး ဖျောက်)</option>
           <option value="manual">✋ Manual (လက်နဲ့ဆွဲပြီး စိတ်ကြိုက်ဖျောက်)</option>
         </select>
         <div id="manualBlurControls" style="display:none;margin-top:8px;">
@@ -1442,12 +1391,18 @@
           </div>
         </div>
         <label style="margin-bottom:6px;">Font</label>
-        <div class="font-card-grid" style="grid-template-columns:repeat(5,1fr);">
+        <div class="font-card-grid" style="grid-template-columns:repeat(4,1fr);">
           <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">Serif</button>
-          <button type="button" class="font-card" data-ff="tharlon" onclick="pickCapFont('tharlon', this)" style="font-family:'Tharlon',sans-serif;">Tharlon</button>
-          <button type="button" class="font-card" data-ff="padauk_italic" onclick="pickCapFont('padauk_italic', this)" style="font-family:'Padauk',sans-serif;font-weight:700;font-style:italic;">Italic</button>
-          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:700;letter-spacing:1.2px;">Heavy</button>
-          <button type="button" class="font-card" data-ff="padauk_book_bold" onclick="pickCapFont('padauk_book_bold', this)" style="font-family:'Padauk',sans-serif;font-weight:700;">Book</button>
+          <button type="button" class="font-card" data-ff="aj27" onclick="pickCapFont('aj27', this)" style="font-family:'PenoAJ27',sans-serif;">AJ 27</button>
+          <button type="button" class="font-card" data-ff="akkhayar_brush" onclick="pickCapFont('akkhayar_brush', this)" style="font-family:'PenoAkkhayar',sans-serif;">အက္ခရာ</button>
+          <button type="button" class="font-card" data-ff="myanmar_holiday" onclick="pickCapFont('myanmar_holiday', this)" style="font-family:'PenoHoliday',sans-serif;">Holiday</button>
+          <button type="button" class="font-card" data-ff="myanmar_waso" onclick="pickCapFont('myanmar_waso', this)" style="font-family:'PenoWaso',sans-serif;">Waso</button>
+          <button type="button" class="font-card" data-ff="myanmar_yinmar" onclick="pickCapFont('myanmar_yinmar', this)" style="font-family:'PenoYinmar',sans-serif;">ယင်းမာ</button>
+          <button type="button" class="font-card" data-ff="myanmar_wazo" onclick="pickCapFont('myanmar_wazo', this)" style="font-family:'PenoWazo',sans-serif;">Wazo</button>
+          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'PenoNotoBold',sans-serif;font-weight:700;">Noto Bold</button>
+          <button type="button" class="font-card" data-ff="noto_sans_ui_bold" onclick="pickCapFont('noto_sans_ui_bold', this)" style="font-family:'PenoNotoUIBold',sans-serif;font-weight:700;">UI Bold</button>
+          <button type="button" class="font-card" data-ff="phantee_hand" onclick="pickCapFont('phantee_hand', this)" style="font-family:'PenoPhantee',sans-serif;">ဖန်တီး</button>
+          <button type="button" class="font-card" data-ff="sabel" onclick="pickCapFont('sabel', this)" style="font-family:'PenoSabel',sans-serif;">စပယ်</button>
         </div>
         <div class="cap-row">
           <span class="cap-lbl">Size</span>
@@ -1488,16 +1443,17 @@
         </div>
         <div style="display:none;">
           <select id="fontFamily" onchange="updateLivePreview();saveAppState()">
-            <option value="padauk_bold">6. Padauk Bold</option>
-            <option value="noto_sans_bold">2. Noto Sans Bold</option>
-            <option value="noto_serif_bold" selected>1. ✨ Noto Serif (နံပါတ် ၃)</option>
-            <option value="tharlon">4. Tharlon</option>
-            <option value="padauk_book_bold">5. Padauk Book Bold</option>
-            <option value="noto_sans">6. Noto Sans</option>
-            <option value="noto_serif">7. Noto Serif</option>
-            <option value="padauk">8. Padauk</option>
-            <option value="padauk_book">9. Padauk Book</option>
-            <option value="padauk_italic">10. Padauk Italic</option>
+            <option value="noto_serif_bold" selected>1. ✨ မြန်မာ Serif</option>
+            <option value="aj27">2. 🖋️ AJ 27</option>
+            <option value="akkhayar_brush">3. 🖌️ အက္ခရာ Brush</option>
+            <option value="myanmar_holiday">4. 🎉 Holiday</option>
+            <option value="myanmar_waso">5. 🌸 ဝါဆို (Waso)</option>
+            <option value="myanmar_yinmar">6. 🌿 ယင်းမာ (Yinmar)</option>
+            <option value="myanmar_wazo">7. 📱 ဝါဆို (Wazo)</option>
+            <option value="noto_sans_bold">8. 💥 Noto Bold</option>
+            <option value="noto_sans_ui_bold">9. 💎 Noto UI Bold</option>
+            <option value="phantee_hand">10. ✍️ ဖန်တီး (Hand Written)</option>
+            <option value="sabel">11. 🌼 စပယ် (Sabel)</option>
           </select>
           <select id="subColor" onchange="updateLivePreview();saveAppState()">
             <option value="#FFFFFF" selected>White</option>
@@ -1810,10 +1766,27 @@ function restoreAppState() {
   } catch (_) {}
   const rvSel = document.getElementById("recapVoice");
   if (rvSel && rvSel.selectedIndex < 0) {
-    rvSel.value = "peno_girl";
+    rvSel.value = "nilar_normal";
+  }
+  const avSel = document.getElementById("aiVoice");
+  if (avSel && avSel.selectedIndex < 0) {
+    avSel.value = "nilar_normal";
+  }
+  const ffSel = document.getElementById("fontFamily");
+  if (ffSel && ffSel.selectedIndex < 0) {
+    ffSel.value = "noto_serif_bold";
+  }
+  const trFfSel = document.getElementById("trFontFamily");
+  if (trFfSel && trFfSel.selectedIndex < 0) {
+    trFfSel.value = "noto_serif_bold";
   }
   syncTriggerLabel("recapLang", "recapLangBtn");
   syncTriggerLabel("recapVoice", "recapVoiceBtn");
+  const _sName = localStorage.getItem("peno_saved_voice_name");
+  if (_sName && (document.getElementById("useVoiceClone")?.checked || document.getElementById("useCustomAudio")?.checked)) {
+    const _rb = document.getElementById("recapVoiceBtn");
+    if (_rb) _rb.querySelector(".lbl").innerText = (document.getElementById("useVoiceClone")?.checked ? "🧬 Clone: " : "🎙️ ") + _sName;
+  }
   syncTriggerLabel("trTargetLang", "trTargetLangBtn");
   syncTriggerLabel("aiLang", "aiLangBtn");
   syncTriggerLabel("aiVoice", "aiVoiceBtn");
@@ -1879,7 +1852,7 @@ function renderVoiceLibrary() {
   if (customList.length) {
     htmlOut += `<div class="voice-sec-hdr">Your voices (${customList.length})</div>`;
     htmlOut += customList.map((v, i) => {
-      const active = useCustom && _activeCustomVoiceId === v.id;
+      const active = (useCustom || useClone) && _activeCustomVoiceId === v.id;
       const pKey = "custom:" + v.id;
       const isPlaying = _playingVoiceKey === pKey;
       const isLoading = _loadingVoiceKey === pKey;
@@ -1898,7 +1871,7 @@ function renderVoiceLibrary() {
 
   htmlOut += `<div class="voice-sec-hdr">Ready-made</div>`;
   htmlOut += readyList.map((o, i) => {
-    const active = !useCustom && sel.value === o.value;
+    const active = !useCustom && !useClone && sel.value === o.value;
     const pKey = "ready:" + o.value;
     const isPlaying = _playingVoiceKey === pKey;
     const isLoading = _loadingVoiceKey === pKey;
@@ -1922,23 +1895,26 @@ async function selectCustomVoiceItem(vid) {
   if (!item) return;
   _activeCustomVoiceId = vid;
   localStorage.setItem("peno_active_custom_voice_id", vid);
-  const blob = await idbGetVideo("voice_blob_" + vid);
-  if (blob) {
-    await idbPutVideo(SAVED_VOICE_KEY, blob);
-    localStorage.setItem("peno_saved_voice_name", item.name);
-  }
+  localStorage.setItem("peno_saved_voice_name", item.name);
   const isClone = !!document.getElementById("vModeClone")?.classList.contains("active") || !!document.getElementById("useVoiceClone")?.checked;
   if (document.getElementById("useVoiceClone")) document.getElementById("useVoiceClone").checked = isClone;
   document.getElementById("useCustomAudio").checked = !isClone;
   document.getElementById("alwaysMyVoice").checked = !isClone;
-  const btn = document.getElementById(_voiceSheetTarget.btnId);
-  if (btn) btn.querySelector(".lbl").innerText = (isClone ? "🧬 Clone: " : "🎙️ ") + item.name;
+  const lblText = (isClone ? "🧬 Clone: " : "🎙️ ") + item.name;
+  const btn = document.getElementById(_voiceSheetTarget.btnId || "recapVoiceBtn");
+  if (btn) btn.querySelector(".lbl").innerText = lblText;
+  const stLbl = document.getElementById("studioVoiceLbl");
+  if (stLbl) stLbl.innerText = lblText;
   const p = getActiveProj();
   if (p) { p._audioUploaded = false; p._sampleUploaded = false; }
-  renderSavedVoiceBar();
-  saveAppState();
   closeVoiceSheet();
-  showToast("🎙️ ကိုယ်ပိုင်အသံ ရွေးပြီး: " + item.name);
+  showToast(lblText);
+  saveAppState();
+  const blob = await idbGetVideo("voice_blob_" + vid);
+  if (blob) {
+    await idbPutVideo(SAVED_VOICE_KEY, blob);
+  }
+  renderSavedVoiceBar();
 }
 
 function selectReadyVoiceItem(val) {
@@ -2206,45 +2182,72 @@ function fillAiPrompt(txt) {
   document.getElementById("status").innerText = "✨ ဇာတ်လမ်းနမူနာ ထည့်ပြီးပါပြီ — ဖန်တီးမည် နှိပ်နိုင်ပါပြီ!";
 }
 
-function applyQuickPreset(type) {
+function applyQuickPreset(type, btn) {
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+  }
   const st = document.getElementById("status");
-  if (type === "tiktok") {
+  document.getElementById("blurEraser").value = "auto_both";
+  onBlurEraserChange();
+  document.getElementById("optAntiCopy").checked = true;
+  document.getElementById("optSmartCut").checked = true;
+  document.getElementById("fontFamily").value = "noto_serif_bold";
+
+  if (type === "auto_recap") {
     document.getElementById("recapAspect").value = "9:16";
     document.getElementById("optMirror").checked = true;
-    document.getElementById("optAntiCopy").checked = true;
-    document.getElementById("optSmartCut").checked = true;
-    document.getElementById("recapVoice").value = "nilar_fast";
-    document.getElementById("subColor").value = "#FACC15";
-    document.getElementById("videoZoom").value = "1.05";
-    document.getElementById("zoomVal").innerText = "1.05x";
-    st.innerText = "🔥 TikTok Viral Preset သတ်မှတ်ပြီးပါပြီ!";
-    showToast("🔥 TikTok Viral Preset သတ်မှတ်ပြီး!");
-  } else if (type === "cinema") {
-    document.getElementById("recapAspect").value = "16:9";
-    document.getElementById("optMirror").checked = false;
-    document.getElementById("optAntiCopy").checked = true;
-    document.getElementById("recapVoice").value = "thiha_soft";
-    document.getElementById("subColor").value = "#FFFFFF";
-    document.getElementById("videoZoom").value = "1.0";
-    document.getElementById("zoomVal").innerText = "1.0x";
-    st.innerText = "🎬 Cinema Recap Preset သတ်မှတ်ပြီးပါပြီ!";
-    showToast("🎬 Cinema Recap Preset သတ်မှတ်ပြီး!");
-  } else if (type === "maxcopy") {
-    document.getElementById("optMirror").checked = true;
-    document.getElementById("optAntiCopy").checked = true;
-    document.getElementById("optSmartCut").checked = true;
-    document.getElementById("videoZoom").value = "1.10";
-    document.getElementById("zoomVal").innerText = "1.1x";
+    document.getElementById("videoZoom").value = "1.08";
+    document.getElementById("zoomVal").innerText = "1.08x";
     document.getElementById("videoSpeed").value = "1.05";
     document.getElementById("vidSpdVal").innerText = "1.05x";
-    document.getElementById("blurEraser").value = "auto_sub";
-    onBlurEraserChange();
-    st.innerText = "🛡️ Max Anti-Copy Preset သတ်မှတ်ပြီးပါပြီ!";
+    document.getElementById("subColor").value = "#FACC15";
+    st.innerText = "⚡ Auto Recap (စာတန်း+Logo ဖျောက် + Anti-Copy) သတ်မှတ်ပြီး!";
+    showToast("⚡ Auto Recap သတ်မှတ်ပြီး — Export နှိပ်နိုင်ပါပြီ!");
+  } else if (type === "movie" || type === "cinema") {
+    document.getElementById("recapAspect").value = "16:9";
+    document.getElementById("optMirror").checked = true;
+    document.getElementById("videoZoom").value = "1.05";
+    document.getElementById("zoomVal").innerText = "1.05x";
+    document.getElementById("subColor").value = "#FFFFFF";
+    st.innerText = "🎬 Movie Recap (16:9 + စာတန်း/Logo ဖျောက်) သတ်မှတ်ပြီး!";
+    showToast("🎬 Movie Recap သတ်မှတ်ပြီး!");
+  } else if (type === "tiktok") {
+    document.getElementById("recapAspect").value = "9:16";
+    document.getElementById("optMirror").checked = true;
+    document.getElementById("subColor").value = "#FACC15";
+    document.getElementById("videoZoom").value = "1.08";
+    document.getElementById("zoomVal").innerText = "1.08x";
+    st.innerText = "🔥 TikTok Viral Preset သတ်မှတ်ပြီး!";
+    showToast("🔥 TikTok Viral Preset သတ်မှတ်ပြီး!");
+  } else if (type === "shorts") {
+    document.getElementById("recapAspect").value = "9:16";
+    document.getElementById("optMirror").checked = true;
+    document.getElementById("subColor").value = "#38BDF8";
+    document.getElementById("videoZoom").value = "1.05";
+    document.getElementById("zoomVal").innerText = "1.05x";
+    st.innerText = "📺 YT Shorts Preset သတ်မှတ်ပြီး!";
+    showToast("📺 YT Shorts Preset သတ်မှတ်ပြီး!");
+  } else if (type === "fbreels") {
+    document.getElementById("recapAspect").value = "1:1";
+    document.getElementById("optMirror").checked = true;
+    document.getElementById("subColor").value = "#FFFFFF";
+    document.getElementById("videoZoom").value = "1.05";
+    document.getElementById("zoomVal").innerText = "1.05x";
+    st.innerText = "🟦 FB Square Preset သတ်မှတ်ပြီး!";
+    showToast("🟦 FB Square Preset သတ်မှတ်ပြီး!");
+  } else if (type === "maxcopy") {
+    document.getElementById("optMirror").checked = true;
+    document.getElementById("videoZoom").value = "1.12";
+    document.getElementById("zoomVal").innerText = "1.12x";
+    document.getElementById("videoSpeed").value = "1.06";
+    document.getElementById("vidSpdVal").innerText = "1.06x";
+    st.innerText = "🛡️ Max Anti-Copy Preset သတ်မှတ်ပြီး!";
     showToast("🛡️ Max Anti-Copy Preset သတ်မှတ်ပြီး!");
   }
-  syncTriggerLabel("recapVoice", "recapVoiceBtn");
   updateCanvasAspect();
   updateLivePreview();
+  syncAllPickerTriggers();
   saveAppState();
 }
 
@@ -2506,18 +2509,11 @@ window.onload = () => {
 };
 
 function syncVoiceToLang(langId, voiceId) {
-  const lang = document.getElementById(langId).value;
-  const map = {
-    my: "peno_girl", en: "en_female", th: "th_female", zh: "zh_female", ja: "ja_female", ko: "ko_female",
-    ms: "ms-MY-YasminNeural", id: "id-ID-GadisNeural", vi: "vi-VN-HoaiMyNeural", hi: "hi-IN-SwaraNeural",
-    km: "km-KH-SreymomNeural", lo: "lo-LA-KeomanyNeural", fil: "fil-PH-BlessicaNeural", ta: "ta-IN-PallaviNeural",
-    es: "es-ES-ElviraNeural", fr: "fr-FR-DeniseNeural", de: "de-DE-KatjaNeural", pt: "pt-BR-FranciscaNeural",
-    ru: "ru-RU-SvetlanaNeural", ar: "ar-SA-ZariyahNeural", it: "it-IT-ElsaNeural", tr: "tr-TR-EmelNeural"
-  };
-  if (map[lang]) {
-    document.getElementById(voiceId).value = map[lang];
-    syncTriggerLabel(voiceId, voiceId + "Btn");
+  const sel = document.getElementById(voiceId);
+  if (sel && sel.selectedIndex < 0) {
+    sel.value = "nilar_normal";
   }
+  syncTriggerLabel(voiceId, voiceId + "Btn");
 }
 
 function toggleTheme() {
@@ -2826,18 +2822,19 @@ function updateLivePreview() {
     sub.style.fontSize = Math.max(9, Math.round(fsz * 0.48)) + "px";
     const ff = document.getElementById("fontFamily")?.value || "padauk_bold";
     const fMap = {
-      padauk_bold: ["'Padauk', sans-serif", "700", "normal", "0px"],
-      noto_sans_bold: ["'Noto Sans Myanmar', sans-serif", "700", "normal", "1.4px"],
       noto_serif_bold: ["'Noto Serif Myanmar', serif", "700", "normal", "0.6px"],
-      tharlon: ["'Tharlon', 'Noto Sans Myanmar', sans-serif", "400", "normal", "0.2px"],
-      padauk_book_bold: ["'Padauk', sans-serif", "700", "normal", "0.8px"],
-      noto_sans: ["'Noto Sans Myanmar', sans-serif", "400", "normal", "0px"],
-      noto_serif: ["'Noto Serif Myanmar', serif", "400", "normal", "0px"],
-      padauk: ["'Padauk', sans-serif", "400", "normal", "0px"],
-      padauk_book: ["'Padauk', sans-serif", "400", "normal", "0.9px"],
-      padauk_italic: ["'Padauk', sans-serif", "700", "italic", "0.4px"]
+      aj27: ["'PenoAJ27', sans-serif", "400", "normal", "0.4px"],
+      akkhayar_brush: ["'PenoAkkhayar', sans-serif", "400", "normal", "0.4px"],
+      myanmar_holiday: ["'PenoHoliday', sans-serif", "400", "normal", "0.4px"],
+      myanmar_waso: ["'PenoWaso', sans-serif", "400", "normal", "0.4px"],
+      myanmar_yinmar: ["'PenoYinmar', sans-serif", "400", "normal", "0.4px"],
+      myanmar_wazo: ["'PenoWazo', sans-serif", "400", "normal", "0.4px"],
+      noto_sans_bold: ["'PenoNotoBold', sans-serif", "700", "normal", "0.5px"],
+      noto_sans_ui_bold: ["'PenoNotoUIBold', sans-serif", "700", "normal", "0.5px"],
+      phantee_hand: ["'PenoPhantee', sans-serif", "400", "normal", "0.4px"],
+      sabel: ["'PenoSabel', sans-serif", "400", "normal", "0.4px"]
     };
-    const fStyle = fMap[ff] || fMap.padauk_bold;
+    const fStyle = fMap[ff] || fMap.noto_serif_bold;
     sub.style.fontFamily = fStyle[0];
     sub.style.fontWeight = fStyle[1];
     sub.style.fontStyle = fStyle[2];
@@ -4391,7 +4388,7 @@ async function generateStudioVoices() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        voice: document.getElementById("recapVoice").value || "peno_girl",
+        voice: document.getElementById("recapVoice").value || "nilar_normal",
         voice_pitch: parseFloat(document.getElementById("voicePitch").value || "1.0"),
         voice_speed: parseFloat(document.getElementById("voiceSpeed").value || "1.0"),
         text: p.lines.slice(0, 2).join(" ").slice(0, 180),
@@ -4555,11 +4552,7 @@ function filterVoiceHub(mode, btn) {
         <button type="button" class="v-act-btn play" onclick="event.stopPropagation();playCustomVoiceById('${escHtml(v.id)}')">▶</button>
       </div>`).join("") : '<div style="text-align:center;color:var(--muted);padding:16px;">ကိုယ်ပိုင်အသံ မရှိသေးပါ</div>';
   } else {
-    const mmSet = new Set([
-      "peno_girl", "peno_boy", "nilar_normal", "thiha_normal",
-      "gem_zawzaw", "gem_kyawkyaw", "gem_aungaung", "gem_thura", "gem_minmin", "gem_yeye",
-      "gem_khinkhin", "gem_hninhnin", "gem_susu", "gem_thida"
-    ]);
+    const mmSet = new Set(["nilar_normal", "thiha_normal"]);
     const opts = Array.from(sel.options).filter(o => {
       if (_voiceHubMode === "peno") return mmSet.has(o.value);
       return true;
