@@ -592,7 +592,6 @@
   </div>
   <div class="top-actions">
     <button class="srv-pill" id="srvPill" onclick="wakeServer()" title="Server Status">🟡 Server...</button>
-    <button class="icon-btn" onclick="openMyMovies()" title="My Movies">🎞️</button>
     <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
     <button class="icon-btn" onclick="openApkSettings()" title="APK Settings">📱</button>
     <button class="icon-btn" onclick="switchNav('help')" title="Help">❓</button>
@@ -885,26 +884,15 @@
   
   <!-- TAB 1C: VIDEO SAVER / DOWNLOADER (POPULAR TOOL) -->
   
-  <!-- TAB 1D: MULTI-LANGUAGE & MOOD VOICE STUDIO -->
-  <div id="panel-voices" class="panel">
+  <!-- TAB 1D: SAVED EXPORTS / HISTORY -->
+  <div id="panel-history" class="panel">
     <div class="box">
-      <div class="box-title">🎙️ Peno Voice Studio (အသံ &amp; Mood စုံလင်)</div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Peno Boy / Peno Girl အပြင် နိုင်ငံခြားအသံပေါင်းစုံနဲ့ Mood တွေကို စိတ်ကြိုက်နားထောင် ရွေးချယ်နိုင်ပါတယ်။</div>
-      <label>🎭 Mood (အသံစတိုင်)</label>
-      <div class="chip-row" id="moodChipRow">
-        <button type="button" class="chip" onclick="applyVoiceMood('recap', this)">🎬 Movie Recap</button>
-        <button type="button" class="chip" onclick="applyVoiceMood('youth', this)">✨ Youthful</button>
-        <button type="button" class="chip" onclick="applyVoiceMood('calm', this)">🌙 Calm Story</button>
-        <button type="button" class="chip" onclick="applyVoiceMood('trailer', this)">🦁 Deep Trailer</button>
-        <button type="button" class="chip" onclick="applyVoiceMood('fast', this)">⚡ Fast Viral</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div class="box-title" style="margin:0;">📂 လုပ်ပြီးသား မှတ်တမ်း (History)</div>
+        <span id="historyCountBadge" class="badge">0</span>
       </div>
-      <label>🌐 ဘာသာစကား / အသံ စစ်ထုတ်ရန်</label>
-      <div class="chip-row" id="voiceHubFilterRow">
-        <button type="button" class="chip active" id="vhChip-peno" onclick="filterVoiceHub('peno', this)">🔥 Peno &amp; MM</button>
-        <button type="button" class="chip" id="vhChip-all" onclick="filterVoiceHub('all', this)">🌐 All Voices</button>
-        <button type="button" class="chip" id="vhChip-custom" onclick="filterVoiceHub('custom', this)">🎤 My Voices</button>
-      </div>
-      <div id="voiceHubList" class="picker-list" style="max-height:52vh;margin-top:8px;"></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">Export ထုတ်ပြီးသား ဗီဒီယိုများအားလုံးကို ဤနေရာတွင် သိမ်းဆည်းထားပါသည်။ ဒေါင်းလုဒ်ဆွဲပြီးပါက <span style="color:#22c55e;font-weight:700;">✓</span> မှန်ချက် ပေါ်လာပါမည်။</div>
+      <div id="historyList" style="display:flex;flex-direction:column;gap:9px;"></div>
     </div>
   </div>
 
@@ -1111,7 +1099,7 @@
       <button id="downloadLink" type="button" class="dl-btn" style="margin-top:0;border:none;cursor:pointer;" onclick="smartDownloadActive()">⬇️ Download</button>
       <button class="btn btn-sec" type="button" onclick="shareResultVideo()" style="margin-top:0;padding:10px;">📤 Share</button>
     </div>
-    <div id="savedExportsList" style="margin-top:10px;"></div>
+    <div id="savedExportsList" style="display:none;"></div>
   </div>
   <div id="adBannerWrap2" style="display:flex;justify-content:center;align-items:center;margin:10px auto 4px;height:52px;max-height:52px;overflow:hidden;border-radius:10px;">
     <iframe style="border:0;width:320px;height:50px;overflow:hidden;" scrolling="no" srcdoc='<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script>atOptions={"key":"da325079e5412a7a4b9cb66c9b87eb76","format":"iframe","height":50,"width":320,"params":{}};</script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/da325079e5412a7a4b9cb66c9b87eb76"></script></body></html>'></iframe>
@@ -1263,7 +1251,17 @@
         <button type="button" class="seg-opt" id="vModeDirect" style="flex:1;" onclick="setCustomVoiceUseMode('direct')">🎤 Direct Audio Dub</button>
         <button type="button" class="seg-opt active" id="vModeClone" style="flex:1;" onclick="setCustomVoiceUseMode('clone')">🧬 AI Voice Clone</button>
       </div>
-      <input type="password" id="voiceCloneElevenKey" placeholder="🔑 ElevenLabs API Key (AI Voice Clone အတွက်)" oninput="localStorage.setItem('peno_eleven_key',this.value.trim());if(document.getElementById('elevenKey'))document.getElementById('elevenKey').value=this.value.trim();">
+      <input type="password" id="voiceCloneElevenKey" placeholder="🔑 ElevenLabs API Key (sk_... ကို Paste ချပါ)" oninput="localStorage.setItem('peno_eleven_key',this.value.trim());if(document.getElementById('elevenKey'))document.getElementById('elevenKey').value=this.value.trim();">
+      <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:10.5px;color:var(--muted);line-height:1.5;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b style="color:var(--accent-cyan);">📖 ElevenLabs Key ယူနည်း &amp; ထည့်နည်း</b>
+          <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener" style="color:#fff;background:var(--accent);padding:2px 8px;border-radius:99px;text-decoration:none;font-size:10px;font-weight:700;">🌐 Key ယူရန်</a>
+        </div>
+        ၁။ <b>elevenlabs.io</b> မှာ Google Account နဲ့ Free Sign Up ဝင်ပါ။<br>
+        ၂။ ဘယ်အောက်ထောင့် Profile ➔ <b>API Keys</b> ➔ <b>Create API Key</b> နှိပ်ပြီး Copy ယူပါ။<br>
+        ၃။ ရလာတဲ့ Key (<code>sk_...</code>) ကို အပေါ်အကွက်ထဲ Paste ချလိုက်ရင် အလိုအလျောက် သိမ်းပေးပါမယ်။<br>
+        <span style="color:#facc15;">⚠️ မှတ်ချက်:</span> Voice Clone (ကိုယ်ပိုင်အသံတု) အတွက် ElevenLabs <b>Starter ($5)</b> plan ရှိမှ API Clone ခွင့်ပြုပါတယ်။
+      </div>
       <button type="button" class="btn" style="margin-top:2px;" onclick="document.getElementById('customAudioFile').click()">📁 ဖုန်းထဲမှ အသံဖိုင် ရွေးမည်</button>
       <div id="vModalCustomList" class="picker-list" style="gap:6px;"></div>
     </div>
@@ -1676,7 +1674,7 @@
 
 <div class="bottom-nav">
   <button class="nav-item active" id="nav-recap" onclick="switchNav('recap')"><span class="ico">🎬</span><span>Recap</span></button>
-  <button class="nav-item" id="nav-voices" onclick="switchNav('voices')"><span class="ico">🎙️</span><span>Voices</span></button>
+  <button class="nav-item" id="nav-history" onclick="switchNav('history')"><span class="ico">📂</span><span>မှတ်တမ်း</span></button>
   <button class="nav-item" id="nav-ai" onclick="switchNav('ai')"><span class="ico">✨</span><span>AI Video</span></button>
   <button class="nav-item" id="nav-live" onclick="switchNav('live')"><span class="ico">⚽</span><span>Live</span></button>
   <button class="nav-item" id="nav-engine" onclick="switchNav('engine')"><span class="ico">⚙️</span><span>Engine</span></button>
@@ -2472,7 +2470,7 @@ window.onload = () => {
   renderSavedVoiceBar();
   renderProjects();
   renderLinesEditor();
-  if (typeof filterVoiceHub === "function") filterVoiceHub("peno");
+  if (typeof renderHistoryPanel === "function") renderHistoryPanel();
   updateTrActiveInfo();
   restoreLastSavedVideo();
   resumeBackgroundJob();
@@ -2512,7 +2510,7 @@ function switchNav(name, silent) {
   if (navBtn) navBtn.classList.add("active");
   const panel = document.getElementById("panel-" + name);
   if (panel) panel.classList.add("active");
-  if (name === "voices" && typeof filterVoiceHub === "function") filterVoiceHub("peno");
+  if (name === "history" && typeof renderHistoryPanel === "function") renderHistoryPanel();
   if (!silent) saveAppState();
 }
 
@@ -3533,33 +3531,83 @@ async function cacheExportedBlob(url) {
 function saveExportedVideo(url, filename, title) {
   try {
     let list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]");
+    const prev = list.find(x => x.url === url);
     list = list.filter(x => x.url !== url);
-    list.unshift({ url, filename, title: title || filename, time: new Date().toLocaleTimeString() });
-    localStorage.setItem("peno_saved_videos", JSON.stringify(list.slice(0, 8)));
-    renderSavedExports();
+    list.unshift({ url, filename, title: title || filename, time: new Date().toLocaleTimeString(), downloaded: !!(prev && prev.downloaded) });
+    localStorage.setItem("peno_saved_videos", JSON.stringify(list.slice(0, 20)));
+    renderHistoryPanel();
     cacheExportedBlob(url);
   } catch (_) {}
 }
 
-function renderSavedExports() {
-  const wrap = document.getElementById("savedExportsList");
-  if (!wrap) return;
+function markVideoDownloaded(url) {
+  try {
+    let list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]");
+    let changed = false;
+    list = list.map(x => {
+      if (x.url === url && !x.downloaded) { changed = true; return { ...x, downloaded: true }; }
+      return x;
+    });
+    if (changed) {
+      localStorage.setItem("peno_saved_videos", JSON.stringify(list));
+      renderHistoryPanel();
+    }
+  } catch (_) {}
+}
+
+async function renderHistoryPanel() {
+  const box = document.getElementById("historyList");
+  const cnt = document.getElementById("historyCountBadge");
+  if (!box) return;
   let list = [];
   try { list = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]"); } catch (_) {}
-  if (!list.length) { wrap.innerHTML = ""; return; }
-  wrap.innerHTML = `<div style="font-size:10.5px;color:var(--muted);margin-bottom:4px;font-weight:700;">📂 ထုတ်ပြီးသား ဗီဒီယိုများ (Refresh လုပ်လည်း မပျောက်ပါ)</div>` +
-    list.map((v, i) => {
-      const sUrl = escHtml(v.url);
-      const sName = escHtml(v.filename);
-      return `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;background:var(--input-bg);margin-bottom:4px;font-size:11px;">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">🎬 ${sName} (${escHtml(v.time)})</span>
-        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:10.5px;" onclick="showVideo('${sUrl}','${sName}','🎬 ${sName}');playResultVideo()">▶️</button>
-        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:10.5px;color:#22c55e;" onclick="smartDownloadVideo('${sUrl}','${sName}')" title="Save">⬇️</button>
-        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:10.5px;color:#ef4444;" onclick="deleteSavedMovie(${i})" title="ဖျက်မည်">🗑️</button>
+  if (cnt) cnt.innerText = list.length;
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:28px 12px;color:var(--muted);font-size:12px;">
+      <div style="font-size:32px;margin-bottom:6px;">🎬</div>
+      လုပ်ပြီးသား ဗီဒီယို မရှိသေးပါ။<br>Recap (သို့) AI Video မှ Export ထုတ်လိုက်ပါ!
+    </div>`;
+    return;
+  }
+  const cards = await Promise.all(list.map(async (v, i) => {
+    const cached = await idbGetVideo(v.url);
+    const sizeMb = cached ? (cached.size / (1024 * 1024)).toFixed(1) + " MB" : "Cloud";
+    const sUrl = escHtml(v.url);
+    const sName = escHtml(v.filename);
+    const dlBadge = v.downloaded
+      ? `<span style="background:rgba(34,197,94,0.18);color:#22c55e;border:1px solid rgba(34,197,94,0.45);padding:2px 7px;border-radius:99px;font-size:10px;font-weight:800;">✓ ဒေါင်းပြီး</span>`
+      : ``;
+    return `
+      <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.18);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎬</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sName}</div>
+              ${dlBadge}
+            </div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:3px;">🕒 ${escHtml(v.time)} • 💾 ${sizeMb}</div>
+          </div>
+          <button type="button" class="del-btn" onclick="deleteSavedMovie(${i})" title="ဖျက်မည်">🗑️</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px;">
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;border-radius:9px;" onclick="playHistoryVideo('${sUrl}','${sName}')">▶️ ကြည့်</button>
+          <button type="button" class="btn" style="margin-top:0;padding:7px;font-size:11px;border-radius:9px;background:#16a34a;" onclick="smartDownloadVideo('${sUrl}','${sName}')">⬇️ Save</button>
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;border-radius:9px;" onclick="shareSavedMovie('${sUrl}','${sName}')">📤 Share</button>
+        </div>
       </div>`;
-    }).join("");
+  }));
+  box.innerHTML = cards.join("");
 }
+
+async function playHistoryVideo(url, fname) {
+  switchNav("recap");
+  await showVideo(url, fname, "🎬 " + fname, true);
+  document.getElementById("resultBox").style.display = "block";
+  playResultVideo();
+}
+
+function renderSavedExports() { renderHistoryPanel(); }
 
 function restoreLastSavedVideo() {
   try {
@@ -3633,6 +3681,7 @@ async function smartDownloadVideo(url, fname) {
     const file = new File([blob], filename, { type: "video/mp4" });
     if (isWv && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: filename });
+      markVideoDownloaded(url);
       showToast("✅ သိမ်းဆည်းပြီးပါပြီ!");
       return;
     }
@@ -3644,6 +3693,7 @@ async function smartDownloadVideo(url, fname) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+    markVideoDownloaded(url);
     showToast("✅ Downloads ဖိုင်တွဲထဲ သိမ်းနေပါပြီ!");
   } catch (e) {
     if (e && e.name === "AbortError") return;
