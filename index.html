@@ -878,24 +878,46 @@
 
   <div class="status" id="status" style="margin:0 0 8px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);"></div>
 
-  <!-- TAB 1: HOME / VIDEOS (CLEAN 6868.jpg STYLE) -->
-  <div id="panel-recap" class="panel active">
-    <div id="adBannerWrap" style="position:relative;width:100%;height:104px;margin:0 0 12px;padding:0;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,0.28);">
-      <div id="adBannerScaler" style="position:absolute;left:50%;top:50%;width:320px;height:50px;transform:translate(-50%,-50%) scale(1.15,2.08);transform-origin:center center;display:flex;align-items:center;justify-content:center;">
-        <script>
-          atOptions = {
-            'key' : 'da325079e5412a7a4b9cb66c9b87eb76',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bancadeltempoidea.org/22/da325079e5412a7a4b9cb66c9b87eb76"></script>
+  <!-- SHARED AUTO-ROTATING AD & VIDEO AD PLAYER (ALL MAIN PAGES, NO BLANK SLOTS) -->
+  <div id="adBannerWrap" class="ad-carousel" style="position:relative;width:100%;height:108px;margin:0 0 12px;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,0.28);touch-action:pan-y;user-select:none;">
+    <div id="adCarouselTrack" style="display:flex;width:100%;height:100%;transition:transform 0.45s cubic-bezier(.22,.9,.32,1);will-change:transform;">
+      <!-- Slide 1: Live Ad Banner (auto-refreshing on timer) -->
+      <div class="ad-slide" data-ad-slot="1" style="min-width:100%;width:100%;height:100%;position:relative;overflow:hidden;background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;align-items:center;justify-content:center;">
+        <div id="adBannerScaler" style="position:absolute;left:50%;top:50%;width:320px;height:50px;transform:translate(-50%,-50%) scale(1.15,2.16);transform-origin:center center;display:flex;align-items:center;justify-content:center;">
+          <iframe id="adFrame0" title="Advertisement 1" scrolling="no" frameborder="0" style="width:320px;height:50px;border:0;overflow:hidden;background:transparent;"></iframe>
+        </div>
+        <span style="position:absolute;top:6px;right:8px;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;background:rgba(0,0,0,0.6);color:#e2e8f0;letter-spacing:0.4px;pointer-events:none;z-index:3;">AD</span>
+      </div>
+      <!-- Slide 2: Live Ad Banner 2 (auto-refreshes fresh ad impression) -->
+      <div class="ad-slide" data-ad-slot="2" style="min-width:100%;width:100%;height:100%;position:relative;overflow:hidden;background:linear-gradient(135deg,#111827,#1e293b);display:flex;align-items:center;justify-content:center;">
+        <div id="adBannerScaler1" style="position:absolute;left:50%;top:50%;width:320px;height:50px;transform:translate(-50%,-50%) scale(1.15,2.16);transform-origin:center center;display:flex;align-items:center;justify-content:center;">
+          <iframe id="adFrame1" title="Advertisement 2" scrolling="no" frameborder="0" style="width:320px;height:50px;border:0;overflow:hidden;background:transparent;"></iframe>
+        </div>
+        <span style="position:absolute;top:6px;right:8px;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;background:rgba(0,0,0,0.6);color:#e2e8f0;letter-spacing:0.4px;pointer-events:none;z-index:3;">AD</span>
+      </div>
+      <!-- Slide 3: Video Ad Slot (auto-plays MP4 ads one by one if configured, otherwise live ad) -->
+      <div class="ad-slide" data-ad-slot="3" style="min-width:100%;width:100%;height:100%;position:relative;overflow:hidden;background:#090d16;display:flex;align-items:center;justify-content:center;">
+        <video id="adVideoPlayer" muted playsinline autoplay style="display:none;width:100%;height:100%;object-fit:cover;"></video>
+        <div id="adBannerScaler2" style="position:absolute;left:50%;top:50%;width:320px;height:50px;transform:translate(-50%,-50%) scale(1.15,2.16);transform-origin:center center;display:flex;align-items:center;justify-content:center;">
+          <iframe id="adFrame2" title="Advertisement 3" scrolling="no" frameborder="0" style="width:320px;height:50px;border:0;overflow:hidden;background:transparent;"></iframe>
+        </div>
+        <span style="position:absolute;top:6px;right:8px;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;background:rgba(0,0,0,0.6);color:#e2e8f0;letter-spacing:0.4px;pointer-events:none;z-index:3;">AD</span>
       </div>
     </div>
+    <!-- Smooth auto-progress bar showing time until next ad -->
+    <div style="position:absolute;left:0;right:0;bottom:0;height:2.5px;background:rgba(255,255,255,0.12);z-index:4;pointer-events:none;">
+      <div id="adProgressLine" style="height:100%;width:0%;background:linear-gradient(90deg,#f97316,#fb923c);transition:width 0.25s linear;"></div>
+    </div>
+    <div id="adCarouselDots" style="position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;align-items:center;gap:6px;z-index:4;">
+      <button type="button" onclick="goAdSlide(0)" style="width:18px;height:5px;border-radius:99px;border:none;background:#fb923c;padding:0;cursor:pointer;transition:all 0.25s;"></button>
+      <button type="button" onclick="goAdSlide(1)" style="width:6px;height:5px;border-radius:99px;border:none;background:rgba(255,255,255,0.45);padding:0;cursor:pointer;transition:all 0.25s;"></button>
+      <button type="button" onclick="goAdSlide(2)" style="width:6px;height:5px;border-radius:99px;border:none;background:rgba(255,255,255,0.45);padding:0;cursor:pointer;transition:all 0.25s;"></button>
+    </div>
+  </div>
 
-    <!-- STEP 1: CLEAN HOME (Paste link + Video List) -->
+  <!-- TAB 1: HOME / VIDEOS (CLEAN 6868.jpg STYLE) -->
+  <div id="panel-recap" class="panel active">
+    <!-- STEP 1: CLEAN HOME (Paste link + Video List) -->    <!-- STEP 1: CLEAN HOME (Paste link + Video List) -->
     <div id="rcPane-video">
       <div class="link-bar" style="margin-bottom:10px;">
         <input type="text" id="urlInput" placeholder="လင့်ခ်ထည့်ပါ (TikTok / YT / FB / RedNote)" data-ph-my="လင့်ခ်ထည့်ပါ (TikTok / YT / FB / RedNote)" data-ph-en="Paste a link (TikTok / YT / FB / RedNote)" style="background:var(--card);border-radius:99px;padding:11px 15px;">
@@ -908,173 +930,83 @@
       <div class="status" id="uploadStatus" style="margin-top:6px;font-size:11px;"></div>
       <div id="projectList"></div>
 
-      <div id="rcHomeQuickCfg" style="display:none;">
-      <div class="row2" style="margin-top:8px;">
-        <div>
-          <label data-my="🌐 ဘာသာစကား" data-en="🌐 Language">🌐 ဘာသာစကား</label>
-          <select id="recapLang" style="display:none;" onchange="syncVoiceToLang('recapLang','recapVoice');saveAppState()">
-            <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="th">🇹🇭 ไทย (Thai)</option>
-            <option value="zh">🇨🇳 中文 (Chinese)</option>
-            <option value="ja">🇯🇵 日本語 (Japanese)</option>
-            <option value="ko">🇰🇷 한국어 (Korean)</option>
-            <option value="ms">🇲🇾 Bahasa Melayu (Malay)</option>
-            <option value="id">🇮🇩 Bahasa Indonesia</option>
-            <option value="vi">🇻🇳 Tiếng Việt (Vietnamese)</option>
-            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
-            <option value="km">🇰🇭 ភាសាខ្មែរ (Khmer)</option>
-            <option value="lo">🇱🇦 ພາສາລາວ (Lao)</option>
-            <option value="fil">🇵🇭 Filipino (Tagalog)</option>
-            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
-            <option value="es">🇪🇸 Español (Spanish)</option>
-            <option value="fr">🇫🇷 Français (French)</option>
-            <option value="de">🇩🇪 Deutsch (German)</option>
-            <option value="pt">🇧🇷 Português (Portuguese)</option>
-            <option value="ru">🇷🇺 Русский (Russian)</option>
-            <option value="ar">🇸🇦 العربية (Arabic)</option>
-            <option value="it">🇮🇹 Italiano (Italian)</option>
-            <option value="tr">🇹🇷 Türkçe (Turkish)</option>
-          </select>
-          <button type="button" class="picker-trigger" id="recapLangBtn" onclick="openPickerSheet('recapLang','recapLangBtn','🌐 ဘာသာစကား ရွေးချယ်ပါ','recapVoice')">
-            <span class="lbl">🇲🇲 မြန်မာ (Burmese)</span><span>▾</span>
-          </button>
-        </div>
-        <div>
-          <label>🤖 AI</label>
-          <select id="recapProvider" onchange="saveAppState()">
-            <option value="gemini">Gemini 3.5 Flash</option>
-            <option value="openai">ChatGPT / Groq</option>
-          </select>
-        </div>
-      </div>
-
-      <label>Recap ပုံစံ</label>
-      <select id="recapMode" onchange="saveAppState()">
-        <option value="recap">🎬 ဇာတ်လမ်း Recap (သဘာဝကျကျ ပြောမည်)</option>
-        <option value="dub">🗣️ ဗီဒီယိုအတိုင်း Dubbing ပြောမည်</option>
-      </select>
-
-      <div class="row2" style="margin-top:8px;">
-        <button class="btn" id="analyzeBtn" onclick="switchRecapStep('script');analyzeProject();" style="margin-top:0;">🤖 Transcript &amp; Script ထုတ်မည်</button>
-        <button class="btn btn-sec" type="button" onclick="switchRecapStep('script')" style="margin-top:0;">✨ Script ကြည့်ရန် →</button>
-      </div>
-      </div>
-    </div>
-
-    <!-- STEP 2: SCRIPT -->
-    <div id="rcPane-script" class="box" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <div class="box-title" style="margin:0;">၂။ Script စာသား</div>
-        <button class="btn btn-sec" id="transBtn" onclick="extractTranscript()" style="width:auto;margin:0;padding:5px 10px;font-size:11px;">📜 Manual Transcript</button>
-      </div>
-
-      <div id="rcAutoScriptStatus" style="display:none;margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(37,99,235,0.14);border:1px solid var(--accent);font-size:11.5px;color:var(--accent-cyan);font-weight:700;"></div>
-
-      <div id="manualPromptBox" style="display:none;margin-bottom:8px;">
-        <label>📋 Prompt (Copy)</label>
-        <textarea id="manualPromptText" readonly style="min-height:70px;font-size:11.5px;"></textarea>
-        <button class="btn btn-sec" id="copyPromptBtn" onclick="copyManualPrompt()">📋 Copy Prompt</button>
-      </div>
-
-      <div id="linesEditorBox" style="display:none;margin-bottom:8px;">
-        <label>✏️ စာသားများ စစ်ဆေး / ပြင်ဆင်ရန်</label>
-        <div id="linesContainer"></div>
-      </div>
-
-      <label>📝 ကိုယ်ပိုင် Script (Optional)</label>
-      <textarea id="scriptTextInput" oninput="saveAppState()" placeholder="စာသား Paste ချပါ (သို့) AI စာသားကို ပြင်သုံးပါ" style="min-height:56px;"></textarea>
-      <div class="row2" style="margin-top:6px;">
-        <button class="btn btn-sec" type="button" onclick="analyzeProject()" style="margin-top:0;">🔄 ပြန်ထုတ်မည်</button>
-        <button class="btn" type="button" onclick="switchRecapStep('voices')" style="margin-top:0;">🎙️ အသံရွေးရန် →</button>
-      </div>
-    </div>
-
-    <!-- STEP 3: VOICES -->
-    <div id="rcPane-voices" class="box" style="display:none;">
-      <div class="box-title">၃။ အသံ ရွေးချယ် &amp; ထုတ်ရန်</div>
-      <label data-my="🎙️ အသံ (Voice)" data-en="🎙️ Voice">🎙️ အသံ (Voice)</label>
-      <select id="recapVoice" style="display:none;" onchange="saveAppState()">
-        <option value="nilar_normal" selected>👩 နီလာ (မ) · Free</option>
-        <option value="thiha_normal">👨 သီဟ (ကျား) · Free</option>
-        <option value="en_female">🇬🇧 English Female (Ava)</option>
-        <option value="en_male">🇬🇧 English Male (Andrew)</option>
-        <option value="th_female">🇹🇭 Thai Female</option>
-        <option value="th_male">🇹🇭 Thai Male</option>
-        <option value="zh_female">🇨🇳 Chinese Female</option>
-        <option value="zh_male">🇨🇳 Chinese Male</option>
-        <option value="ja_female">🇯🇵 Japanese Female</option>
-        <option value="ja_male">🇯🇵 Japanese Male</option>
-        <option value="ko_female">🇰🇷 Korean Female</option>
-        <option value="ko_male">🇰🇷 Korean Male</option>
-      </select>
-      <button type="button" class="picker-trigger" id="recapVoiceBtn" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn')">
-        <span class="lbl">👩 နီလာ (မ)</span><span>▾</span>
-      </button>
-
-      <div class="row2">
-        <div>
-          <label>🎚️ Pitch: <span id="pitchVal">1.00x</span></label>
-          <input type="range" id="voicePitch" min="0.80" max="1.25" step="0.05" value="1.00" oninput="document.getElementById('pitchVal').innerText=this.value+'x';saveAppState()">
-        </div>
-        <div>
-          <label>⚡ Speed: <span id="vSpeedVal">1.00x</span></label>
-          <input type="range" id="voiceSpeed" min="0.85" max="1.35" step="0.05" value="1.00" oninput="document.getElementById('vSpeedVal').innerText=this.value+'x';saveAppState()">
-        </div>
-      </div>
-
-      <div class="row2" style="margin-top:8px;">
-        <button type="button" class="btn" style="margin-top:0;padding:9px;font-size:12px;" onclick="generateStudioVoices()">🎙️ အသံထုတ်မည်</button>
-        <button type="button" class="btn btn-sec" id="vpBtn" onclick="previewVoice()" style="margin-top:0;padding:9px;font-size:12px;">🔊 အသံစမ်းမည်</button>
-      </div>
-      <audio id="voicePreviewPlayer" style="display:none;width:100%;margin-top:6px;" controls></audio>
-
-      <div style="display:none;">
+      <div id="recapHiddenCfg" style="display:none;">
+        <select id="recapLang" onchange="syncVoiceToLang('recapLang','recapVoice');saveAppState()">
+          <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="th">🇹🇭 ไทย (Thai)</option>
+          <option value="zh">🇨🇳 中文 (Chinese)</option>
+          <option value="ja">🇯🇵 日本語 (Japanese)</option>
+          <option value="ko">🇰🇷 한국어 (Korean)</option>
+          <option value="ms">🇲🇾 Bahasa Melayu (Malay)</option>
+          <option value="id">🇮🇩 Bahasa Indonesia</option>
+          <option value="vi">🇻🇳 Tiếng Việt (Vietnamese)</option>
+          <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+          <option value="km">🇰🇭 ភាសាខ្មែរ (Khmer)</option>
+          <option value="lo">🇱🇦 ພາສາລາວ (Lao)</option>
+          <option value="fil">🇵🇭 Filipino (Tagalog)</option>
+          <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+          <option value="es">🇪🇸 Español (Spanish)</option>
+          <option value="fr">🇫🇷 Français (French)</option>
+          <option value="de">🇩🇪 Deutsch (German)</option>
+          <option value="pt">🇧🇷 Português (Portuguese)</option>
+          <option value="ru">🇷🇺 Русский (Russian)</option>
+          <option value="ar">🇸🇦 العربية (Arabic)</option>
+          <option value="it">🇮🇹 Italiano (Italian)</option>
+          <option value="tr">🇹🇷 Türkçe (Turkish)</option>
+        </select>
+        <button type="button" id="recapLangBtn"><span class="lbl">🇲🇲 မြန်မာ (Burmese)</span></button>
+        <select id="recapProvider" onchange="saveAppState()">
+          <option value="gemini">Gemini 3.5 Flash</option>
+          <option value="openai">ChatGPT / Groq</option>
+        </select>
+        <select id="recapMode" onchange="saveAppState()">
+          <option value="recap">🎬 ဇာတ်လမ်း Recap</option>
+          <option value="dub">🗣️ ဗီဒီယိုအတိုင်း Dubbing</option>
+        </select>
+        <button type="button" id="analyzeBtn"></button>
+        <button type="button" id="transBtn"></button>
+        <div id="rcAutoScriptStatus"></div>
+        <div id="manualPromptBox"><textarea id="manualPromptText" readonly></textarea><button type="button" id="copyPromptBtn"></button></div>
+        <div id="linesEditorBox"><div id="linesContainer"></div></div>
+        <textarea id="scriptTextInput" oninput="saveAppState()"></textarea>
+        <select id="recapVoice" onchange="saveAppState()">
+          <option value="nilar_normal" selected>👩 နီလာ (မ) · Free</option>
+          <option value="thiha_normal">👨 သီဟ (ကျား) · Free</option>
+          <option value="en_female">🇬🇧 English Female (Ava)</option>
+          <option value="en_male">🇬🇧 English Male (Andrew)</option>
+          <option value="th_female">🇹🇭 Thai Female</option>
+          <option value="th_male">🇹🇭 Thai Male</option>
+          <option value="zh_female">🇨🇳 Chinese Female</option>
+          <option value="zh_male">🇨🇳 Chinese Male</option>
+          <option value="ja_female">🇯🇵 Japanese Female</option>
+          <option value="ja_male">🇯🇵 Japanese Male</option>
+          <option value="ko_female">🇰🇷 Korean Female</option>
+          <option value="ko_male">🇰🇷 Korean Male</option>
+        </select>
+        <button type="button" id="recapVoiceBtn"><span class="lbl">👩 နီလာ (မ)</span></button>
+        <span id="pitchVal">1.00x</span>
+        <input type="range" id="voicePitch" min="0.80" max="1.25" step="0.05" value="1.00">
+        <span id="vSpeedVal">1.00x</span>
+        <input type="range" id="voiceSpeed" min="0.85" max="1.35" step="0.05" value="1.00">
+        <button type="button" id="vpBtn"></button>
+        <audio id="voicePreviewPlayer"></audio>
         <input type="checkbox" id="useCustomAudio" onchange="saveAppState()">
         <input type="checkbox" id="alwaysMyVoice" onchange="toggleAlwaysMyVoice(this.checked)">
         <input type="checkbox" id="useVoiceClone" onchange="if(this.checked){document.getElementById('useCustomAudio').checked=false;document.getElementById('alwaysMyVoice').checked=false;}saveAppState()">
-        <button type="button" id="recMicBtn" onclick="toggleMicRecord()">🔴</button>
+        <button type="button" id="recMicBtn" onclick="toggleMicRecord()"></button>
         <input type="file" id="customAudioFile" accept="audio/*" onchange="uploadCustomAudio(this.files[0])">
+        <div id="savedVoiceBar"><span id="savedVoiceLabel"></span></div>
+        <audio id="savedVoicePlayer"></audio>
+        <div id="customAudioStatus"></div>
+        <button type="button" id="rcEditModeAuto"></button>
+        <button type="button" id="rcEditModeManual"></button>
+        <div id="rcAutoEditPane"></div>
+        <div id="rcManualEditPane"></div>
+        <button type="button" id="autoExportBtn"></button>
+        <button type="button" id="exportBtn"></button>
+        <div id="exportInlineStatus"></div>
       </div>
-      <div id="savedVoiceBar" style="display:none;margin-top:6px;padding:7px 9px;border-radius:9px;background:var(--accent-soft);border:1px solid var(--accent);font-size:11px;align-items:center;justify-content:space-between;gap:6px;">
-        <span id="savedVoiceLabel" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-weight:700;color:var(--accent-cyan);"></span>
-        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:10.5px;" onclick="playSavedCustomVoice()">▶️</button>
-        <button type="button" class="btn btn-sec" style="width:auto;margin:0;padding:4px 8px;font-size:10.5px;color:#ef4444;" onclick="clearSavedCustomVoice()">🗑️</button>
-      </div>
-      <audio id="savedVoicePlayer" style="display:none;width:100%;margin-top:5px;" controls></audio>
-      <div id="customAudioStatus" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
-
-      <button class="btn" type="button" onclick="switchRecapStep('edit')" style="margin-top:10px;background:#0ea5e9;">✂️ Edit &amp; Export သို့ →</button>
-    </div>
-
-    <!-- STEP 4: EDIT & EXPORT -->
-    <div id="rcPane-edit" class="box" style="display:none;">
-      <div class="box-title">၄။ Edit &amp; Export</div>
-      <div class="seg-group" style="width:100%;margin-bottom:10px;">
-        <button type="button" class="seg-opt active" id="rcEditModeAuto" style="flex:1;padding:7px;" onclick="setRecapEditMode('auto')">⚡ Auto (မူလဆိုက်အတိုင်း)</button>
-        <button type="button" class="seg-opt" id="rcEditModeManual" style="flex:1;padding:7px;" onclick="setRecapEditMode('manual')">✂️ ကိုယ်တိုင် Edit မည်</button>
-      </div>
-
-      <div id="rcAutoEditPane">
-        <div style="font-size:11.5px;color:var(--muted);padding:8px 10px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border);margin-bottom:10px;line-height:1.5;">
-          ⚡ မူလဗီဒီယိုဆိုက်အတိုင်း ထားပေးမည် • မူလစာတန်းထိုးနှင့် Logo များကို Auto ဖျောက်ပြီး စာတန်းထိုး + Recap အသံ ထုတ်ပေးပါမည်။
-        </div>
-        <button class="btn" id="autoExportBtn" onclick="runAutoOriginalExport()">⚡ Auto Recap Export ထုတ်မည်</button>
-      </div>
-
-      <div id="rcManualEditPane" style="display:none;">
-        <div class="chip-row">
-          <button type="button" class="chip" onclick="applyQuickPreset('movie', this)">🎬 Movie Recap</button>
-          <button type="button" class="chip" onclick="applyQuickPreset('tiktok', this)">🔥 TikTok Viral</button>
-          <button type="button" class="chip" onclick="applyQuickPreset('shorts', this)">📺 YT Shorts</button>
-          <button type="button" class="chip" onclick="applyQuickPreset('fbreels', this)">🟦 FB Square</button>
-          <button type="button" class="chip" onclick="applyQuickPreset('maxcopy', this)">🛡️ Max Anti-Copy</button>
-        </div>
-        <button class="btn btn-sec" type="button" onclick="openEditorForActive('recap')" style="margin-top:0;">✂️ Pro Editor ဖွင့်မည်</button>
-        <button class="btn" id="exportBtn" onclick="exportProject()">🎥 Export ထုတ်မည်</button>
-      </div>
-
-      <div id="exportInlineStatus" style="display:none;margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(37,99,235,0.14);border:1px solid var(--accent);font-size:11.5px;color:var(--accent-cyan);text-align:center;font-weight:600;"></div>
     </div>
   </div>
 
@@ -1522,36 +1454,67 @@
       <!-- STEP 1: SCRIPT -->
       <div id="stPane-script" class="studio-pane active">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <span id="studioPartsBadge" style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:rgba(249,115,22,0.14);border:1px solid rgba(249,115,22,0.35);color:#fb923c;font-size:11.5px;font-weight:800;">cc 0 parts</span>
+          <span id="studioPartsBadge" style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:rgba(249,115,22,0.14);border:1px solid rgba(249,115,22,0.35);color:#fb923c;font-size:11.5px;font-weight:800;">cc 0 parts ▾</span>
           <button type="button" class="studio-mode-pill" id="studioModePill" onclick="toggleStudioMode()">🎬 Recap ▾</button>
         </div>
 
-        <div id="studioScriptStatus" style="font-size:11.5px;color:#22c55e;font-weight:700;margin-bottom:10px;">✓ Ready to generate AI script</div>
+        <div id="studioScriptStatus" style="font-size:11.5px;color:#22c55e;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+          <span>✓</span><span id="studioScriptStatusTxt">Ready to generate AI script</span>
+        </div>
 
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-          <button type="button" class="st-hero-btn" id="stAutoModeBtn" onclick="runStudioAutoMode()" data-my="✨ Auto AI စာသားထုတ်" data-en="✨ Auto Mode">✨ Auto Mode</button>
-          <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ed-topbar-ico" style="width:40px;height:40px;text-decoration:none;color:#10a37f;border-color:rgba(16,163,127,0.4);" title="ChatGPT"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg></a>
-          <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="ed-topbar-ico" style="width:40px;height:40px;text-decoration:none;color:#38bdf8;border-color:rgba(56,189,248,0.4);" title="Gemini"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg></a>
-          <label class="st-switch">
+        <div id="stVoicesHeardLine" style="display:none;font-size:11.5px;color:#22c55e;font-weight:600;margin-bottom:10px;align-items:center;gap:6px;">
+          <span>🗣️</span><span id="stVoicesHeardTxt">1 voices heard · the prompt says who speaks to whom</span>
+        </div>
+
+        <!-- Auto Mode Processing Progress & Info (6935.jpg) -->
+        <div id="stAutoProgressWrap" style="display:none;margin-bottom:10px;">
+          <div style="height:3px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden;margin-bottom:6px;">
+            <div id="stAutoProgressBar" style="width:28%;height:100%;background:linear-gradient(90deg,#f97316,#fb923c);border-radius:99px;transition:width 0.3s;"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);">
+            <span id="stAutoProgressMsg">Who speaks · Getting ready to listen...</span>
+            <button type="button" onclick="cancelStudioAutoProgress()" style="background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:0 4px;">✕</button>
+          </div>
+        </div>
+        <div id="stAutoInfoNotice" style="display:none;margin-bottom:12px;padding:8px 10px;border-radius:10px;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.22);font-size:11.5px;color:var(--text);line-height:1.45;gap:8px;align-items:flex-start;">
+          <span style="color:#fb923c;font-weight:800;flex-shrink:0;">ⓘ</span>
+          <span data-my="ခဏစောင့်ပေးပါ... အားလုံးအဆင်သင့်ဖြစ်တာနဲ့ Prompt ထုတ်နိုင်ပါပြီ။" data-en="Please wait while we're getting everything ready. You'll be able to generate your prompt once the process is complete.">Please wait while we're getting everything ready. You'll be able to generate your prompt once the process is complete.</span>
+        </div>
+
+        <!-- Hero Row: Auto Mode / Open AI Pill + Manual Toggle (6935.jpg / 6936.jpg) -->
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <button type="button" class="st-hero-btn" id="stAutoModeBtn" onclick="onHeroStudioBtnClick()" style="flex:1;justify-content:center;gap:8px;border-radius:99px;padding:12px 16px;">
+            <span id="stHeroBtnContent" style="display:inline-flex;align-items:center;gap:8px;">
+              <span>✨</span>
+              <span>Auto Mode</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.85;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#38bdf8" style="opacity:0.9;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+            </span>
+          </button>
+          <label class="st-switch" style="flex-shrink:0;">
             <span data-my="Manual" data-en="Manual">Manual</span>
-            <input type="checkbox" id="manualScriptToggle" onchange="document.getElementById('manualScriptArea').style.display=this.checked?'block':'none';">
+            <input type="checkbox" id="manualScriptToggle" onchange="toggleStudioManualMode(this.checked)">
             <span class="st-switch-track"></span>
           </label>
         </div>
 
-        <div id="manualScriptArea" class="box" style="display:none;margin-bottom:10px;">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;" data-my="ChatGPT / Gemini မှာ Prompt ထည့်ပြီး ရလာတဲ့စာသားကို ပြန်ထည့်ပါ။" data-en="Open ChatGPT / Gemini, paste the prompt, then paste the answer below.">Open ChatGPT / Gemini, paste the prompt, then paste the answer below.</div>
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
-            <span class="line-num" style="margin-top:0;border-radius:99px;">1</span>
-            <button type="button" class="btn" id="stCopyPromptBtn" style="margin-top:0;flex:1;background:linear-gradient(135deg,#c2410c,#9a3412);" onclick="copyStudioManualPrompt()">📋 Copy prompt</button>
-            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:36px;height:36px;" title="Open ChatGPT" style="text-decoration:none;width:36px;height:36px;color:#10a37f;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg></a>
-            <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:36px;height:36px;" title="Open Gemini" style="text-decoration:none;width:36px;height:36px;color:#38bdf8;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg></a>
+        <div id="stModeHelperText" style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
+          ChatGPT / Gemini answers every prompt by itself, inside the app. Turn on Manual to copy and paste yourself.
+        </div>
+
+        <!-- Manual Mode Steps 1 & 2 (6936.jpg) -->
+        <div id="manualScriptArea" style="display:none;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="width:24px;height:24px;border-radius:99px;background:rgba(249,115,22,0.16);color:#fb923c;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
+            <button type="button" class="btn" id="stCopyPromptBtn" style="margin-top:0;flex:1;border-radius:99px;padding:11px 14px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;font-weight:800;" onclick="copyStudioManualPrompt()">📋 Copy prompt</button>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:40px;height:40px;border-radius:99px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e5e7eb;" title="Open ChatGPT"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg></a>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:40px;height:40px;border-radius:99px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);color:#38bdf8;" title="Open Gemini"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg></a>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
-            <span class="line-num" style="margin-top:0;border-radius:99px;">2</span>
-            <button type="button" class="btn" style="margin-top:0;flex:1;background:linear-gradient(135deg,#9a3412,#7c2d12);" onclick="pasteStudioManualAnswer()">📋 Paste answer</button>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="width:24px;height:24px;border-radius:99px;background:rgba(249,115,22,0.16);color:#fb923c;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
+            <button type="button" class="btn" style="margin-top:0;flex:1;border-radius:99px;padding:11px 14px;background:rgba(249,115,22,0.18);border:1px solid rgba(249,115,22,0.35);color:#fb923c;font-weight:800;" onclick="pasteStudioManualAnswer()">📋 Paste answer</button>
           </div>
-          <textarea id="manualAnswerInput" placeholder="Or paste the answer here" oninput="applyStudioAnswerText(this.value)" style="min-height:74px;margin-bottom:4px;"></textarea>
+          <textarea id="manualAnswerInput" placeholder="Or paste the answer here" oninput="applyStudioAnswerText(this.value)" style="min-height:76px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);padding:12px;"></textarea>
         </div>
 
         <div id="studioLinesScript"></div>
@@ -3215,6 +3178,11 @@ function toggleTheme() {
 
 
 function switchRecapStep(step) {
+  if ((step === "script" || step === "voices") && activeProjId && typeof openRecapStudio === "function") {
+    openRecapStudio(activeProjId);
+    if (step === "voices" && typeof switchStudioTab === "function") switchStudioTab("voices");
+    return;
+  }
   ["video", "script", "voices", "edit"].forEach(s => {
     const tab = document.getElementById("rcTab-" + s);
     const pane = document.getElementById("rcPane-" + s);
@@ -3256,6 +3224,9 @@ function switchNav(name, silent) {
   if (panel) panel.classList.add("active");
   if (name === "voices" && typeof filterVoiceHub === "function") filterVoiceHub(_voiceHubMode || "peno");
   if (name === "history" && typeof renderHistoryPanel === "function") renderHistoryPanel();
+  const adWrap = document.getElementById("adBannerWrap");
+  if (adWrap) adWrap.style.display = (name === "engine" || name === "help") ? "none" : "block";
+  if (typeof fitAdBannerBox === "function") setTimeout(fitAdBannerBox, 60);
   if (!silent) saveAppState();
 }
 
@@ -3299,6 +3270,9 @@ function getTrProj() {
 }
 function selectTrProject(id) {
   trProjId = id;
+  activeProjId = id;
+  renderProjects();
+  renderLinesEditor();
   updateTrActiveInfo();
   saveAppState();
 }
@@ -3364,10 +3338,19 @@ let _stLineEditOn = false;
 
 function toggleStudioMode() {
   const sel = document.getElementById("recapMode");
-  if (!sel) return;
-  sel.value = (sel.value === "recap") ? "dub" : "recap";
   const pill = document.getElementById("studioModePill");
-  if (pill) pill.innerText = (sel.value === "dub") ? "🎙️ Dub ▾" : "🎬 Recap ▾";
+  if (_studioMode === "translate") {
+    _studioMode = "recap";
+    if (sel) sel.value = "recap";
+    if (pill) pill.innerText = "🎬 Recap ▾";
+  } else if (sel && sel.value === "recap") {
+    sel.value = "dub";
+    if (pill) pill.innerText = "🎙️ Dub ▾";
+  } else {
+    _studioMode = "translate";
+    if (pill) pill.innerText = "🌐 Translate ▾";
+  }
+  syncStudioLines();
   saveAppState();
 }
 
@@ -4070,8 +4053,12 @@ async function importFromUrl(targetWall = "recap") {
     }
     const data = await res.json();
     projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl: "", sourceUrl: url });
-    if (isTr) selectTrProject(data.project_id);
-    else { selectProject(data.project_id); switchRecapStep("script"); analyzeProject(); }
+    activeProjId = data.project_id;
+    trProjId = data.project_id;
+    renderProjects();
+    saveAppState();
+    if (isTr) { openTranslateStudio(data.project_id); }
+    else { openRecapStudio(data.project_id); }
     if (inp) inp.value = "";
     st.innerText = "✅ ဗီဒီယို ထည့်ပြီးပါပြီ!";
     showToast("✅ ဗီဒီယို ထည့်ပြီးပါပြီ!");
@@ -4127,8 +4114,12 @@ async function uploadLocalFile(file, targetWall = "recap") {
       }
     } catch (_) {}
     projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl, fileName: file.name });
-    if (isTr) selectTrProject(data.project_id);
-    else { selectProject(data.project_id); switchRecapStep("script"); analyzeProject(); }
+    activeProjId = data.project_id;
+    trProjId = data.project_id;
+    renderProjects();
+    saveAppState();
+    if (isTr) { openTranslateStudio(data.project_id); }
+    else { openRecapStudio(data.project_id); }
     st.innerText = "✅ ဗီဒီယို တင်ပြီးပါပြီ!";
     showToast("✅ ဗီဒီယို တင်ပြီးပါပြီ!");
   } catch (e) {
@@ -4518,6 +4509,9 @@ async function pollAnalyze(jobId, proj) {
     st.innerText = stData.message;
     const _exSt = document.getElementById("exportInlineStatus");
     if (_exSt) _exSt.innerText = stData.message;
+    if (document.getElementById("stAutoProgressWrap")?.style.display !== "none") {
+      setStudioAutoProgress(true, stData.message || "Processing...", 62);
+    }
     if (stData.status === "done") {
       if (proj) {
         proj.lines = stData.lines || [];
@@ -4529,8 +4523,11 @@ async function pollAnalyze(jobId, proj) {
       showToast("✅ စာသားများ ထုတ်ပြီးပါပြီ!");
       break;
     }
+    const _rcSt = document.getElementById("rcAutoScriptStatus");
+    if (_rcSt) { _rcSt.style.display = "block"; _rcSt.innerText = stData.message; }
     if (stData.status === "error") {
       localStorage.removeItem("peno_bg_job");
+      if (document.getElementById("manualPromptBox")) document.getElementById("manualPromptBox").style.display = "block";
       throw new Error(stData.message);
     }
   }
@@ -5704,17 +5701,134 @@ async function playCurrentLineVoice(forceRegen) {
 }
 
 
+// === LIVE AD BANNER & AUTO VIDEO AD CONFIG ===
+// 1) Banner Ad Key (Adsterra 320x50) - auto-refreshes each slide on its timer
+const AD_BANNER_KEY = "da325079e5412a7a4b9cb66c9b87eb76";
+const AD_BANNER_SCRIPT = "https://bancadeltempoidea.org/22/da325079e5412a7a4b9cb66c9b87eb76";
+// 2) Optional direct MP4 Video Ads (add .mp4 URLs here to auto-play one after another!)
+// Example: [{ url: "https://example.com/ad1.mp4", link: "https://example.com" }]
+const AD_VIDEO_PLAYLIST = [];
+const AD_ROTATE_MS = 10000; // Auto-switch every 10 seconds
+
+function makeAdSrcDoc(key, scriptUrl) {
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;width:320px;height:50px;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;}</style></head><body><script>atOptions={'key':'${key}','format':'iframe','height':50,'width':320,'params':{}};<\/script><script data-cfasync="false" src="${scriptUrl}"><\/script></body></html>`;
+}
+
+function loadAdFrame(idx) {
+  const frame = document.getElementById("adFrame" + idx);
+  if (!frame) return;
+  frame.srcdoc = makeAdSrcDoc(AD_BANNER_KEY, AD_BANNER_SCRIPT);
+}
+
 function fitAdBannerBox() {
   const wrap = document.getElementById("adBannerWrap");
-  const sc = document.getElementById("adBannerScaler");
-  if (!wrap || !sc) return;
+  if (!wrap) return;
   const w = wrap.clientWidth || 360;
-  const h = wrap.clientHeight || 104;
-  sc.style.transform = `translate(-50%, -50%) scale(${(w / 320).toFixed(4)}, ${(h / 50).toFixed(4)})`;
+  const h = wrap.clientHeight || 108;
+  ["adBannerScaler", "adBannerScaler1", "adBannerScaler2"].forEach(id => {
+    const sc = document.getElementById(id);
+    if (sc) sc.style.transform = `translate(-50%, -50%) scale(${(w / 320).toFixed(4)}, ${(h / 50).toFixed(4)})`;
+  });
 }
 window.addEventListener("resize", fitAdBannerBox);
 setTimeout(fitAdBannerBox, 120);
 setTimeout(fitAdBannerBox, 800);
+
+let _adIdx = 0, _adCount = 3, _adTimer = null, _adProgTimer = null, _adElapsed = 0, _adStartX = 0, _adDeltaX = 0, _adDragging = false, _adVidIdx = 0;
+
+function playNextAdVideo() {
+  const v = document.getElementById("adVideoPlayer");
+  const sc2 = document.getElementById("adBannerScaler2");
+  if (!v || !AD_VIDEO_PLAYLIST.length) {
+    if (v) v.style.display = "none";
+    if (sc2) sc2.style.display = "flex";
+    loadAdFrame(2);
+    return;
+  }
+  const item = AD_VIDEO_PLAYLIST[_adVidIdx % AD_VIDEO_PLAYLIST.length];
+  _adVidIdx = (_adVidIdx + 1) % AD_VIDEO_PLAYLIST.length;
+  v.src = item.url;
+  v.style.display = "block";
+  if (sc2) sc2.style.display = "none";
+  v.onclick = () => { if (item.link) window.open(item.link, "_blank", "noopener"); };
+  v.onended = () => goAdSlide((_adIdx + 1) % _adCount);
+  v.play().catch(() => {});
+}
+
+function goAdSlide(idx) {
+  const track = document.getElementById("adCarouselTrack");
+  const dots = document.querySelectorAll("#adCarouselDots button");
+  const pLine = document.getElementById("adProgressLine");
+  if (!track) return;
+  _adIdx = ((idx % _adCount) + _adCount) % _adCount;
+  _adElapsed = 0;
+  if (pLine) pLine.style.width = "0%";
+  track.style.transition = "transform 0.45s cubic-bezier(.22,.9,.32,1)";
+  track.style.transform = `translateX(-${_adIdx * 100}%)`;
+  dots.forEach((d, i) => {
+    d.style.width = i === _adIdx ? "18px" : "6px";
+    d.style.background = i === _adIdx ? "#fb923c" : "rgba(255,255,255,0.45)";
+  });
+  // Refresh active ad impression or play video ad on slide 2
+  if (_adIdx === 2) playNextAdVideo();
+  else loadAdFrame(_adIdx);
+}
+
+function startAdAutoPlay() {
+  clearInterval(_adTimer);
+  clearInterval(_adProgTimer);
+  _adElapsed = 0;
+  const stepMs = 250;
+  _adProgTimer = setInterval(() => {
+    if (_adDragging) return;
+    _adElapsed += stepMs;
+    const pct = Math.min(100, (_adElapsed / AD_ROTATE_MS) * 100);
+    const pLine = document.getElementById("adProgressLine");
+    if (pLine) pLine.style.width = pct + "%";
+    if (_adElapsed >= AD_ROTATE_MS) {
+      goAdSlide(_adIdx + 1);
+    }
+  }, stepMs);
+}
+
+(function initAdCarouselSwipe() {
+  const wrap = document.getElementById("adBannerWrap");
+  const track = document.getElementById("adCarouselTrack");
+  if (!wrap || !track) return;
+  // Load initial real ads immediately (no blank slots!)
+  loadAdFrame(0);
+  loadAdFrame(1);
+  if (AD_VIDEO_PLAYLIST.length) playNextAdVideo();
+  else loadAdFrame(2);
+
+  const onStart = (x) => {
+    _adDragging = true;
+    _adStartX = x;
+    _adDeltaX = 0;
+    track.style.transition = "none";
+  };
+  const onMove = (x) => {
+    if (!_adDragging) return;
+    _adDeltaX = x - _adStartX;
+    const w = wrap.clientWidth || 340;
+    const pct = (-_adIdx * 100) + (_adDeltaX / w) * 100;
+    track.style.transform = `translateX(${pct}%)`;
+  };
+  const onEnd = () => {
+    if (!_adDragging) return;
+    _adDragging = false;
+    if (_adDeltaX < -42) goAdSlide(_adIdx + 1);
+    else if (_adDeltaX > 42) goAdSlide(_adIdx - 1);
+    else goAdSlide(_adIdx);
+  };
+  wrap.addEventListener("touchstart", e => onStart(e.touches[0].clientX), { passive: true });
+  wrap.addEventListener("touchmove", e => onMove(e.touches[0].clientX), { passive: true });
+  wrap.addEventListener("touchend", onEnd);
+  wrap.addEventListener("mousedown", e => onStart(e.clientX));
+  window.addEventListener("mousemove", e => onMove(e.clientX));
+  window.addEventListener("mouseup", onEnd);
+  startAdAutoPlay();
+})();
 
 let _studioMode = "recap";
 function openTranslateStudio(id) {
@@ -5725,13 +5839,68 @@ function openStudioLangPicker() {
   if (_studioMode === "translate") openPickerSheet("trTargetLang", "trTargetLangBtn", "🌐 စာတန်းထိုး ဘာသာစကား", null);
   else openPickerSheet("recapLang", "recapLangBtn", "🌐 ဘာသာစကား ရွေးချယ်ပါ", "recapVoice");
 }
-async function runStudioAutoMode() {
-  if (_studioMode === "translate") {
-    await runVideoTranslate();
-    syncStudioLines();
+let _stAutoCanceled = false;
+function toggleStudioManualMode(on) {
+  const area = document.getElementById("manualScriptArea");
+  const btn = document.getElementById("stAutoModeBtn");
+  const hero = document.getElementById("stHeroBtnContent");
+  const helper = document.getElementById("stModeHelperText");
+  const voicesLine = document.getElementById("stVoicesHeardLine");
+  if (area) area.style.display = on ? "block" : "none";
+  if (voicesLine) voicesLine.style.display = on ? "flex" : (getActiveProj()?.lines?.length ? "flex" : "none");
+  if (btn && hero) {
+    if (on) {
+      btn.style.background = "#ffffff";
+      btn.style.color = "#111827";
+      hero.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg><span>Open ChatGPT</span>`;
+    } else {
+      btn.style.background = "";
+      btn.style.color = "";
+      hero.innerHTML = `<span>✨</span><span>Auto Mode</span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.85;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#38bdf8" style="opacity:0.9;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>`;
+    }
+  }
+  if (helper) {
+    helper.innerText = on
+      ? "Open ChatGPT / Gemini here, paste each prompt and send it yourself."
+      : "ChatGPT / Gemini answers every prompt by itself, inside the app. Turn on Manual to copy and paste yourself.";
+  }
+}
+function onHeroStudioBtnClick() {
+  const isManual = document.getElementById("manualScriptToggle")?.checked;
+  if (isManual) {
+    const prov = document.getElementById("recapProvider")?.value || "gemini";
+    window.open(prov === "openai" ? "https://chatgpt.com/" : "https://gemini.google.com/", "_blank", "noopener");
   } else {
-    await analyzeProject();
-    syncStudioLines();
+    runStudioAutoMode();
+  }
+}
+function setStudioAutoProgress(show, msg, pct) {
+  const pw = document.getElementById("stAutoProgressWrap");
+  const inf = document.getElementById("stAutoInfoNotice");
+  const pb = document.getElementById("stAutoProgressBar");
+  const pm = document.getElementById("stAutoProgressMsg");
+  if (pw) pw.style.display = show ? "block" : "none";
+  if (inf) inf.style.display = show ? "flex" : "none";
+  if (pb && pct != null) pb.style.width = pct + "%";
+  if (pm && msg) pm.innerText = msg;
+}
+function cancelStudioAutoProgress() {
+  _stAutoCanceled = true;
+  setStudioAutoProgress(false);
+}
+async function runStudioAutoMode() {
+  _stAutoCanceled = false;
+  setStudioAutoProgress(true, "Who speaks · Getting ready to listen...", 28);
+  try {
+    if (_studioMode === "translate") {
+      await runVideoTranslate();
+      syncStudioLines();
+    } else {
+      await analyzeProject();
+      syncStudioLines();
+    }
+  } finally {
+    setStudioAutoProgress(false);
   }
 }
 
@@ -5740,26 +5909,31 @@ function openStudioSheet(tab, mode) {
   const isTr = (_studioMode === "translate");
   const vTab = document.getElementById("stTab-voices");
   const segBar = document.querySelector("#studioSheetBg .studio-seg-bar");
-  if (vTab) vTab.style.display = isTr ? "none" : "flex";
-  if (segBar) segBar.style.gridTemplateColumns = isTr ? "repeat(3,1fr)" : "repeat(4,1fr)";
+  if (vTab) vTab.style.display = "flex";
+  if (segBar) segBar.style.gridTemplateColumns = "repeat(4,1fr)";
   const mPill = document.getElementById("studioModePill");
-  if (mPill) { mPill.style.display = isTr ? "none" : "inline-flex"; }
+  if (mPill) {
+    mPill.style.display = "inline-flex";
+    const rMode = document.getElementById("recapMode")?.value || "recap";
+    mPill.innerText = isTr ? "🌐 Translate ▾" : (rMode === "dub" ? "🎙️ Dub ▾" : "🎬 Recap ▾");
+  }
   const p = getActiveProj();
   if (!p) return;
   document.getElementById("studioHdrTitle").innerText = p.title || "Video Project";
   document.getElementById("studioHdrSub").innerText = `${fmtTime(p.duration)} • ${p.lines.length} lines`;
-  const pb = document.getElementById("studioPartsBadge");
-  if (pb) pb.innerText = `cc ${p.lines.length} parts`;
   const lp = document.getElementById("studioLangPill");
-  const rl = document.getElementById("recapLang")?.value || "my";
-  if (lp) lp.innerText = (rl === "en" ? "🇺🇸" : rl === "th" ? "🇹🇭" : rl === "zh" ? "🇨🇳" : rl === "ja" ? "🇯🇵" : rl === "ko" ? "🇰🇷" : "🇲🇲") + " ▾";
+  const rl = document.getElementById(isTr ? "trTargetLang" : "recapLang")?.value || "my";
+  if (lp) {
+    const flags = {my:"🇲🇲",en:"🇺🇸",th:"🇹🇭",zh:"🇨🇳",ja:"🇯🇵",ko:"🇰🇷",ms:"🇲🇾",id:"🇮🇩",vi:"🇻🇳",hi:"🇮🇳",km:"🇰🇭",lo:"🇱🇦",fil:"🇵🇭",ta:"🇮🇳",es:"🇪🇸",fr:"🇫🇷",de:"🇩🇪",pt:"🇧🇷",ru:"🇷🇺",ar:"🇸🇦",it:"🇮🇹",tr:"🇹🇷"};
+    lp.innerText = (flags[rl] || "🇲🇲") + " ▾";
+  }
   const th = document.getElementById("studioHdrThumb");
   if (th) {
     const vSrc = p.localUrl || (getApiBase() + "/project_stream/" + p.id);
     th.innerHTML = `<video src="${escHtml(vSrc)}#t=0.5" muted playsinline preload="metadata"></video>`;
   }
   syncStudioLines();
-  switchStudioTab(tab || "voices");
+  switchStudioTab(tab || "script");
   document.getElementById("studioSheetBg").classList.add("open");
 }
 function closeStudioSheet() {
@@ -5780,6 +5954,13 @@ function syncStudioLines() {
   if (vBtn && vLbl) vLbl.innerText = vBtn.querySelector(".lbl")?.innerText || "Voice";
   const cLbl = document.getElementById("studioLinesCountLbl");
   if (cLbl) cLbl.innerText = `${n}/${n} lines`;
+  const pb = document.getElementById("studioPartsBadge");
+  const langCode = (document.getElementById(_studioMode === "translate" ? "trTargetLang" : "recapLang")?.value || "my").toUpperCase();
+  if (pb) pb.innerText = `cc ${langCode} · ${n} parts ▾`;
+  const stTxt = document.getElementById("studioScriptStatusTxt");
+  if (stTxt && p) stTxt.innerText = n ? `All ${n} subtitle lines are in the prompt · 0:00–${fmtTime(p.duration)}` : "Ready to generate AI script";
+  const vh = document.getElementById("stVoicesHeardLine");
+  if (vh) vh.style.display = (n || document.getElementById("manualScriptToggle")?.checked) ? "flex" : "none";
   const eLbl = document.getElementById("studioEditorReadyLbl");
   if (eLbl) eLbl.innerText = n ? `✓ All ${n} voices are ready` : "⚠️ Script အရင်ထုတ်ပါ";
   const emptyMsg = `<div style="text-align:center;color:var(--muted);padding:18px;font-size:11.5px;">Script စာသား မရှိသေးပါ — ✨ Script Tab မှာ AI စာသားထုတ်ပါ</div>`;
