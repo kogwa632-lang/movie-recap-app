@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700;900&family=Noto+Serif+Myanmar:wght@400;700;900&family=Padauk:wght@400;700&family=Tharlon&display=swap" rel="stylesheet">
 <link href="https://mmtypeface.vercel.app/api?family=Pyidaungsu:wght@400;700" rel="stylesheet">
 <style>
+  html, body, .studio-sheet, .studio-body, .ed-overlay, .ed-dock-body { overscroll-behavior: none; overscroll-behavior-y: contain; }
+  .studio-sheet, .studio-body, .studio-pane { overflow-x: hidden; max-width: 100%; }
   @font-face { font-family: 'Akkhayar Space'; src: url('https://huggingface.co/amkyawdev/zero-onnx-myanmar/resolve/main/Akkhayar-Space-Regular.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'Akkhayar Brush'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/2024/AkkhayarBrush-Regular.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'Cherry Unicode'; src: url('https://raw.githubusercontent.com/AungMyoKyaw/Myanmar-Unicode-Fonts/master/CherryUnicode/Cherry_Unicode.ttf') format('truetype'); font-display: swap; }
@@ -1221,24 +1223,15 @@
 
         <div id="aiSubControls">
           <label style="margin-top:0;margin-bottom:6px;" data-my="🔤 မြန်မာဖောင့်" data-en="🔤 Myanmar Font">🔤 မြန်မာဖောင့်</label>
-          <div class="font-card-grid" id="aiFontGrid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
-            <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickAiFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Noto Serif</div></button>
-            <button type="button" class="font-card" data-ff="padauk_bold" onclick="pickAiFont('padauk_bold', this)" style="font-family:'Padauk',sans-serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Padauk</div></button>
-            <button type="button" class="font-card" data-ff="tharlon" onclick="pickAiFont('tharlon', this)" style="font-family:'Tharlon',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Tharlon</div></button>
-            <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickAiFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:900;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Noto Bold</div></button>
-            <button type="button" class="font-card" data-ff="pyidaungsu" onclick="pickAiFont('pyidaungsu', this)" style="font-family:'Pyidaungsu',sans-serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Pyidaungsu</div></button>
-            <button type="button" class="font-card" data-ff="akkhayar_space" onclick="pickAiFont('akkhayar_space', this)" style="font-family:'Akkhayar Space',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Akkhayar</div></button>
-            <button type="button" class="font-card" data-ff="akkhayar_brush" onclick="pickAiFont('akkhayar_brush', this)" style="font-family:'Akkhayar Brush',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Brush</div></button>
-            <button type="button" class="font-card" data-ff="cherry_unicode" onclick="pickAiFont('cherry_unicode', this)" style="font-family:'Cherry Unicode',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Cherry</div></button>
+                    <div class="font-card-grid" id="aiFontGrid" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px;">
+            <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickAiFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Serif</div></button>
+            <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickAiFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:900;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Bold</div></button>
             <button type="button" class="font-card" data-ff="myanmar_square" onclick="pickAiFont('myanmar_square', this)" style="font-family:'Myanmar Square',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square</div></button>
-            <button type="button" class="font-card" data-ff="yoeyar_one" onclick="pickAiFont('yoeyar_one', this)" style="font-family:'YoeYar One',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">YoeYar</div></button>
-            <button type="button" class="font-card" data-ff="burmese_handwriting" onclick="pickAiFont('burmese_handwriting', this)" style="font-family:'Burmese Handwriting',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Handwriting</div></button>
-            <button type="button" class="font-card" data-ff="sm10_mingalar" onclick="pickAiFont('sm10_mingalar', this)" style="font-family:'SM10 Mingalar',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Mingalar</div></button>
             <button type="button" class="font-card" data-ff="myanmar_black" onclick="pickAiFont('myanmar_black', this)" style="font-family:'Myanmar Black',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Black Box</div></button>
             <button type="button" class="font-card" data-ff="myanmar_headone" onclick="pickAiFont('myanmar_headone', this)" style="font-family:'Myanmar HeadOne',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">HeadOne</div></button>
-            <button type="button" class="font-card" data-ff="sm08_antivirus" onclick="pickAiFont('sm08_antivirus', this)" style="font-family:'SM08 AntiVirus',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">AntiVirus</div></button>
-            <button type="button" class="font-card" data-ff="ot_chiangmai" onclick="pickAiFont('ot_chiangmai', this)" style="font-family:'ChiangMai',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">ChiangMai</div></button>
-            <button type="button" class="font-card" data-ff="myanmar_square_light" onclick="pickAiFont('myanmar_square_light', this)" style="font-family:'Square Light',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square Lt</div></button>
+            <button type="button" class="font-card" data-ff="akkhayar_brush" onclick="pickAiFont('akkhayar_brush', this)" style="font-family:'Akkhayar Brush',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Brush</div></button>
+            <button type="button" class="font-card" data-ff="burmese_handwriting" onclick="pickAiFont('burmese_handwriting', this)" style="font-family:'Burmese Handwriting',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Handwriting</div></button>
+            <button type="button" class="font-card" data-ff="sm08_antivirus" onclick="pickAiFont('sm08_antivirus', this)" style="font-family:'SM08 AntiVirus',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Sharp</div></button>
           </div>
 
           <div class="cap-row" style="margin-bottom:8px;">
@@ -1526,12 +1519,12 @@
           <button type="button" class="studio-mode-pill" id="stSpeedPill" onclick="cycleStudioSpeed()" style="background:rgba(249,115,22,0.14);border-color:rgba(249,115,22,0.35);color:#fb923c;">⚡ Speed 1.0x ▾</button>
           <button type="button" class="studio-mode-pill" id="stPitchPill" onclick="cycleStudioPitch()">🎚️ Pitch 1.0x ▾</button>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
-          <button type="button" class="picker-trigger" style="flex:1;border-radius:99px;" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn')">
-            <span class="lbl" id="studioVoiceLbl">🌸 နီလာ (နူးညံ့သံ)</span><span>▾</span>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;width:100%;min-width:0;box-sizing:border-box;">
+          <button type="button" class="picker-trigger" style="flex:1;min-width:0;overflow:hidden;border-radius:99px;padding:0 12px;height:38px;" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn')">
+            <span class="lbl" id="studioVoiceLbl" style="min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;">🌸 နီလာ (နူးညံ့သံ)</span><span style="flex-shrink:0;margin-left:4px;">▾</span>
           </button>
-          <button type="button" class="ed-topbar-ico" onclick="previewVoice()" title="Preview Voice" style="width:38px;height:38px;">🔊</button>
-          <button type="button" class="ed-export-btn" id="stGenVoicesBtn" onclick="generateStudioVoices()" style="height:38px;padding:0 14px;" data-my="🎙️ ထုတ်" data-en="🎙️ Generate">🎙️ ထုတ်</button>
+          <button type="button" class="ed-topbar-ico" onclick="previewVoice()" title="Preview Voice" style="width:38px;height:38px;flex-shrink:0;">🔊</button>
+          <button type="button" class="ed-export-btn" id="stGenVoicesBtn" onclick="generateStudioVoices()" style="height:38px;padding:0 12px;flex-shrink:0;white-space:nowrap;" data-my="🎙️ ထုတ်" data-en="🎙️ Generate">🎙️ ထုတ်</button>
         </div>
         <div style="display:none;">
           <input type="range" id="stSpeedRange" min="0.85" max="1.35" step="0.05" value="1.00">
@@ -1787,24 +1780,15 @@
           </div>
         </div>
         <label style="margin-bottom:6px;margin-top:2px;">Font</label>
-        <div class="font-card-grid" style="grid-template-columns:repeat(3,1fr);">
-          <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Noto Serif</div></button>
-          <button type="button" class="font-card" data-ff="padauk_bold" onclick="pickCapFont('padauk_bold', this)" style="font-family:'Padauk',sans-serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Padauk</div></button>
-          <button type="button" class="font-card" data-ff="tharlon" onclick="pickCapFont('tharlon', this)" style="font-family:'Tharlon',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Tharlon</div></button>
-          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:900;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Noto Bold</div></button>
-          <button type="button" class="font-card" data-ff="pyidaungsu" onclick="pickCapFont('pyidaungsu', this)" style="font-family:'Pyidaungsu',sans-serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Pyidaungsu</div></button>
-          <button type="button" class="font-card" data-ff="akkhayar_space" onclick="pickCapFont('akkhayar_space', this)" style="font-family:'Akkhayar Space',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Akkhayar</div></button>
-          <button type="button" class="font-card" data-ff="akkhayar_brush" onclick="pickCapFont('akkhayar_brush', this)" style="font-family:'Akkhayar Brush',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Brush</div></button>
-          <button type="button" class="font-card" data-ff="cherry_unicode" onclick="pickCapFont('cherry_unicode', this)" style="font-family:'Cherry Unicode',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Cherry</div></button>
+                <div class="font-card-grid" style="grid-template-columns:repeat(4,1fr);">
+          <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Serif</div></button>
+          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:900;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Bold</div></button>
           <button type="button" class="font-card" data-ff="myanmar_square" onclick="pickCapFont('myanmar_square', this)" style="font-family:'Myanmar Square',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square</div></button>
-          <button type="button" class="font-card" data-ff="yoeyar_one" onclick="pickCapFont('yoeyar_one', this)" style="font-family:'YoeYar One',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">YoeYar</div></button>
-          <button type="button" class="font-card" data-ff="burmese_handwriting" onclick="pickCapFont('burmese_handwriting', this)" style="font-family:'Burmese Handwriting',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Handwriting</div></button>
-          <button type="button" class="font-card" data-ff="sm10_mingalar" onclick="pickCapFont('sm10_mingalar', this)" style="font-family:'SM10 Mingalar',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Mingalar</div></button>
           <button type="button" class="font-card" data-ff="myanmar_black" onclick="pickCapFont('myanmar_black', this)" style="font-family:'Myanmar Black',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Black Box</div></button>
           <button type="button" class="font-card" data-ff="myanmar_headone" onclick="pickCapFont('myanmar_headone', this)" style="font-family:'Myanmar HeadOne',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">HeadOne</div></button>
-          <button type="button" class="font-card" data-ff="sm08_antivirus" onclick="pickCapFont('sm08_antivirus', this)" style="font-family:'SM08 AntiVirus',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">AntiVirus</div></button>
-          <button type="button" class="font-card" data-ff="ot_chiangmai" onclick="pickCapFont('ot_chiangmai', this)" style="font-family:'ChiangMai',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">ChiangMai</div></button>
-          <button type="button" class="font-card" data-ff="myanmar_square_light" onclick="pickCapFont('myanmar_square_light', this)" style="font-family:'Square Light',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square Lt</div></button>
+          <button type="button" class="font-card" data-ff="akkhayar_brush" onclick="pickCapFont('akkhayar_brush', this)" style="font-family:'Akkhayar Brush',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Brush</div></button>
+          <button type="button" class="font-card" data-ff="burmese_handwriting" onclick="pickCapFont('burmese_handwriting', this)" style="font-family:'Burmese Handwriting',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Handwriting</div></button>
+          <button type="button" class="font-card" data-ff="sm08_antivirus" onclick="pickCapFont('sm08_antivirus', this)" style="font-family:'SM08 AntiVirus',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Sharp</div></button>
         </div>
         <div class="cap-row">
           <span class="cap-lbl">Size</span>
@@ -5909,8 +5893,8 @@ function openStudioSheet(tab, mode) {
   const isTr = (_studioMode === "translate");
   const vTab = document.getElementById("stTab-voices");
   const segBar = document.querySelector("#studioSheetBg .studio-seg-bar");
-  if (vTab) vTab.style.display = "flex";
-  if (segBar) segBar.style.gridTemplateColumns = "repeat(4,1fr)";
+  if (vTab) vTab.style.display = isTr ? "none" : "flex";
+  if (segBar) segBar.style.gridTemplateColumns = isTr ? "repeat(3,1fr)" : "repeat(4,1fr)";
   const mPill = document.getElementById("studioModePill");
   if (mPill) {
     mPill.style.display = "inline-flex";
@@ -6046,10 +6030,11 @@ async function generateStudioVoices() {
   }
   const useCustom = !!document.getElementById("useCustomAudio")?.checked;
   const useClone = !!document.getElementById("useVoiceClone")?.checked;
-  if (useCustom && _activeCustomVoiceId) {
+  const selVoiceVal = document.getElementById("recapVoice")?.value || "";
+  if ((useCustom && _activeCustomVoiceId) || selVoiceVal.startsWith("custom_")) {
     if (st) st.innerText = "🎤 ကိုယ်ပိုင်အသံဖိုင် တိုက်ရိုက်သုံးရန် အသင့်ဖြစ်ပါပြီ!";
     if (badge) { badge.innerText = `✓ Custom Voice`; badge.style.color = "#22c55e"; }
-    playCustomVoiceById(_activeCustomVoiceId);
+    if (_activeCustomVoiceId) playCustomVoiceById(_activeCustomVoiceId);
     showToast("🎤 ကိုယ်ပိုင်အသံဖြင့် ဗီဒီယိုထုတ်ရန် အသင့်ဖြစ်ပါပြီ!");
     return;
   }
