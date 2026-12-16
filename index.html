@@ -12,8 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700;900&family=Noto+Serif+Myanmar:wght@400;700;900&family=Padauk:wght@400;700&family=Tharlon&display=swap" rel="stylesheet">
 <link href="https://mmtypeface.vercel.app/api?family=Pyidaungsu:wght@400;700" rel="stylesheet">
 <style>
-  html, body, .studio-sheet, .studio-body, .ed-overlay, .ed-dock-body { overscroll-behavior: none; overscroll-behavior-y: contain; }
-  .studio-sheet, .studio-body, .studio-pane { overflow-x: hidden; max-width: 100%; }
+  html, body { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: none; }
+  .studio-body, .ed-dock-body { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior-y: contain; }
+  .studio-sheet, .studio-pane { max-width: 100%; }
   @font-face { font-family: 'Akkhayar Space'; src: url('https://huggingface.co/amkyawdev/zero-onnx-myanmar/resolve/main/Akkhayar-Space-Regular.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'Akkhayar Brush'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/2024/AkkhayarBrush-Regular.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'Cherry Unicode'; src: url('https://raw.githubusercontent.com/AungMyoKyaw/Myanmar-Unicode-Fonts/master/CherryUnicode/Cherry_Unicode.ttf') format('truetype'); font-display: swap; }
