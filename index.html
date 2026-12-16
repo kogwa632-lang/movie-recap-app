@@ -9,8 +9,21 @@
 <title>PENO AI STUDIO PRO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Serif+Myanmar:wght@400;700&family=Padauk:wght@400;700&family=Tharlon&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700;900&family=Noto+Serif+Myanmar:wght@400;700;900&family=Padauk:wght@400;700&family=Tharlon&display=swap" rel="stylesheet">
+<link href="https://mmtypeface.vercel.app/api?family=Pyidaungsu:wght@400;700" rel="stylesheet">
 <style>
+  @font-face { font-family: 'Akkhayar Space'; src: url('https://huggingface.co/amkyawdev/zero-onnx-myanmar/resolve/main/Akkhayar-Space-Regular.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Akkhayar Brush'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/2024/AkkhayarBrush-Regular.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Cherry Unicode'; src: url('https://raw.githubusercontent.com/AungMyoKyaw/Myanmar-Unicode-Fonts/master/CherryUnicode/Cherry_Unicode.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Myanmar Square'; src: url('https://raw.githubusercontent.com/AungMyoKyaw/Myanmar-Unicode-Fonts/master/MyanmarSquare/MyanmarSquare.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'YoeYar One'; src: url('https://raw.githubusercontent.com/AungMyoKyaw/Myanmar-Unicode-Fonts/master/YoeYarOne/YoeYar-One%20Regular.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Burmese Handwriting'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/Unicode/2023/Burmese-Handwriting.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'SM10 Mingalar'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/2024/SM10_Mingalar-Regular.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Myanmar Black'; src: url('https://raw.githubusercontent.com/AungMyoKyaw/Myanmar-Unicode-Fonts/master/MyanmarBlack/MyanmarBlack.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Myanmar HeadOne'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/2024/MyanmarHeadOne.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'SM08 AntiVirus'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/2024/SM08_AntiVirus-Regular.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'ChiangMai'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/2024/OTFree01_ChiangMai-Regular.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Square Light'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/Unicode/MyanmarSquareLight.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'PenoAJ27'; src: url('/api/fonts/aj27.ttf?v=2') format('truetype'); font-display: swap; }
   @font-face { font-family: 'PenoAkkhayar'; src: url('/api/fonts/akkhayar_brush.ttf?v=2') format('truetype'); font-display: swap; }
   @font-face { font-family: 'PenoHoliday'; src: url('/api/fonts/myanmar_holiday.ttf?v=2') format('truetype'); font-display: swap; }
@@ -867,6 +880,21 @@
 
   <!-- TAB 1: HOME / VIDEOS (CLEAN 6868.jpg STYLE) -->
   <div id="panel-recap" class="panel active">
+    <div id="adBannerWrap" style="position:relative;width:100%;height:104px;margin:0 0 12px;padding:0;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,0.28);">
+      <div id="adBannerScaler" style="position:absolute;left:50%;top:50%;width:320px;height:50px;transform:translate(-50%,-50%) scale(1.15,2.08);transform-origin:center center;display:flex;align-items:center;justify-content:center;">
+        <script>
+          atOptions = {
+            'key' : 'da325079e5412a7a4b9cb66c9b87eb76',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bancadeltempoidea.org/22/da325079e5412a7a4b9cb66c9b87eb76"></script>
+      </div>
+    </div>
+
     <!-- STEP 1: CLEAN HOME (Paste link + Video List) -->
     <div id="rcPane-video">
       <div class="link-bar" style="margin-bottom:10px;">
@@ -967,20 +995,8 @@
       <div class="box-title">၃။ အသံ ရွေးချယ် &amp; ထုတ်ရန်</div>
       <label data-my="🎙️ အသံ (Voice)" data-en="🎙️ Voice">🎙️ အသံ (Voice)</label>
       <select id="recapVoice" style="display:none;" onchange="saveAppState()">
-        <option value="peno_girl" selected>🌸 Peno Girl (လူငယ် ကြည်လင်စွဲဆောင်မှုရှိ Recap)</option>
-        <option value="peno_boy">🔥 Peno Boy (လူငယ် ယောကျ်ားပီသ Movie Recap)</option>
-        <option value="nilar_normal">👩 နီလာ · Edge Free (မ)</option>
-        <option value="thiha_normal">👨 သီဟ · Edge Free (ကျား)</option>
-        <option value="gem_zawzaw">🎙️ ဇော်ဇော် · Gemini Free (ကျား)</option>
-        <option value="gem_kyawkyaw">🎬 ကျော်ကျော် · Gemini Free (ကျား)</option>
-        <option value="gem_aungaung">⚡ အောင်အောင် · Gemini Free (ကျား)</option>
-        <option value="gem_thura">🦁 သူရ · Gemini Free (ကျား)</option>
-        <option value="gem_minmin">🌙 မင်းမင်း · Gemini Free (ကျား)</option>
-        <option value="gem_yeye">🔥 ရဲရဲ · Gemini Free (ကျား)</option>
-        <option value="gem_khinkhin">🌸 ခင်ခင် · Gemini Free (မ)</option>
-        <option value="gem_hninhnin">✨ နှင်းနှင်း · Gemini Free (မ)</option>
-        <option value="gem_susu">💫 ဆုဆု · Gemini Free (မ)</option>
-        <option value="gem_thida">🌙 သီတာ · Gemini Free (မ)</option>
+        <option value="nilar_normal" selected>👩 နီလာ (မ) · Free</option>
+        <option value="thiha_normal">👨 သီဟ (ကျား) · Free</option>
         <option value="en_female">🇬🇧 English Female (Ava)</option>
         <option value="en_male">🇬🇧 English Male (Andrew)</option>
         <option value="th_female">🇹🇭 Thai Female</option>
@@ -1222,11 +1238,12 @@
           </button>
         </div>
         <div>
-          <label style="margin-top:0;" data-my="🤖 Script AI" data-en="🤖 Script AI">🤖 Script AI</label>
-          <select id="aiProvider" onchange="saveAppState()" style="border-radius:99px;">
-            <option value="gemini">Gemini 3.5 Flash</option>
-            <option value="openai">ChatGPT / Groq</option>
-          </select>
+          <label style="margin-top:0;" data-my="🤖 AI ရွေးရန်" data-en="🤖 AI App">🤖 AI App</label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="seg-opt active" id="aiEng-gemini" onclick="pickAiEngine('gemini',this)" style="flex:1;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:7px 6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg><span>Gemini</span></button>
+            <button type="button" class="seg-opt" id="aiEng-openai" onclick="pickAiEngine('openai',this)" style="flex:1;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:7px 6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg><span>ChatGPT</span></button>
+          </div>
+          <select id="aiProvider" style="display:none;"><option value="gemini" selected>Gemini</option><option value="openai">ChatGPT</option></select>
         </div>
       </div>
 
@@ -1260,8 +1277,86 @@
         </div>
       </div>
 
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <label style="margin:0;font-weight:700;" data-my="💬 စာတန်းထိုး (Subtitles)" data-en="💬 Subtitles">💬 စာတန်းထိုး (Subtitles)</label>
+          <label class="st-switch">
+            <span data-my="ဖွင့်" data-en="On">ဖွင့်</span>
+            <input type="checkbox" id="aiSubShow" checked onchange="document.getElementById('aiSubControls').style.display=this.checked?'block':'none';saveAppState()">
+            <span class="st-switch-track"></span>
+          </label>
+        </div>
+
+        <div id="aiSubControls">
+          <label style="margin-top:0;margin-bottom:6px;" data-my="🔤 မြန်မာဖောင့်" data-en="🔤 Myanmar Font">🔤 မြန်မာဖောင့်</label>
+          <div class="font-card-grid" id="aiFontGrid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+            <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickAiFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Noto Serif</div></button>
+            <button type="button" class="font-card" data-ff="padauk_bold" onclick="pickAiFont('padauk_bold', this)" style="font-family:'Padauk',sans-serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Padauk</div></button>
+            <button type="button" class="font-card" data-ff="tharlon" onclick="pickAiFont('tharlon', this)" style="font-family:'Tharlon',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Tharlon</div></button>
+            <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickAiFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:900;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Noto Bold</div></button>
+            <button type="button" class="font-card" data-ff="pyidaungsu" onclick="pickAiFont('pyidaungsu', this)" style="font-family:'Pyidaungsu',sans-serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Pyidaungsu</div></button>
+            <button type="button" class="font-card" data-ff="akkhayar_space" onclick="pickAiFont('akkhayar_space', this)" style="font-family:'Akkhayar Space',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Akkhayar</div></button>
+            <button type="button" class="font-card" data-ff="akkhayar_brush" onclick="pickAiFont('akkhayar_brush', this)" style="font-family:'Akkhayar Brush',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Brush</div></button>
+            <button type="button" class="font-card" data-ff="cherry_unicode" onclick="pickAiFont('cherry_unicode', this)" style="font-family:'Cherry Unicode',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Cherry</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_square" onclick="pickAiFont('myanmar_square', this)" style="font-family:'Myanmar Square',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square</div></button>
+            <button type="button" class="font-card" data-ff="yoeyar_one" onclick="pickAiFont('yoeyar_one', this)" style="font-family:'YoeYar One',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">YoeYar</div></button>
+            <button type="button" class="font-card" data-ff="burmese_handwriting" onclick="pickAiFont('burmese_handwriting', this)" style="font-family:'Burmese Handwriting',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Handwriting</div></button>
+            <button type="button" class="font-card" data-ff="sm10_mingalar" onclick="pickAiFont('sm10_mingalar', this)" style="font-family:'SM10 Mingalar',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Mingalar</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_black" onclick="pickAiFont('myanmar_black', this)" style="font-family:'Myanmar Black',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Black Box</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_headone" onclick="pickAiFont('myanmar_headone', this)" style="font-family:'Myanmar HeadOne',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">HeadOne</div></button>
+            <button type="button" class="font-card" data-ff="sm08_antivirus" onclick="pickAiFont('sm08_antivirus', this)" style="font-family:'SM08 AntiVirus',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">AntiVirus</div></button>
+            <button type="button" class="font-card" data-ff="ot_chiangmai" onclick="pickAiFont('ot_chiangmai', this)" style="font-family:'ChiangMai',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">ChiangMai</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_square_light" onclick="pickAiFont('myanmar_square_light', this)" style="font-family:'Square Light',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square Lt</div></button>
+          </div>
+
+          <div class="cap-row" style="margin-bottom:8px;">
+            <span class="cap-lbl" data-my="စာသားအရောင်" data-en="Text Color">စာသားအရောင်</span>
+            <div class="swatch-row" id="aiColorSwatches">
+              <button type="button" class="swatch-dot active" data-col="#FFFFFF" style="background:#FFFFFF;" onclick="setAiSubColor('#FFFFFF', this)"></button>
+              <button type="button" class="swatch-dot" data-col="#FACC15" style="background:#FACC15;" onclick="setAiSubColor('#FACC15', this)"></button>
+              <button type="button" class="swatch-dot" data-col="#F97316" style="background:#F97316;" onclick="setAiSubColor('#F97316', this)"></button>
+              <button type="button" class="swatch-dot" data-col="#22C55E" style="background:#22C55E;" onclick="setAiSubColor('#22C55E', this)"></button>
+              <button type="button" class="swatch-dot" data-col="#38BDF8" style="background:#38BDF8;" onclick="setAiSubColor('#38BDF8', this)"></button>
+              <button type="button" class="swatch-dot" data-col="#EC4899" style="background:#EC4899;" onclick="setAiSubColor('#EC4899', this)"></button>
+            </div>
+          </div>
+
+          <label style="margin-top:0;margin-bottom:6px;" data-my="နောက်ခံ အရောင်" data-en="Background Color">နောက်ခံ အရောင်</label>
+          <div class="swatch-row" id="aiBgSwatches" style="flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <button type="button" class="swatch-dot active" data-bg="#000000" style="width:28px;height:28px;background:#111827;" onclick="setAiSubBgColor('#000000', this)" title="Black"></button>
+            <button type="button" class="swatch-dot" data-bg="#4B5563" style="width:28px;height:28px;background:#4B5563;" onclick="setAiSubBgColor('#4B5563', this)" title="Gray"></button>
+            <button type="button" class="swatch-dot" data-bg="#1D4ED8" style="width:28px;height:28px;background:#1D4ED8;" onclick="setAiSubBgColor('#1D4ED8', this)" title="Blue"></button>
+            <button type="button" class="swatch-dot" data-bg="#DC2626" style="width:28px;height:28px;background:#DC2626;" onclick="setAiSubBgColor('#DC2626', this)" title="Red"></button>
+            <button type="button" class="swatch-dot" data-bg="#6D28D9" style="width:28px;height:28px;background:#6D28D9;" onclick="setAiSubBgColor('#6D28D9', this)" title="Purple"></button>
+            <button type="button" class="swatch-dot" data-bg="#15803D" style="width:28px;height:28px;background:#15803D;" onclick="setAiSubBgColor('#15803D', this)" title="Green"></button>
+            <button type="button" class="swatch-dot" data-bg="#FACC15" style="width:28px;height:28px;background:#FACC15;" onclick="setAiSubBgColor('#FACC15', this)" title="Yellow"></button>
+            <button type="button" class="swatch-dot" data-bg="#FFFFFF" style="width:28px;height:28px;background:#FFFFFF;" onclick="setAiSubBgColor('#FFFFFF', this)" title="White"></button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:11.5px;color:var(--muted);" data-my="နောက်ခံ အထူ" data-en="Background Opacity">နောက်ခံ အထူ</span>
+            <span id="aiSubOpVal" style="font-size:11.5px;font-weight:700;color:var(--text);">60%</span>
+          </div>
+          <input type="range" id="aiSubBgOpacity" min="0" max="100" step="5" value="60" oninput="updateAiSubPreview();saveAppState()" style="width:100%;margin-bottom:10px;accent-color:#a855f7;">
+
+          <div style="background:rgba(148,163,184,0.16);border:1px solid var(--border);border-radius:14px;padding:16px 10px;text-align:center;margin-bottom:10px;">
+            <span id="aiSubPreviewPill" style="display:inline-block;padding:6px 14px;border-radius:8px;font-family:'Noto Serif Myanmar',serif;font-weight:700;font-size:22px;color:#FFFFFF;background:rgba(0,0,0,0.6);line-height:1.45;">မြန်မာစာတန်း နမူနာ</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:11.5px;color:var(--muted);white-space:nowrap;">Font Size</span>
+            <input type="range" id="aiFontSize" min="14" max="38" step="2" value="24" oninput="updateAiSubPreview();saveAppState()" style="flex:1;accent-color:#2dd4bf;">
+            <span id="aiFontSizeVal" style="font-size:12px;font-weight:700;color:var(--text);min-width:22px;text-align:right;">24</span>
+          </div>
+        </div>
+      </div>
+
+      <input type="hidden" id="aiFontFamily" value="noto_serif_bold">
+      <input type="hidden" id="aiSubColor" value="#FFFFFF">
+      <input type="hidden" id="aiSubBgColor" value="#000000">
+
       <div style="display:none;">
-        <select id="aiLang" onchange="syncVoiceToLang('aiLang','aiVoice');saveAppState()">
+        <select id="aiLang" onchange="syncVoiceToLang('aiLang','aiVoice');updateAiSubPreview();saveAppState()">
           <option value="my" selected>🇲🇲 မြန်မာ (Burmese)</option>
           <option value="en">🇬🇧 English</option>
           <option value="th">🇹🇭 ไทย (Thai)</option>
@@ -1286,15 +1381,41 @@
           <option value="tr">🇹🇷 Türkçe (Turkish)</option>
         </select>
         <select id="aiVoice" onchange="saveAppState()">
-          <option value="nilar_normal" selected>👩 နီလာ (မ)</option>
-          <option value="thiha_normal">👨 သီဟ (ကျား)</option>
+          <option value="nilar_normal" selected>👩 နီလာ (မ) · Free</option>
+          <option value="thiha_normal">👨 သီဟ (ကျား) · Free</option>
+          <option value="en_female">🇬🇧 English Female (Ava)</option>
+          <option value="en_male">🇬🇧 English Male (Andrew)</option>
+          <option value="th_female">🇹🇭 Thai Female</option>
+          <option value="th_male">🇹🇭 Thai Male</option>
+          <option value="zh_female">🇨🇳 Chinese Female</option>
+          <option value="zh_male">🇨🇳 Chinese Male</option>
+          <option value="ja_female">🇯🇵 Japanese Female</option>
+          <option value="ja_male">🇯🇵 Japanese Male</option>
+          <option value="ko_female">🇰🇷 Korean Female</option>
+          <option value="ko_male">🇰🇷 Korean Male</option>
         </select>
         <select id="aiAspect" onchange="saveAppState()"><option value="9:16" selected>9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select>
         <select id="aiScenes" onchange="saveAppState()"><option value="4">4</option><option value="8" selected>8</option><option value="12">12</option></select>
       </div>
     </div>
 
-    <button class="st-hero-btn" id="aiBtn" onclick="generateVideo()" style="width:100%;margin-top:2px;" data-my="✨ AI ဗီဒီယို ဖန်တီးမည်" data-en="✨ Generate AI Video">✨ AI ဗီဒီယို ဖန်တီးမည်</button>
+    <div style="display:flex;align-items:center;gap:10px;margin:6px 0 8px;">
+      <button class="st-hero-btn" id="aiBtn" onclick="generateVideo()" style="flex:1;" data-my="✨ Auto ထုတ်မည်" data-en="✨ Auto Generate">✨ Auto ထုတ်မည်</button>
+      <label class="st-switch">
+        <span data-my="ကိုယ့်ဘာသာ" data-en="Manual">ကိုယ့်ဘာသာ</span>
+        <input type="checkbox" id="aiManualToggle" onchange="document.getElementById('aiManualArea').style.display=this.checked?'block':'none';">
+        <span class="st-switch-track"></span>
+      </label>
+    </div>
+    <div id="aiManualArea" class="box" style="display:none;border-radius:16px;padding:12px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+        <button type="button" class="btn" style="margin:0;flex:1;background:linear-gradient(135deg,#c2410c,#9a3412);" onclick="copyAiManualPrompt()" data-my="📋 Prompt ကူးယူ" data-en="📋 Copy Prompt">📋 Prompt ကူးယူ</button>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ed-topbar-ico" style="width:36px;height:36px;text-decoration:none;color:#10a37f;" title="Open ChatGPT"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg></a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="ed-topbar-ico" style="width:36px;height:36px;text-decoration:none;color:#38bdf8;" title="Open Gemini"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg></a>
+      </div>
+      <textarea id="aiManualScript" placeholder="ChatGPT / Gemini မှ ရလာတဲ့ ဇာတ်ညွှန်းကို ဒီမှာ Paste ထည့်ပြီး Auto ထုတ်မည် နှိပ်ပါ..." data-ph-my="ChatGPT / Gemini မှ ရလာတဲ့ ဇာတ်ညွှန်းကို ဒီမှာ Paste ထည့်ပြီး Auto ထုတ်မည် နှိပ်ပါ..." data-ph-en="Paste the script from ChatGPT / Gemini here, then tap Auto Generate..." style="min-height:74px;border-radius:12px;"></textarea>
+    </div>
+    <div id="aiStatus" style="font-size:11.5px;color:var(--accent-cyan);text-align:center;min-height:16px;margin-bottom:4px;"></div>
   </div>
 
   <!-- TAB 2B: LIVE SPORTS (FOOTBALL & BOXING) -->
@@ -1407,8 +1528,10 @@
 
         <div id="studioScriptStatus" style="font-size:11.5px;color:#22c55e;font-weight:700;margin-bottom:10px;">✓ Ready to generate AI script</div>
 
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
           <button type="button" class="st-hero-btn" id="stAutoModeBtn" onclick="runStudioAutoMode()" data-my="✨ Auto AI စာသားထုတ်" data-en="✨ Auto Mode">✨ Auto Mode</button>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ed-topbar-ico" style="width:40px;height:40px;text-decoration:none;color:#10a37f;border-color:rgba(16,163,127,0.4);" title="ChatGPT"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg></a>
+          <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="ed-topbar-ico" style="width:40px;height:40px;text-decoration:none;color:#38bdf8;border-color:rgba(56,189,248,0.4);" title="Gemini"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg></a>
           <label class="st-switch">
             <span data-my="Manual" data-en="Manual">Manual</span>
             <input type="checkbox" id="manualScriptToggle" onchange="document.getElementById('manualScriptArea').style.display=this.checked?'block':'none';">
@@ -1421,8 +1544,8 @@
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
             <span class="line-num" style="margin-top:0;border-radius:99px;">1</span>
             <button type="button" class="btn" id="stCopyPromptBtn" style="margin-top:0;flex:1;background:linear-gradient(135deg,#c2410c,#9a3412);" onclick="copyStudioManualPrompt()">📋 Copy prompt</button>
-            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:36px;height:36px;" title="Open ChatGPT">🌀</a>
-            <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:36px;height:36px;" title="Open Gemini">✦</a>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:36px;height:36px;" title="Open ChatGPT" style="text-decoration:none;width:36px;height:36px;color:#10a37f;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg></a>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="icon-btn" style="text-decoration:none;width:36px;height:36px;" title="Open Gemini" style="text-decoration:none;width:36px;height:36px;color:#38bdf8;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg></a>
           </div>
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
             <span class="line-num" style="margin-top:0;border-radius:99px;">2</span>
@@ -1617,9 +1740,7 @@
   <div class="editor-topbar" style="padding:8px 10px;">
     <button type="button" class="ed-topbar-ico" onclick="closeEditor()" title="Back">←</button>
     <div id="edProjTitle" style="flex:1;min-width:0;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);">Pro Video Editor</div>
-    <button type="button" class="ed-topbar-ico active" id="edQuickCC" onclick="openEdDock('cc')" title="Captions">CC</button>
     <button type="button" class="ed-topbar-ico" id="edQuickMute" onclick="toggleEdMute()" title="Original Audio">🔇</button>
-    <button type="button" class="ed-topbar-ico" id="edQuickBorder" onclick="openEdDock('border')" title="Border">⬜</button>
     <button type="button" class="ed-export-btn" onclick="exportFromEditor()">⬆️ <span data-my="ထုတ်" data-en="Export">Export</span></button>
   </div>
 
@@ -1703,15 +1824,24 @@
           </div>
         </div>
         <label style="margin-bottom:6px;margin-top:2px;">Font</label>
-        <div class="font-card-grid" style="grid-template-columns:repeat(4,1fr);">
-          <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">တစ်နာရီ</button>
-          <button type="button" class="font-card" data-ff="aj27" onclick="pickCapFont('aj27', this)" style="font-family:'PenoAJ27',sans-serif;">AJ 27</button>
-          <button type="button" class="font-card" data-ff="akkhayar_brush" onclick="pickCapFont('akkhayar_brush', this)" style="font-family:'PenoAkkhayar',sans-serif;">အက္ခရာ</button>
-          <button type="button" class="font-card" data-ff="myanmar_holiday" onclick="pickCapFont('myanmar_holiday', this)" style="font-family:'PenoHoliday',sans-serif;">Holiday</button>
-          <button type="button" class="font-card" data-ff="myanmar_waso" onclick="pickCapFont('myanmar_waso', this)" style="font-family:'PenoWaso',sans-serif;">Waso</button>
-          <button type="button" class="font-card" data-ff="myanmar_yinmar" onclick="pickCapFont('myanmar_yinmar', this)" style="font-family:'PenoYinmar',sans-serif;">ယင်းမာ</button>
-          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'PenoNotoBold',sans-serif;font-weight:700;">Noto Bold</button>
-          <button type="button" class="font-card" data-ff="phantee_hand" onclick="pickCapFont('phantee_hand', this)" style="font-family:'PenoPhantee',sans-serif;">ဖန်တီး</button>
+        <div class="font-card-grid" style="grid-template-columns:repeat(3,1fr);">
+          <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Noto Serif</div></button>
+          <button type="button" class="font-card" data-ff="padauk_bold" onclick="pickCapFont('padauk_bold', this)" style="font-family:'Padauk',sans-serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Padauk</div></button>
+          <button type="button" class="font-card" data-ff="tharlon" onclick="pickCapFont('tharlon', this)" style="font-family:'Tharlon',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Tharlon</div></button>
+          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:900;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Noto Bold</div></button>
+          <button type="button" class="font-card" data-ff="pyidaungsu" onclick="pickCapFont('pyidaungsu', this)" style="font-family:'Pyidaungsu',sans-serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Pyidaungsu</div></button>
+          <button type="button" class="font-card" data-ff="akkhayar_space" onclick="pickCapFont('akkhayar_space', this)" style="font-family:'Akkhayar Space',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Akkhayar</div></button>
+          <button type="button" class="font-card" data-ff="akkhayar_brush" onclick="pickCapFont('akkhayar_brush', this)" style="font-family:'Akkhayar Brush',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Brush</div></button>
+          <button type="button" class="font-card" data-ff="cherry_unicode" onclick="pickCapFont('cherry_unicode', this)" style="font-family:'Cherry Unicode',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Cherry</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_square" onclick="pickCapFont('myanmar_square', this)" style="font-family:'Myanmar Square',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square</div></button>
+          <button type="button" class="font-card" data-ff="yoeyar_one" onclick="pickCapFont('yoeyar_one', this)" style="font-family:'YoeYar One',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">YoeYar</div></button>
+          <button type="button" class="font-card" data-ff="burmese_handwriting" onclick="pickCapFont('burmese_handwriting', this)" style="font-family:'Burmese Handwriting',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Handwriting</div></button>
+          <button type="button" class="font-card" data-ff="sm10_mingalar" onclick="pickCapFont('sm10_mingalar', this)" style="font-family:'SM10 Mingalar',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Mingalar</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_black" onclick="pickCapFont('myanmar_black', this)" style="font-family:'Myanmar Black',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Black Box</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_headone" onclick="pickCapFont('myanmar_headone', this)" style="font-family:'Myanmar HeadOne',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">HeadOne</div></button>
+          <button type="button" class="font-card" data-ff="sm08_antivirus" onclick="pickCapFont('sm08_antivirus', this)" style="font-family:'SM08 AntiVirus',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">AntiVirus</div></button>
+          <button type="button" class="font-card" data-ff="ot_chiangmai" onclick="pickCapFont('ot_chiangmai', this)" style="font-family:'ChiangMai',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">ChiangMai</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_square_light" onclick="pickCapFont('myanmar_square_light', this)" style="font-family:'Square Light',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square Lt</div></button>
         </div>
         <div class="cap-row">
           <span class="cap-lbl">Size</span>
@@ -1751,17 +1881,23 @@
         </div>
         <div style="display:none;">
           <select id="fontFamily" onchange="updateLivePreview();saveAppState()">
-            <option value="noto_serif_bold" selected>1. Serif</option>
-            <option value="aj27">2. AJ 27</option>
-            <option value="akkhayar_brush">3. Akkhayar</option>
-            <option value="myanmar_holiday">4. Holiday</option>
-            <option value="myanmar_waso">5. Waso</option>
-            <option value="myanmar_yinmar">6. Yinmar</option>
-            <option value="myanmar_wazo">7. Wazo</option>
-            <option value="noto_sans_bold">8. Noto Bold</option>
-            <option value="noto_sans_ui_bold">9. Noto UI Bold</option>
-            <option value="phantee_hand">10. Phantee</option>
-            <option value="sabel">11. Sabel</option>
+            <option value="noto_serif_bold" selected>Noto Serif</option>
+            <option value="padauk_bold">Padauk</option>
+            <option value="tharlon">Tharlon</option>
+            <option value="noto_sans_bold">Noto Bold</option>
+            <option value="pyidaungsu">Pyidaungsu</option>
+            <option value="akkhayar_space">Akkhayar</option>
+            <option value="akkhayar_brush">Brush</option>
+            <option value="cherry_unicode">Cherry</option>
+            <option value="myanmar_square">Square</option>
+            <option value="yoeyar_one">YoeYar</option>
+            <option value="burmese_handwriting">Handwriting</option>
+            <option value="sm10_mingalar">Mingalar</option>
+            <option value="myanmar_black">Black Box</option>
+            <option value="myanmar_headone">HeadOne</option>
+            <option value="sm08_antivirus">AntiVirus</option>
+            <option value="ot_chiangmai">ChiangMai</option>
+            <option value="myanmar_square_light">Square Lt</option>
           </select>
           <select id="subColor" onchange="updateLivePreview();saveAppState()">
             <option value="#FFFFFF" selected>White</option><option value="#FACC15">Gold</option>
@@ -2215,13 +2351,13 @@ const PERSIST_IDS = [
   "recapLang", "recapProvider", "recapMode", "scriptTextInput", "manualPromptText",
   "recapVoice", "voicePitch", "voiceSpeed", "trTargetLang", "trProvider",
   "trSubColor", "trSubBg", "trManualText", "aiLang", "aiProvider", "aiVoice",
-  "aiAspect", "aiScenes", "aiWatermark", "aiPrompt", "trimStart", "trimEnd",
+  "aiAspect", "aiScenes", "aiWatermark", "aiPrompt", "aiFontFamily", "aiFontSize", "aiSubColor", "aiSubBgColor", "aiSubBgOpacity", "trimStart", "trimEnd",
   "videoSpeed", "brightness", "contrast", "saturation", "blurMode", "blurEraser",
   "blurW", "blurH", "recapAspect", "videoRotate", "videoZoom", "fontFamily",
   "subColor", "subBgColor", "subBgCustom", "fontSize", "logoPos", "logoSize",
   "recapWatermark", "recapOrigAudio"
 ];
-const PERSIST_CHECKS = ["useCustomAudio", "alwaysMyVoice", "useVoiceClone", "optFadeIO", "optSmartCut", "optMirror", "optAntiCopy"];
+const PERSIST_CHECKS = ["useCustomAudio", "alwaysMyVoice", "useVoiceClone", "optFadeIO", "optSmartCut", "optMirror", "optAntiCopy", "aiSubShow"];
 
 function saveAppState() {
   try {
@@ -2313,6 +2449,15 @@ function restoreAppState() {
   syncTriggerLabel("trTargetLang", "trTargetLangBtn");
   syncTriggerLabel("aiLang", "aiLangBtn");
   syncTriggerLabel("aiVoice", "aiVoiceBtn");
+  const aff = document.getElementById("aiFontFamily")?.value || "noto_serif_bold";
+  document.querySelectorAll("#aiFontGrid .font-card").forEach(b => b.classList.toggle("active", b.dataset.ff === aff));
+  const asc = document.getElementById("aiSubColor")?.value || "#FFFFFF";
+  document.querySelectorAll("#aiColorSwatches .swatch-dot").forEach(b => b.classList.toggle("active", b.dataset.col === asc));
+  const asb = document.getElementById("aiSubBgColor")?.value || "#000000";
+  document.querySelectorAll("#aiBgSwatches .swatch-dot").forEach(b => b.classList.toggle("active", b.dataset.bg === asb));
+  const asShow = document.getElementById("aiSubShow");
+  if (asShow && document.getElementById("aiSubControls")) document.getElementById("aiSubControls").style.display = asShow.checked ? "block" : "none";
+  updateAiSubPreview();
   document.getElementById("pitchVal").innerText = document.getElementById("voicePitch").value + "x";
   document.getElementById("vSpeedVal").innerText = document.getElementById("voiceSpeed").value + "x";
   document.getElementById("vidSpdVal").innerText = document.getElementById("videoSpeed").value + "x";
@@ -2710,7 +2855,7 @@ function applyQuickPreset(type, btn) {
     btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
     btn.classList.add("active");
   }
-  const st = document.getElementById("status");
+  const st = document.getElementById("aiStatus") || document.getElementById("status");
   document.getElementById("blurEraser").value = "auto_both";
   onBlurEraserChange();
   document.getElementById("optAntiCopy").checked = true;
@@ -3688,17 +3833,23 @@ function updateLivePreview() {
     sub.style.fontSize = Math.max(9, Math.round(fsz * 0.48)) + "px";
     const ff = document.getElementById("fontFamily")?.value || "padauk_bold";
     const fMap = {
-      noto_serif_bold: ["'Noto Serif Myanmar', serif", "700", "normal", "0.6px"],
-      aj27: ["'PenoAJ27', sans-serif", "400", "normal", "0.4px"],
-      akkhayar_brush: ["'PenoAkkhayar', sans-serif", "400", "normal", "0.4px"],
-      myanmar_holiday: ["'PenoHoliday', sans-serif", "400", "normal", "0.4px"],
-      myanmar_waso: ["'PenoWaso', sans-serif", "400", "normal", "0.4px"],
-      myanmar_yinmar: ["'PenoYinmar', sans-serif", "400", "normal", "0.4px"],
-      myanmar_wazo: ["'PenoWazo', sans-serif", "400", "normal", "0.4px"],
-      noto_sans_bold: ["'PenoNotoBold', sans-serif", "700", "normal", "0.5px"],
-      noto_sans_ui_bold: ["'PenoNotoUIBold', sans-serif", "700", "normal", "0.5px"],
-      phantee_hand: ["'PenoPhantee', sans-serif", "400", "normal", "0.4px"],
-      sabel: ["'PenoSabel', sans-serif", "400", "normal", "0.4px"]
+      noto_serif_bold: ["'Noto Serif Myanmar', serif", "700", "normal", "0.4px"],
+      padauk_bold: ["'Padauk', sans-serif", "700", "normal", "0.3px"],
+      tharlon: ["'Tharlon', sans-serif", "400", "normal", "0.4px"],
+      noto_sans_bold: ["'Noto Sans Myanmar', sans-serif", "900", "normal", "0.5px"],
+      pyidaungsu: ["'Pyidaungsu', sans-serif", "700", "normal", "0.3px"],
+      akkhayar_space: ["'Akkhayar Space', sans-serif", "400", "normal", "0.5px"],
+      akkhayar_brush: ["'Akkhayar Brush', sans-serif", "400", "normal", "0.5px"],
+      cherry_unicode: ["'Cherry Unicode', sans-serif", "400", "normal", "0.3px"],
+      myanmar_square: ["'Myanmar Square', sans-serif", "400", "normal", "0.3px"],
+      yoeyar_one: ["'YoeYar One', sans-serif", "400", "normal", "0.3px"],
+      burmese_handwriting: ["'Burmese Handwriting', sans-serif", "400", "normal", "0.5px"],
+      sm10_mingalar: ["'SM10 Mingalar', sans-serif", "400", "normal", "0.3px"],
+      myanmar_black: ["'Myanmar Black', sans-serif", "400", "normal", "0.3px"],
+      myanmar_headone: ["'Myanmar HeadOne', sans-serif", "400", "normal", "0.3px"],
+      sm08_antivirus: ["'SM08 AntiVirus', sans-serif", "400", "normal", "0.3px"],
+      ot_chiangmai: ["'ChiangMai', sans-serif", "400", "normal", "0.3px"],
+      myanmar_square_light: ["'Square Light', sans-serif", "400", "normal", "0.3px"]
     };
     const fStyle = fMap[ff] || fMap.noto_serif_bold;
     sub.style.fontFamily = fStyle[0];
@@ -4893,6 +5044,22 @@ function setAiScenes(val, btn) {
   saveAppState();
 }
 
+
+function pickAiEngine(eng, btn) {
+  ["gemini","openai"].forEach(k => document.getElementById("aiEng-" + k)?.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const sel = document.getElementById("aiProvider");
+  if (sel) sel.value = eng;
+  saveAppState();
+}
+function copyAiManualPrompt() {
+  const topic = document.getElementById("aiPrompt")?.value.trim() || "Motivational short story";
+  const scenes = document.getElementById("aiScenes")?.value || "8";
+  const lang = document.getElementById("aiLang")?.value || "my";
+  const pTxt = `Create a ${scenes}-line short video narration script in language (${lang}) for: "${topic}". Write one short engaging sentence per line.`;
+  navigator.clipboard?.writeText(pTxt).then(() => showToast("📋 Prompt ကူးပြီးပါပြီ! ChatGPT / Gemini မှာ Paste ထည့်ပါ")).catch(() => showToast("📋 Prompt Ready"));
+}
+
 let _aiLogoB64 = "";
 function onAiLogoPick(file) {
   if (!file) return;
@@ -4917,6 +5084,81 @@ function clearAiLogo() {
   if (clr) clr.style.display = "none";
 }
 
+const AI_FONT_CSS = {
+  noto_serif_bold: ["'Noto Serif Myanmar', serif", "700"],
+  padauk_bold: ["'Padauk', sans-serif", "700"],
+  tharlon: ["'Tharlon', sans-serif", "400"],
+  noto_sans_bold: ["'Noto Sans Myanmar', sans-serif", "900"],
+  pyidaungsu: ["'Pyidaungsu', sans-serif", "700"],
+  akkhayar_space: ["'Akkhayar Space', sans-serif", "400"],
+  akkhayar_brush: ["'Akkhayar Brush', sans-serif", "400"],
+  cherry_unicode: ["'Cherry Unicode', sans-serif", "400"],
+  myanmar_square: ["'Myanmar Square', sans-serif", "400"],
+  yoeyar_one: ["'YoeYar One', sans-serif", "400"],
+  burmese_handwriting: ["'Burmese Handwriting', sans-serif", "400"],
+  sm10_mingalar: ["'SM10 Mingalar', sans-serif", "400"],
+  myanmar_black: ["'Myanmar Black', sans-serif", "400"],
+  myanmar_headone: ["'Myanmar HeadOne', sans-serif", "400"],
+  sm08_antivirus: ["'SM08 AntiVirus', sans-serif", "400"],
+  ot_chiangmai: ["'ChiangMai', sans-serif", "400"],
+  myanmar_square_light: ["'Square Light', sans-serif", "400"]
+};
+function pickAiFont(ff, btn) {
+  document.querySelectorAll("#aiFontGrid .font-card").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const el = document.getElementById("aiFontFamily");
+  if (el) el.value = ff;
+  updateAiSubPreview();
+  saveAppState();
+}
+function setAiSubColor(col, btn) {
+  document.querySelectorAll("#aiColorSwatches .swatch-dot").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const el = document.getElementById("aiSubColor");
+  if (el) el.value = col;
+  updateAiSubPreview();
+  saveAppState();
+}
+function setAiSubBgColor(bg, btn) {
+  document.querySelectorAll("#aiBgSwatches .swatch-dot").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const el = document.getElementById("aiSubBgColor");
+  if (el) el.value = bg;
+  updateAiSubPreview();
+  saveAppState();
+}
+function getAiSubBgHex() {
+  const hex = (document.getElementById("aiSubBgColor")?.value || "#000000").replace("#", "");
+  const op = parseInt(document.getElementById("aiSubBgOpacity")?.value ?? "60", 10);
+  if (op <= 0) return "none";
+  const aHex = Math.round((op / 100) * 255).toString(16).padStart(2, "0").toUpperCase();
+  return "#" + hex + aHex;
+}
+function updateAiSubPreview() {
+  const pill = document.getElementById("aiSubPreviewPill");
+  if (!pill) return;
+  const lang = document.getElementById("aiLang")?.value || "my";
+  const ff = document.getElementById("aiFontFamily")?.value || "noto_serif_bold";
+  const [fam, wt] = (lang === "my") ? (AI_FONT_CSS[ff] || AI_FONT_CSS.noto_serif_bold) : ["'Inter', 'Noto Sans', sans-serif", "700"];
+  pill.innerText = (lang === "my") ? "မြန်မာစာတန်း နမူနာ" : "Subtitle Preview (Default Font)";
+  const col = document.getElementById("aiSubColor")?.value || "#FFFFFF";
+  const bgHex = (document.getElementById("aiSubBgColor")?.value || "#000000").replace("#", "");
+  const op = parseInt(document.getElementById("aiSubBgOpacity")?.value ?? "60", 10);
+  const sz = parseInt(document.getElementById("aiFontSize")?.value ?? "24", 10);
+  const r = parseInt(bgHex.slice(0, 2), 16) || 0;
+  const g = parseInt(bgHex.slice(2, 4), 16) || 0;
+  const b = parseInt(bgHex.slice(4, 6), 16) || 0;
+  pill.style.fontFamily = fam;
+  pill.style.fontWeight = wt;
+  pill.style.color = col;
+  pill.style.fontSize = Math.max(14, Math.min(34, sz)) + "px";
+  pill.style.background = op <= 0 ? "transparent" : `rgba(${r},${g},${b},${(op / 100).toFixed(2)})`;
+  const opLbl = document.getElementById("aiSubOpVal");
+  if (opLbl) opLbl.innerText = op + "%";
+  const szLbl = document.getElementById("aiFontSizeVal");
+  if (szLbl) szLbl.innerText = sz;
+}
+
 async function generateVideo() {
   const gemini_key = localStorage.getItem("peno_gemini_key") || document.getElementById("geminiKey").value.trim();
   const openai_key = localStorage.getItem("peno_openai_key") || document.getElementById("openaiKey").value.trim();
@@ -4924,6 +5166,7 @@ async function generateVideo() {
   const pollinations_key = localStorage.getItem("peno_polli_key") || document.getElementById("polliKey").value.trim();
   const prompt = document.getElementById("aiPrompt").value.trim();
   const st = document.getElementById("status");
+  const aiSt = document.getElementById("aiStatus");
   const btn = document.getElementById("aiBtn");
 
   if (!prompt) {
@@ -4933,7 +5176,8 @@ async function generateVideo() {
 
   btn.disabled = true;
   document.getElementById("resultBox").style.display = "none";
-  st.innerText = "⏳ Background မှာ AI ဗီဒီယို စတင်နေပါတယ်...";
+  if (st) st.innerText = "⏳ Background မှာ AI ဗီဒီယို စတင်နေပါတယ်...";
+  if (aiSt) aiSt.innerText = "⏳ AI ဗီဒီယို စတင်ဖန်တီးနေပါတယ်...";
   showToast("✨ AI ဗီဒီယို စတင်ဖန်တီးနေပါပြီ...");
   try {
     const startRes = await fetch(getApiBase() + "/generate_start", {
@@ -4945,18 +5189,23 @@ async function generateVideo() {
         language: document.getElementById("aiLang").value,
         aspect_ratio: document.getElementById("aiAspect").value,
         scene_count: parseInt(document.getElementById("aiScenes").value, 10),
-        font_family: document.getElementById("fontFamily").value,
-        font_size: parseInt(document.getElementById("fontSize").value, 10),
+        font_family: document.getElementById("aiFontFamily")?.value || "noto_serif_bold",
+        font_size: parseInt(document.getElementById("aiFontSize")?.value || "24", 10),
+        show_subtitles: document.getElementById("aiSubShow")?.checked !== false,
+        sub_color: document.getElementById("aiSubColor")?.value || "#FFFFFF",
+        sub_bg: getAiSubBgHex(),
         watermark: document.getElementById("aiWatermark").value.trim(),
-        logo_b64: _aiLogoB64 || ""
+        logo_b64: _aiLogoB64 || "",
+        manual_script: document.getElementById("aiManualToggle")?.checked ? (document.getElementById("aiManualScript")?.value.trim() || "") : ""
       })
     });
     if (!startRes.ok) throw new Error("Generate Start Error");
     const { job_id } = await startRes.json();
     localStorage.setItem("peno_bg_job", JSON.stringify({ type: "ai", job_id }));
-    await pollExport(job_id, true);
+    await pollExport(job_id, true, aiSt);
   } catch (e) {
-    st.innerText = "❌ Error: " + e.message;
+    if (st) st.innerText = "❌ Error: " + e.message;
+    if (aiSt) aiSt.innerText = "❌ " + e.message;
     showAlertBox(e.message, "error");
   } finally {
     btn.disabled = false;
@@ -5454,6 +5703,19 @@ async function playCurrentLineVoice(forceRegen) {
   }
 }
 
+
+function fitAdBannerBox() {
+  const wrap = document.getElementById("adBannerWrap");
+  const sc = document.getElementById("adBannerScaler");
+  if (!wrap || !sc) return;
+  const w = wrap.clientWidth || 360;
+  const h = wrap.clientHeight || 104;
+  sc.style.transform = `translate(-50%, -50%) scale(${(w / 320).toFixed(4)}, ${(h / 50).toFixed(4)})`;
+}
+window.addEventListener("resize", fitAdBannerBox);
+setTimeout(fitAdBannerBox, 120);
+setTimeout(fitAdBannerBox, 800);
+
 let _studioMode = "recap";
 function openTranslateStudio(id) {
   selectTrProject(id);
@@ -5824,7 +6086,7 @@ function filterVoiceHub(mode, btn) {
         <button type="button" class="v-act-btn play" onclick="event.stopPropagation();playCustomVoiceById('${escHtml(v.id)}')">▶</button>
       </div>`).join("") : '<div style="text-align:center;color:var(--muted);padding:16px;">ကိုယ်ပိုင်အသံ မရှိသေးပါ</div>';
   } else {
-    const mmSet = new Set(["peno_girl", "peno_boy", "nilar_normal", "thiha_normal", "gem_zawzaw", "gem_kyawkyaw", "gem_aungaung", "gem_thura", "gem_minmin", "gem_yeye", "gem_khinkhin", "gem_hninhnin", "gem_susu", "gem_thida"]);
+    const mmSet = new Set(["nilar_normal", "thiha_normal", "en_female", "en_male", "th_female", "th_male", "zh_female", "zh_male", "ja_female", "ja_male", "ko_female", "ko_male"]);
     const opts = Array.from(sel.options).filter(o => {
       if (_voiceHubMode === "peno") return mmSet.has(o.value);
       return true;
