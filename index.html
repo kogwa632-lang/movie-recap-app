@@ -105,7 +105,7 @@
 
   .topbar {
     position: sticky; top: 0; z-index: 20; background: var(--bg-glass);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
     display: flex; justify-content: space-between; align-items: center;
     padding: 9px 12px; border-bottom: 1px solid var(--border);
   }
@@ -217,7 +217,7 @@
   }
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-    background: var(--card-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: var(--card-glass); backdrop-filter: none; -webkit-backdrop-filter: none;
     border-top: 1px solid var(--border);
     display: grid; grid-template-columns: repeat(6, 1fr);
     padding: 5px 6px calc(5px + env(safe-area-inset-bottom)); gap: 2px;
@@ -285,7 +285,7 @@
   }
   .sheet-bg {
     position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.68);
-    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
     display: none; align-items: flex-end; justify-content: center;
   }
   .sheet-bg.open { display: flex; }
@@ -325,7 +325,7 @@
   /* Center Floating Mini Popup Box (for errors & missing items right where user is looking) */
   .alert-pop-bg {
     position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.58);
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
     display: none; align-items: center; justify-content: center; padding: 18px;
   }
   .alert-pop-bg.open { display: flex; }
@@ -508,7 +508,7 @@
   /* 4-Step Studio Modal Sheet */
   .studio-sheet-bg {
     position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,0.72);
-    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
     display: none; align-items: flex-end; justify-content: center;
   }
   .studio-sheet-bg.open { display: flex; }
@@ -781,7 +781,7 @@
   .ed-collapsed-bar {
     position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
     width: calc(100% - 24px); max-width: 460px; z-index: 64;
-    background: rgba(17,24,39,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: rgba(17,24,39,0.94); backdrop-filter: none; -webkit-backdrop-filter: none;
     border: 1px solid var(--border); border-radius: 99px; padding: 6px 8px;
     display: flex; align-items: center; justify-content: space-around;
     box-shadow: 0 10px 30px rgba(0,0,0,0.55);
@@ -845,6 +845,18 @@
   .editor-overlay { width: 100%; height: 100dvh; }
   .settings-screen { width: 100%; max-width: 100%; height: 100dvh; }
 
+
+  button, a, select, input, textarea, [role="button"], .tab-btn, .nav-btn, .ed-tab, .st-tab, .picker-trigger, .chip, .voice-card {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  .container, .panel, .card, .studio-sheet, .ed-dock {
+    -webkit-overflow-scrolling: touch;
+  }
 </style>
 </head>
 <body>
@@ -1988,11 +2000,8 @@
           <div>
             <label style="margin-top:0;">🩹 Blur Eraser</label>
             <select id="blurEraser" onchange="onBlurEraserChange();saveAppState()">
-              <option value="none">🚫 None</option>
-              <option value="auto_sub">🤖 Auto Sub</option>
-              <option value="auto_logo_tr">🤖 Auto Logo</option>
-              <option value="auto_both" selected>🤖 Sub + Logo</option>
-              <option value="manual">✋ Manual Drag</option>
+              <option value="none" selected>🚫 None</option>
+              <option value="manual">✋ Manual Blur (ကိုယ်တိုင်ရွှေ့ရန်)</option>
             </select>
           </div>
           <div>
@@ -2807,7 +2816,7 @@ function applyQuickPreset(type, btn) {
     btn.classList.add("active");
   }
   const st = document.getElementById("aiStatus") || document.getElementById("status");
-  document.getElementById("blurEraser").value = "auto_both";
+  /* manual blur only: keep user selection */
   onBlurEraserChange();
   document.getElementById("optAntiCopy").checked = true;
   document.getElementById("optSmartCut").checked = true;
@@ -3193,7 +3202,7 @@ function setRecapEditMode(mode) {
 
 function runAutoOriginalExport() {
   document.getElementById("recapAspect").value = "original";
-  document.getElementById("blurEraser").value = "auto_both";
+  /* manual blur only: keep user selection */
   onBlurEraserChange();
   document.getElementById("optAntiCopy").checked = true;
   document.getElementById("optSmartCut").checked = true;
@@ -3913,7 +3922,7 @@ async function runAutoRecap() {
   document.getElementById("zoomVal").innerText = "1.08x";
   document.getElementById("videoSpeed").value = "1.05";
   document.getElementById("vidSpdVal").innerText = "1.05x";
-  document.getElementById("blurEraser").value = "auto_both";
+  /* manual blur only: keep user selection */
   onBlurEraserChange();
   document.getElementById("fontFamily").value = "noto_serif_bold";
   if (document.getElementById("trFontFamily")) document.getElementById("trFontFamily").value = "noto_serif_bold";
