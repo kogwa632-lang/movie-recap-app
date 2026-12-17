@@ -1460,7 +1460,11 @@
       <div id="stPane-script" class="studio-pane active">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
           <span id="studioPartsBadge" style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:rgba(249,115,22,0.14);border:1px solid rgba(249,115,22,0.35);color:#fb923c;font-size:11.5px;font-weight:800;">cc 0 parts ▾</span>
-          <button type="button" class="studio-mode-pill" id="studioModePill" onclick="toggleStudioMode()">🎬 Recap ▾</button>
+          <div id="studioNarrDubWrap" class="seg-group" style="display:inline-flex;padding:3px;border-radius:99px;gap:2px;background:rgba(255,255,255,0.06);border:1px solid var(--border);">
+            <button type="button" class="seg-opt active" id="stModeNarrBtn" onclick="setStudioNarrDub('recap')" style="padding:5px 11px;font-size:11.5px;border-radius:99px;white-space:nowrap;">📖 Narr</button>
+            <button type="button" class="seg-opt" id="stModeDubBtn" onclick="setStudioNarrDub('dub')" style="padding:5px 11px;font-size:11.5px;border-radius:99px;white-space:nowrap;">🎙️ Dub</button>
+          </div>
+          <button type="button" class="studio-mode-pill" id="studioModePill" onclick="toggleStudioMode()" style="display:none;">🌐 Translate</button>
         </div>
 
         <div id="studioScriptStatus" style="font-size:11.5px;color:#22c55e;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
@@ -3335,6 +3339,38 @@ function openEditor(id) {
 let _edBorderOn = false, _edBorderSize = 2, _edBorderColor = "#FACC15";
 let _edTitleOn = false;
 let _stLineEditOn = false;
+
+function syncStudioNarrDubUI() {
+  const isTr = _studioMode === "translate";
+  const wrap = document.getElementById("studioNarrDubWrap");
+  const mPill = document.getElementById("studioModePill");
+  const nBtn = document.getElementById("stModeNarrBtn");
+  const dBtn = document.getElementById("stModeDubBtn");
+  const sel = document.getElementById("recapMode");
+  const cur = sel?.value || "recap";
+  if (wrap) wrap.style.display = isTr ? "none" : "inline-flex";
+  if (mPill) {
+    mPill.style.display = isTr ? "inline-flex" : "none";
+    mPill.innerText = "🌐 Translate";
+  }
+  if (nBtn) nBtn.classList.toggle("active", cur !== "dub");
+  if (dBtn) dBtn.classList.toggle("active", cur === "dub");
+}
+
+function setStudioNarrDub(mode) {
+  const sel = document.getElementById("recapMode");
+  if (sel) sel.value = (mode === "dub") ? "dub" : "recap";
+  _studioMode = (mode === "dub") ? "dub" : "recap";
+  syncStudioNarrDubUI();
+  const hint = document.getElementById("studioScriptStatusTxt");
+  if (hint) {
+    hint.innerText = (mode === "dub")
+      ? "🎙️ Dub — ဇာတ်ကောင်တွေ ကိုယ်တိုင်ပြောသလို ပြန်ပေးပါမည်"
+      : "📖 Narr — ဇာတ်ကြောင်းကို ပြန်ပြောပြသလို ထုတ်ပေးပါမည်";
+  }
+  syncStudioLines();
+  saveAppState();
+}
 
 function toggleStudioMode() {
   const sel = document.getElementById("recapMode");
@@ -5922,12 +5958,7 @@ function openStudioSheet(tab, mode) {
   const segBar = document.querySelector("#studioSheetBg .studio-seg-bar");
   if (vTab) vTab.style.display = isTr ? "none" : "flex";
   if (segBar) segBar.style.gridTemplateColumns = isTr ? "repeat(3,1fr)" : "repeat(4,1fr)";
-  const mPill = document.getElementById("studioModePill");
-  if (mPill) {
-    mPill.style.display = "inline-flex";
-    const rMode = document.getElementById("recapMode")?.value || "recap";
-    mPill.innerText = isTr ? "🌐 Translate ▾" : (rMode === "dub" ? "🎙️ Dub ▾" : "🎬 Recap ▾");
-  }
+  syncStudioNarrDubUI();
   const p = getActiveProj();
   if (!p) return;
   document.getElementById("studioHdrTitle").innerText = p.title || "Video Project";
