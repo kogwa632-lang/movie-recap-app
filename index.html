@@ -1476,7 +1476,7 @@
 
         <!-- Hero Row: Auto Mode / Open AI Pill + Manual Toggle (6935.jpg / 6936.jpg) -->
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <button type="button" class="st-hero-btn" id="stAutoModeBtn" onclick="onHeroStudioBtnClick()" style="flex:1;justify-content:center;gap:8px;border-radius:99px;padding:12px 16px;">
+          <button type="button" class="st-hero-btn" id="stAutoModeBtn" onclick="runStudioAutoMode()" style="flex:1;justify-content:center;gap:8px;border-radius:99px;padding:12px 16px;">
             <span id="stHeroBtnContent" style="display:inline-flex;align-items:center;gap:8px;">
               <span>✨</span>
               <span>Auto Mode</span>
@@ -1484,15 +1484,11 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="#38bdf8" style="opacity:0.9;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
             </span>
           </button>
-          <label class="st-switch" style="flex-shrink:0;">
-            <span data-my="Manual" data-en="Manual">Manual</span>
-            <input type="checkbox" id="manualScriptToggle" onchange="toggleStudioManualMode(this.checked)">
-            <span class="st-switch-track"></span>
-          </label>
+          <input type="checkbox" id="manualScriptToggle" style="display:none;">
         </div>
 
         <div id="stModeHelperText" style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
-          ChatGPT / Gemini answers every prompt by itself, inside the app. Turn on Manual to copy and paste yourself.
+          ChatGPT / Gemini မှ Script စာသားကို အလိုအလျောက် ထုတ်ပေးပါမည်။
         </div>
 
         <!-- Manual Mode Steps 1 & 2 (6936.jpg) -->
@@ -2604,6 +2600,16 @@ async function playCustomVoiceById(vid) {
   showToast("🔊 ကိုယ်ပိုင်အသံ ဖွင့်နေပါပြီ");
 }
 
+function getPreviewSampleTextForVoice(vkey) {
+  const k = String(vkey || "").toLowerCase();
+  if (k.startsWith("en_")) return "Hello! Today I am going to tell you an exciting movie story.";
+  if (k.startsWith("th_")) return "สวัสดีครับ วันนี้จะมาเล่าเรื่องหนังสนุกๆ ให้ฟังกันครับ";
+  if (k.startsWith("zh_")) return "大家好，今天我来给大家讲一个非常精彩的电影故事。";
+  if (k.startsWith("ja_")) return "こんにちは。今日はとても面白い映画のストーリーを紹介します。";
+  if (k.startsWith("ko_")) return "안녕하세요! 오늘 정말 재미있는 영화 이야기를 들려드릴게요.";
+  return "မင်္ဂလာပါ၊ ဒီနေ့တော့ ဇာတ်ကားကောင်းလေးတစ်ကားကို ပြောပြပေးပါမယ်။";
+}
+
 async function playReadyVoiceByKey(vkey) {
   const pKey = "ready:" + vkey;
   if (_playingVoiceKey === pKey) { stopVoiceSamplePlayback(); return; }
@@ -2624,7 +2630,7 @@ async function playReadyVoiceByKey(vkey) {
           voice: vkey,
           voice_pitch: parseFloat(document.getElementById("voicePitch")?.value || 1.0),
           voice_speed: parseFloat(document.getElementById("voiceSpeed")?.value || 1.0),
-          text: "မင်္ဂလာပါ၊ ဒီနေ့တော့ ဇာတ်ကားကောင်းလေးတစ်ကားကို ပြောပြပေးပါမယ်။",
+          text: getPreviewSampleTextForVoice(vkey),
           elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
           hf_clone_url: localStorage.getItem("peno_hf_clone_url") || "",
           gemini_key: localStorage.getItem("peno_gemini_key") || ""
@@ -2639,7 +2645,7 @@ async function playReadyVoiceByKey(vkey) {
         voice: vkey,
         voice_pitch: parseFloat(document.getElementById("voicePitch").value),
         voice_speed: parseFloat(document.getElementById("voiceSpeed").value),
-        text: "မင်္ဂလာပါ၊ ဒီနေ့တော့ ဇာတ်ကားကောင်းလေးတစ်ကားကို ပြောပြပေးပါမယ်။",
+        text: getPreviewSampleTextForVoice(vkey),
         elevenlabs_key: localStorage.getItem("peno_eleven_key") || ""
       })
     });
@@ -2990,7 +2996,9 @@ async function previewVoice() {
     await playSavedCustomVoice();
     return;
   }
-  const sampleText = (p && p.lines && p.lines[0]) ? p.lines[0].slice(0, 140) : "မင်္ဂလာပါ၊ ဒီနေ့တော့ စိတ်ဝင်စားစရာ ဇာတ်ကားကောင်းလေးတစ်ကားကို ပြောပြပေးပါမယ်။";
+  const _selVoice = document.getElementById("recapVoice")?.value || "nilar_normal";
+  const _isForeignV = /^(en_|th_|zh_|ja_|ko_)/.test(_selVoice);
+  const sampleText = (!useClone && _isForeignV) ? getPreviewSampleTextForVoice(_selVoice) : ((p && p.lines && p.lines[0]) ? p.lines[0].slice(0, 140) : getPreviewSampleTextForVoice(_selVoice));
   btn.disabled = true;
   btn.innerText = useClone ? "⏳ Voice Clone စမ်းနေပါတယ်..." : "⏳ အသံနမူနာ ထုတ်နေပါတယ်...";
   try {
@@ -4071,31 +4079,42 @@ async function uploadLocalFile(file, targetWall = "recap") {
     if (!initRes.ok) throw new Error("Server Error (" + initRes.status + ")");
     const { upload_id } = await initRes.json();
 
-    const CHUNK = 4 * 1024 * 1024;
+    const CHUNK = file.size <= 45 * 1024 * 1024 ? file.size : 12 * 1024 * 1024;
     let offset = 0;
+    const tStart = Date.now();
+    const uploadChunkXhr = (blob, baseOffset) => new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", getApiBase() + "/recap_upload_chunk/" + upload_id, true);
+      xhr.setRequestHeader("Content-Type", "application/octet-stream");
+      xhr.upload.onprogress = (ev) => {
+        if (!ev.lengthComputable) return;
+        const sent = baseOffset + ev.loaded;
+        const pct = Math.min(99, Math.round((sent / file.size) * 100));
+        const sec = Math.max(0.2, (Date.now() - tStart) / 1000);
+        const mbps = (sent / (1024 * 1024) / sec).toFixed(1);
+        pBar.style.width = pct + "%";
+        st.innerText = `⏳ တင်နေပါတယ် (${pct}% · ${mbps} MB/s)...`;
+      };
+      xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve() : reject(new Error("Chunk Upload Error (" + xhr.status + ")"));
+      xhr.onerror = () => reject(new Error("Network Upload Error"));
+      xhr.send(blob);
+    });
     while (offset < file.size) {
       const slice = file.slice(offset, offset + CHUNK);
-      const upRes = await fetch(getApiBase() + "/recap_upload_chunk/" + upload_id, {
-        method: "POST",
-        headers: { "Content-Type": "application/octet-stream" },
-        body: slice
-      });
-      if (!upRes.ok) throw new Error("Chunk Upload Error");
+      await uploadChunkXhr(slice, offset);
       offset += slice.size;
-      const pct = Math.min(100, Math.round((offset / file.size) * 100));
-      pBar.style.width = pct + "%";
-      st.innerText = `⏳ ဗီဒီယို တင်နေပါတယ် (${pct}%)...`;
     }
+    st.innerText = "⏳ Server မှာ ဗီဒီယို အတည်ပြုနေပါတယ်...";
+    pBar.style.width = "100%";
     const comRes = await fetch(getApiBase() + "/project_upload_commit/" + upload_id, { method: "POST" });
     if (!comRes.ok) throw new Error("Commit Error");
     const data = await comRes.json();
     pWrap.style.display = "none";
     const localUrl = URL.createObjectURL(file);
-    try {
-      if (file.size <= 350 * 1024 * 1024) {
-        await idbPutVideo("proj_video_" + data.project_id, file);
-      }
-    } catch (_) {}
+    // Save to IndexedDB in background so Studio opens instantly without waiting!
+    if (file.size <= 350 * 1024 * 1024) {
+      setTimeout(() => { idbPutVideo("proj_video_" + data.project_id, file).catch(() => {}); }, 80);
+    }
     projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl, fileName: file.name });
     activeProjId = data.project_id;
     trProjId = data.project_id;
@@ -6363,6 +6382,97 @@ async function toggleSheetMicRecord() {
       e.preventDefault();
     }
   }, { passive: false });
+})();
+</script>
+
+<script>
+// 1) Swipe-down-to-close on Studio Sheet handle/header (stops pull-to-refresh!)
+(function initStudioSwipeClose() {
+  const sheet = document.querySelector("#studioSheetBg .studio-sheet");
+  const hdr = document.querySelector("#studioSheetBg .studio-hdr");
+  const bg = document.getElementById("studioSheetBg");
+  if (!sheet || !bg) return;
+  let sY = 0, dY = 0, dragging = false;
+  const canDrag = (t) => {
+    if (!t) return false;
+    if (hdr && hdr.contains(t)) return true;
+    // Allow dragging from the top 34px drag-handle area
+    const rect = sheet.getBoundingClientRect();
+    return (t === sheet) || (sY - rect.top <= 34);
+  };
+  sheet.addEventListener("touchstart", (e) => {
+    if (!bg.classList.contains("open") || e.touches.length !== 1) return;
+    sY = e.touches[0].clientY;
+    dY = 0;
+    if (canDrag(e.target)) {
+      dragging = true;
+      sheet.style.transition = "none";
+    }
+  }, { passive: true });
+  sheet.addEventListener("touchmove", (e) => {
+    if (!dragging || e.touches.length !== 1) return;
+    dY = e.touches[0].clientY - sY;
+    if (dY > 0) {
+      e.preventDefault();
+      sheet.style.transform = `translateY(${dY}px)`;
+    }
+  }, { passive: false });
+  sheet.addEventListener("touchend", () => {
+    if (!dragging) return;
+    dragging = false;
+    sheet.style.transition = "transform 0.25s cubic-bezier(.22,.9,.32,1)";
+    if (dY > 80) {
+      sheet.style.transform = "translateY(100%)";
+      setTimeout(() => {
+        if (typeof closeStudioSheet === "function") closeStudioSheet();
+        sheet.style.transform = "";
+      }, 200);
+    } else {
+      sheet.style.transform = "";
+    }
+  });
+})();
+
+// 2) Android Hardware Back Button closes Studio / Editor instead of exiting the app
+(function initBackKeyHandler() {
+  const pushModalState = (name) => {
+    try { history.pushState({ penoModal: name }, ""); } catch (_) {}
+  };
+  const origOpenStudio = window.openStudioSheet;
+  if (typeof origOpenStudio === "function") {
+    window.openStudioSheet = function(...args) {
+      pushModalState("studio");
+      return origOpenStudio.apply(this, args);
+    };
+  }
+  const origOpenEditor = window.openEditor;
+  if (typeof origOpenEditor === "function") {
+    window.openEditor = function(...args) {
+      pushModalState("editor");
+      return origOpenEditor.apply(this, args);
+    };
+  }
+  window.addEventListener("popstate", () => {
+    const ed = document.getElementById("proEditorOverlay") || document.getElementById("editorOverlay");
+    if (ed && (ed.classList.contains("open") || ed.style.display === "flex" || ed.style.display === "block")) {
+      if (typeof closeEditor === "function") { closeEditor(); return; }
+      ed.classList.remove("open");
+      ed.style.display = "none";
+      return;
+    }
+    const st = document.getElementById("studioSheetBg");
+    if (st && st.classList.contains("open")) {
+      if (typeof closeStudioSheet === "function") closeStudioSheet();
+      else st.classList.remove("open");
+      return;
+    }
+    const setBg = document.getElementById("settingsScreen") || document.getElementById("apkSettingsOverlay");
+    if (setBg && (setBg.classList.contains("open") || setBg.style.display === "flex" || setBg.style.display === "block")) {
+      if (typeof closeApkSettings === "function") closeApkSettings();
+      else setBg.style.display = "none";
+      return;
+    }
+  });
 })();
 </script>
 </body>
