@@ -863,6 +863,13 @@
   body { padding-top: max(18px, env(safe-area-inset-top)); }
 }
 
+
+/* Comfortable breathing room so studio sheet never sits jammed against top status bar */
+.studio-sheet, #studioSheet, .bottom-sheet, .modal-sheet {
+  max-height: calc(100dvh - 76px) !important;
+  margin-top: 76px !important;
+}
+
 </style>
 </head>
 <body>
@@ -4195,6 +4202,38 @@ window.__onPenoNativeCancel = function() {
   if (pWrap) pWrap.style.display = "none";
   if (st) st.innerText = "";
 };
+
+window.__onPenoNativeExportProgress = function(pct, msg) {
+  const _exSt = document.getElementById("exportInlineStatus");
+  if (_exSt) _exSt.innerText = msg || `${pct}%`;
+  const st = document.getElementById("status");
+  if (st) st.innerText = msg || `${pct}%`;
+};
+window.__onPenoNativeExportDone = function(outName) {
+  const msg = `✅ Gallery (Movies/PENO/${outName}) ထဲ သိမ်းပြီးပါပြီ!`;
+  const _exSt = document.getElementById("exportInlineStatus");
+  if (_exSt) _exSt.innerText = msg;
+  const st = document.getElementById("status");
+  if (st) st.innerText = msg;
+  showToast(msg);
+  showAlertBox(msg, "ok");
+};
+window.__onPenoNativeExportError = function(msg) {
+  const _exSt = document.getElementById("exportInlineStatus");
+  if (_exSt) _exSt.innerText = "❌ " + msg;
+  showAlertBox(msg, "error");
+};
+function triggerOnDeviceExportIfReady() {
+  const p = getActiveProj();
+  if (!p) return false;
+  if (window.PenoNative && typeof window.PenoNative.hasLocalVideo === "function" && window.PenoNative.hasLocalVideo(p.id)) {
+    window.PenoNative.exportLocalVideo(p.id, getApiBase(), p.title || "recap");
+    showToast("⚡ ဖုန်းထဲမှာ ဗီဒီယိုနဲ့ မြန်မာအသံ ပေါင်းထုတ်နေပါပြီ...");
+    return true;
+  }
+  return false;
+}
+
 window.__onPenoNativeError = function(msg) {
   const pWrap = document.getElementById(_nativeIsTr ? "trProgressWrap" : "progressWrap");
   const st = document.getElementById(_nativeIsTr ? "trUploadStatus" : "uploadStatus");
@@ -5204,6 +5243,8 @@ async function resumeBackgroundJob() {
 }
 
 async function exportProject() {
+  if (typeof triggerOnDeviceExportIfReady === 'function' && triggerOnDeviceExportIfReady()) return;
+
   const p = getActiveProj();
   const st = document.getElementById("status");
   const btn = document.getElementById("exportBtn");
