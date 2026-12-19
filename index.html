@@ -939,7 +939,7 @@
         <input type="text" id="urlInput" placeholder="လင့်ခ်ထည့်ပါ (TikTok / YT / FB / RedNote)" data-ph-my="လင့်ခ်ထည့်ပါ (TikTok / YT / FB / RedNote)" data-ph-en="Paste a link (TikTok / YT / FB / RedNote)" style="background:var(--card);border-radius:99px;padding:11px 15px;">
         <button class="circle-btn" onclick="importFromUrl('recap')" title="Download Link">⬇️</button>
         <button class="circle-btn alt" onclick="openVideoBrowser('recap')" title="Search Video">🔍</button>
-        <button class="circle-btn alt" onclick="document.getElementById('fileInput').click()" title="Pick Video">📁</button>
+        <button class="circle-btn alt" onclick="if(!tryOpenNativeVideoPicker(false))document.getElementById('fileInput').click()" title="Pick Video">📁</button>
         <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="uploadLocalFile(this.files[0], 'recap')">
       </div>
       <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
@@ -1033,7 +1033,7 @@
         <input type="text" id="trUrlInput" placeholder="လင့်ခ်ထည့်ပါ (TikTok / YT / FB / RedNote)" data-ph-my="လင့်ခ်ထည့်ပါ (TikTok / YT / FB / RedNote)" data-ph-en="Paste a link (TikTok / YT / FB / RedNote)" style="background:var(--card);border-radius:99px;padding:11px 15px;">
         <button class="circle-btn" type="button" onclick="importFromUrl('translate')" title="Download Link">⬇️</button>
         <button class="circle-btn alt" type="button" onclick="openVideoBrowser('translate')" title="Search Video">🔍</button>
-        <button class="circle-btn alt" type="button" onclick="document.getElementById('trFileInput').click()" title="Pick Video">📁</button>
+        <button class="circle-btn alt" type="button" onclick="if(!tryOpenNativeVideoPicker(true))document.getElementById('trFileInput').click()" title="Pick Video">📁</button>
         <input type="file" id="trFileInput" accept="video/*" style="display:none" onchange="uploadLocalFile(this.files[0], 'translate')">
       </div>
       <div class="progress-wrap" id="trProgressWrap"><div class="progress-bar" id="trProgressBar"></div></div>
@@ -1504,7 +1504,7 @@
         </div>
 
         <div id="stModeHelperText" style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
-          ChatGPT / Gemini မှ Script စာသားကို အလိုအလျောက် ထုတ်ပေးပါမည်။
+          <span data-my="ChatGPT / Gemini မှ Script စာသားကို အလိုအလျောက် ထုတ်ပေးပါမည်။" data-en="Auto-generates script lines using ChatGPT / Gemini.">ChatGPT / Gemini မှ Script စာသားကို အလိုအလျောက် ထုတ်ပေးပါမည်။</span>
         </div>
 
         <!-- Manual Mode Steps 1 & 2 (6936.jpg) -->
@@ -2004,8 +2004,8 @@
           <div>
             <label style="margin-top:0;">🩹 Blur Eraser</label>
             <select id="blurEraser" onchange="onBlurEraserChange();saveAppState()">
-              <option value="none" selected>🚫 None</option>
-              <option value="manual">✋ Manual Blur (ကိုယ်တိုင်ရွှေ့ရန်)</option>
+              <option value="none" selected data-my="🚫 မသုံးပါ (None)" data-en="🚫 None">🚫 None</option>
+              <option value="manual" data-my="✋ Manual Blur (ကိုယ်တိုင်ရွှေ့ရန်)" data-en="✋ Manual Blur (Drag to move)">✋ Manual Blur (ကိုယ်တိုင်ရွှေ့ရန်)</option>
             </select>
           </div>
           <div>
@@ -2149,7 +2149,7 @@
         <div class="set-sub" data-my="မြန်မာ (သို့) English ပြောင်းရန်" data-en="Switch between Burmese and English">မြန်မာ (သို့) English ပြောင်းရန်</div>
       </div>
       <div class="set-right">
-        <select id="apkLang" class="set-select" onchange="saveApkPrefs();applyApkLanguage(this.value);">
+        <select id="apkLang" class="set-select" onchange="event.stopPropagation();applyApkLanguage(this.value);saveApkPrefs();">
           <option value="my" selected>🇲🇲 မြန်မာ</option>
           <option value="en">🇺🇸 English</option>
         </select>
@@ -2252,10 +2252,12 @@
 <script>
 const DEFAULT_API_BASE = "https://movie-recap-api-1-mehq.onrender.com";
   try {
-    const _savedApi = localStorage.getItem("peno_api_base");
-    if (_savedApi && _savedApi.indexOf("movie-recap-api-zqk9.onrender.com") !== -1) {
-      localStorage.setItem("peno_api_base", "https://movie-recap-api-1-mehq.onrender.com");
-    }
+    ["peno_api_base", "peno_proxy_url"].forEach(_k => {
+      const _v = localStorage.getItem(_k);
+      if (_v && _v.indexOf("movie-recap-api-zqk9.onrender.com") !== -1) {
+        localStorage.setItem(_k, "https://movie-recap-api-1-mehq.onrender.com");
+      }
+    });
   } catch (_) {}
 
 function getApiBase() {
@@ -3765,6 +3767,19 @@ function deleteSavedMovie(idx) {
   showToast("🗑️ ဗီဒီယို ဖျက်ပြီးပါပြီ");
 }
 
+
+function openNewVoiceModal() {
+  if (typeof openVoiceLibrarySheet === "function") {
+    openVoiceLibrarySheet("recapVoice", "recapVoiceBtn");
+    if (typeof switchVoiceModalTab === "function") switchVoiceModalTab("upload");
+  }
+}
+
+function openHelpSheet() {
+  if (typeof closeStudioSheet === "function") closeStudioSheet();
+  if (typeof switchNav === "function") switchNav("help");
+}
+
 function openApkSettings() {
   document.getElementById("apkLightMode").checked = document.body.classList.contains("light");
   document.getElementById("apkSettingsModal").classList.add("open");
@@ -3777,6 +3792,7 @@ function closeApkSettings() {
 
 function applyApkLanguage(lang) {
   const isEn = (lang === "en");
+  document.documentElement.lang = isEn ? "en" : "my";
   const hdr = document.getElementById("setHdrTitle");
   if (hdr) hdr.innerText = isEn ? "Settings" : "ဆက်တင်";
   document.querySelectorAll("[data-my][data-en]").forEach(el => {
@@ -3787,13 +3803,15 @@ function applyApkLanguage(lang) {
   document.querySelectorAll("[data-ph-my][data-ph-en]").forEach(el => {
     el.placeholder = isEn ? el.dataset.phEn : el.dataset.phMy;
   });
+  if (typeof renderProjects === "function") { try { renderProjects(); } catch (_) {} }
+  if (typeof syncStudioNarrDubUI === "function") { try { syncStudioNarrDubUI(); } catch (_) {} }
 }
 
 function saveApkPrefs() {
   localStorage.setItem("peno_apk_quality", document.getElementById("apkQuality").value);
   localStorage.setItem("peno_apk_lang", document.getElementById("apkLang").value);
   localStorage.setItem("peno_apk_autowake", document.getElementById("apkAutoWake").checked ? "1" : "0");
-  showToast("✅ APK Settings သိမ်းပြီး!");
+  showToast((localStorage.getItem("peno_apk_lang")==="en") ? "✅ Settings saved!" : "✅ APK Settings သိမ်းပြီး!");
 }
 
 async function clearApkCache() {
@@ -3986,7 +4004,7 @@ async function runAutoRecap() {
 function renderProjects() {
   const el = document.getElementById("projectList");
   if (!projects.length) {
-    el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:11px;padding:6px;">ဗီဒီယို မရှိသေးပါ—Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။</div>`;
+    el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:11px;padding:6px;">${(localStorage.getItem("peno_apk_lang")==="en") ? "No videos yet — paste a link or tap 📁 to choose a file." : "ဗီဒီယို မရှိသေးပါ—Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။"}</div>`;
     return;
   }
   el.innerHTML = projects.map(p => `
@@ -4006,7 +4024,7 @@ function renderProjects() {
   const trEl = document.getElementById("trProjectList");
   if (trEl) {
     trEl.innerHTML = !projects.length
-      ? `<div style="text-align:center;color:var(--muted);font-size:11px;padding:6px;">ဗီဒီယို မရှိသေးပါ—Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။</div>`
+      ? `<div style="text-align:center;color:var(--muted);font-size:11px;padding:6px;">${(localStorage.getItem("peno_apk_lang")==="en") ? "No videos yet — paste a link or tap 📁 to choose a file." : "ဗီဒီယို မရှိသေးပါ—Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။"}</div>`
       : projects.map(p => `
         <div class="vid-card ${p.id === trProjId ? 'selected' : ''}" onclick="openTranslateStudio('${escHtml(p.id)}')">
           <div class="vid-thumb">${p.localUrl ? `<video src="${escHtml(p.localUrl)}#t=0.5" muted playsinline preload="metadata"></video>` : `<video src="${escHtml(getApiBase())}/project_stream/${escHtml(p.id)}#t=0.5" muted playsinline preload="metadata"></video>`}</div>
@@ -4111,6 +4129,116 @@ async function importFromUrl(targetWall = "recap") {
   }
 }
 
+
+let _penoWakeLock = null;
+let _lastBgNotiTs = 0;
+let _lastBgNotiPct = -1;
+async function _acqWakeLock() {
+  try {
+    if (navigator.wakeLock && !_penoWakeLock) {
+      _penoWakeLock = await navigator.wakeLock.request("screen");
+      _penoWakeLock.addEventListener("release", () => { _penoWakeLock = null; });
+    }
+  } catch (_) {}
+}
+function _relWakeLock() {
+  try { if (_penoWakeLock) { _penoWakeLock.release(); _penoWakeLock = null; } } catch (_) {}
+}
+
+let _nativeIsTr = false;
+function tryOpenNativeVideoPicker(isTr) {
+  if (window.PenoNative && typeof window.PenoNative.isOnDeviceReady === "function" && window.PenoNative.isOnDeviceReady()) {
+    _nativeIsTr = !!isTr;
+    const pWrap = document.getElementById(isTr ? "trProgressWrap" : "progressWrap");
+    const st = document.getElementById(isTr ? "trUploadStatus" : "uploadStatus");
+    if (pWrap) pWrap.style.display = "block";
+    if (st) st.innerText = "📂 ဗီဒီယို ရွေးချယ်နေပါသည်...";
+    window.PenoNative.pickVideoFast(getApiBase());
+    return true;
+  }
+  return false;
+}
+window.__onPenoNativeProgress = function(pct, msg) {
+  const pWrap = document.getElementById(_nativeIsTr ? "trProgressWrap" : "progressWrap");
+  const pBar = document.getElementById(_nativeIsTr ? "trProgressBar" : "progressBar");
+  const st = document.getElementById(_nativeIsTr ? "trUploadStatus" : "uploadStatus");
+  if (pWrap) pWrap.style.display = "block";
+  if (pBar) pBar.style.width = Math.max(2, Math.min(100, pct)) + "%";
+  if (st) st.innerText = msg || `${pct}%`;
+};
+window.__onPenoNativeUploadDone = function(data) {
+  const pWrap = document.getElementById(_nativeIsTr ? "trProgressWrap" : "progressWrap");
+  const pBar = document.getElementById(_nativeIsTr ? "trProgressBar" : "progressBar");
+  const st = document.getElementById(_nativeIsTr ? "trUploadStatus" : "uploadStatus");
+  if (pBar) pBar.style.width = "100%";
+  if (pWrap) pWrap.style.display = "none";
+  projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl: "", fileName: data.title, audioOnlyMB: data.audio_mb });
+  activeProjId = data.project_id;
+  trProjId = data.project_id;
+  renderProjects();
+  saveAppState();
+  if (_nativeIsTr) { openTranslateStudio(data.project_id); }
+  else { openRecapStudio(data.project_id); }
+  const okMsg = `✅ အသင့်ဖြစ်ပါပြီ (${data.audio_mb || "?"} MB အသံဖိုင်)`;
+  if (st) st.innerText = okMsg;
+  showToast(okMsg);
+};
+window.__onPenoNativeCancel = function() {
+  const pWrap = document.getElementById(_nativeIsTr ? "trProgressWrap" : "progressWrap");
+  const st = document.getElementById(_nativeIsTr ? "trUploadStatus" : "uploadStatus");
+  if (pWrap) pWrap.style.display = "none";
+  if (st) st.innerText = "";
+};
+window.__onPenoNativeError = function(msg) {
+  const pWrap = document.getElementById(_nativeIsTr ? "trProgressWrap" : "progressWrap");
+  const st = document.getElementById(_nativeIsTr ? "trUploadStatus" : "uploadStatus");
+  if (pWrap) pWrap.style.display = "none";
+  if (st) st.innerText = "❌ Error: " + msg;
+  showAlertBox(msg, "error");
+};
+
+function bgNotiStart(title, text, pct) {
+  _lastBgNotiTs = Date.now();
+  _lastBgNotiPct = pct;
+  _acqWakeLock();
+  try {
+    if (window.PenoBG && typeof window.PenoBG.start === "function") {
+      window.PenoBG.start(String(title || "PENO"), String(text || ""), Math.max(0, Math.min(100, Math.round(pct || 0))), 100);
+    }
+  } catch (_) {}
+}
+function bgNotiUpdate(title, text, pct, force) {
+  const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  const now = Date.now();
+  if (!force && p === _lastBgNotiPct && now - _lastBgNotiTs < 1200) return;
+  if (!force && now - _lastBgNotiTs < 900) return;
+  _lastBgNotiTs = now;
+  _lastBgNotiPct = p;
+  try {
+    if (window.PenoBG && typeof window.PenoBG.update === "function") {
+      window.PenoBG.update(String(title || "PENO"), String(text || ""), p, 100);
+    }
+  } catch (_) {}
+}
+function bgNotiFinish(title, text) {
+  _relWakeLock();
+  _lastBgNotiPct = -1;
+  try {
+    if (window.PenoBG && typeof window.PenoBG.finish === "function") {
+      window.PenoBG.finish(String(title || "PENO"), String(text || "Done"));
+    }
+  } catch (_) {}
+}
+function bgNotiStop() {
+  _relWakeLock();
+  _lastBgNotiPct = -1;
+  try {
+    if (window.PenoBG && typeof window.PenoBG.stop === "function") {
+      window.PenoBG.stop();
+    }
+  } catch (_) {}
+}
+
 let _uploadRunId = 0;
 let _activeUploadXhrs = [];
 
@@ -4167,6 +4295,7 @@ async function uploadLocalFile(file, targetWall = "recap") {
     }
     const chunkLoaded = new Array(chunks.length).fill(0);
     const tStart = Date.now();
+    bgNotiStart("PENO · ဗီဒီယို တင်နေသည်", `0% (0.0/${totalMB} MB)`, 0);
 
     const updateProgress = () => {
       if (myRunId !== _uploadRunId) return;
@@ -4179,7 +4308,9 @@ async function uploadLocalFile(file, targetWall = "recap") {
       const etaSec = speed > 0.05 ? Math.max(1, Math.round((file.size - sent) / (1024 * 1024) / speed)) : 0;
       const etaTxt = etaSec > 0 ? ` · ~${etaSec}s` : "";
       pBar.style.width = maxPct + "%";
-      st.innerText = `⏳ ${maxPct}% (${sentMB}/${totalMB} MB · ${speed.toFixed(1)} MB/s${etaTxt})`;
+      const progMsg = `${maxPct}% (${sentMB}/${totalMB} MB · ${speed.toFixed(1)} MB/s${etaTxt})`;
+      st.innerText = `⏳ ${progMsg}`;
+      bgNotiUpdate("PENO · ဗီဒီယို တင်နေသည်", progMsg, maxPct);
     };
 
     const uploadChunkOnce = (idx) => new Promise((resolve, reject) => {
@@ -4245,6 +4376,7 @@ async function uploadLocalFile(file, targetWall = "recap") {
 
     if (myRunId !== _uploadRunId) return;
     st.innerText = "⏳ Server မှာ ဗီဒီယို အတည်ပြုနေပါတယ်...";
+    bgNotiUpdate("PENO · အတည်ပြုနေသည်", "Server မှာ ဗီဒီယို သိမ်းနေပါတယ်...", 99, true);
     pBar.style.width = "100%";
     const comRes = await fetch(getApiBase() + "/project_upload_commit/" + upload_id, { method: "POST" });
     if (!comRes.ok) throw new Error("Commit Error (" + comRes.status + ")");
@@ -4263,10 +4395,12 @@ async function uploadLocalFile(file, targetWall = "recap") {
     if (isTr) { openTranslateStudio(data.project_id); }
     else { openRecapStudio(data.project_id); }
     st.innerText = "✅ ဗီဒီယို တင်ပြီးပါပြီ!";
+    bgNotiFinish("PENO · တင်ပြီးပါပြီ", data.title || file.name || "ဗီဒီယို အသင့်ဖြစ်ပါပြီ");
     showToast("✅ ဗီဒီယို တင်ပြီးပါပြီ!");
   } catch (e) {
     if (myRunId !== _uploadRunId) return;
     _abortAllUploads();
+    bgNotiStop();
     pWrap.style.display = "none";
     st.innerText = "❌ Error: " + e.message;
     showAlertBox(e.message, "error");
