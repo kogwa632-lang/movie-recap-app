@@ -857,6 +857,12 @@
   .container, .panel, .card, .studio-sheet, .ed-dock {
     -webkit-overflow-scrolling: touch;
   }
+
+/* Android status bar safe-area top padding so Settings icon never overlaps clock */
+@supports (padding-top: env(safe-area-inset-top)) {
+  body { padding-top: max(18px, env(safe-area-inset-top)); }
+}
+
 </style>
 </head>
 <body>
