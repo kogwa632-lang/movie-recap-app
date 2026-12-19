@@ -16,6 +16,12 @@
   .container { overflow-x: clip; }
   .studio-body, .ed-dock-body { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior-y: contain; }
   .studio-sheet, .studio-pane { max-width: 100%; }
+  @font-face { font-family: 'MyanmarTagu'; src: url('https://cdn.jsdelivr.net/gh/kokoye2007/fonts-myanmar@master/MyanmarTagu.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MyanmarWaso'; src: url('https://cdn.jsdelivr.net/gh/kokoye2007/fonts-myanmar@master/MyanmarWaso.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MyanmarSabae'; src: url('https://cdn.jsdelivr.net/gh/kokoye2007/fonts-myanmar@master/MyanmarSabae.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MyanmarSquareLight'; src: url('https://cdn.jsdelivr.net/gh/kokoye2007/fonts-myanmar@master/MyanmarSquareLight.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MyanmarYinmar'; src: url('https://cdn.jsdelivr.net/gh/kokoye2007/fonts-myanmar@master/MyanmarYinmar.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MyanmarKhyay'; src: url('https://cdn.jsdelivr.net/gh/kokoye2007/fonts-myanmar@master/MyanmarKhyay.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'Akkhayar Space'; src: url('https://huggingface.co/amkyawdev/zero-onnx-myanmar/resolve/main/Akkhayar-Space-Regular.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'Akkhayar Brush'; src: url('https://cdn.jsdelivr.net/gh/zFont/main@main/Fonts/Language/Myanmar/2024/AkkhayarBrush-Regular.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'Cherry Unicode'; src: url('https://raw.githubusercontent.com/AungMyoKyaw/Myanmar-Unicode-Fonts/master/CherryUnicode/Cherry_Unicode.ttf') format('truetype'); font-display: swap; }
@@ -245,7 +251,8 @@
   .editor-overlay.open { display: flex; }
   .editor-topbar {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--border); flex-shrink: 0;
+    padding: max(40px, calc(env(safe-area-inset-top, 32px) + 8px)) 12px 8px 12px !important;
+    background: var(--card); border-bottom: 1px solid var(--border); flex-shrink: 0;
   }
   .editor-stage {
     height: 44vh; min-height: 220px; background: #04070f; flex-shrink: 0;
@@ -858,9 +865,11 @@
     -webkit-overflow-scrolling: touch;
   }
 
-/* Android status bar safe-area top padding so Settings icon never overlaps clock */
-@supports (padding-top: env(safe-area-inset-top)) {
-  body { padding-top: max(18px, env(safe-area-inset-top)); }
+/* Fixed safe-area top padding on .topbar so logo/title/settings NEVER touch Android status bar */
+body { padding-top: 0 !important; }
+.topbar {
+  padding-top: max(38px, calc(env(safe-area-inset-top, 30px) + 8px)) !important;
+  padding-bottom: 10px !important;
 }
 
 
@@ -1251,12 +1260,12 @@
         <div id="aiSubControls">
           <label style="margin-top:0;margin-bottom:6px;" data-my="🔤 မြန်မာဖောင့်" data-en="🔤 Myanmar Font">🔤 မြန်မာဖောင့်</label>
                               <div class="font-card-grid" id="aiFontGrid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
-            <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickAiFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Serif</div></button>
-            <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickAiFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:900;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Bold</div></button>
-            <button type="button" class="font-card" data-ff="myanmar_square" onclick="pickAiFont('myanmar_square', this)" style="font-family:'Myanmar Square',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square</div></button>
-            <button type="button" class="font-card" data-ff="myanmar_black" onclick="pickAiFont('myanmar_black', this)" style="font-family:'Myanmar Black',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Black Box</div></button>
-            <button type="button" class="font-card" data-ff="cherry_unicode" onclick="pickAiFont('cherry_unicode', this)" style="font-family:'Cherry Unicode',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Cherry</div></button>
-            <button type="button" class="font-card" data-ff="yoeyar_one" onclick="pickAiFont('yoeyar_one', this)" style="font-family:'YoeYar One',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">YoeYar</div></button>
+            <button type="button" class="font-card active" data-ff="myanmar_tagu" onclick="pickAiFont('myanmar_tagu', this)" style="font-family:'MyanmarTagu',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Tagu · တန်ခူး</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_waso" onclick="pickAiFont('myanmar_waso', this)" style="font-family:'MyanmarWaso',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Waso · ဝါဆို</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_sabae" onclick="pickAiFont('myanmar_sabae', this)" style="font-family:'MyanmarSabae',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Sabae · စံပယ်</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_square_light" onclick="pickAiFont('myanmar_square_light', this)" style="font-family:'MyanmarSquareLight',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Square · လေးထောင့်</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_yinmar" onclick="pickAiFont('myanmar_yinmar', this)" style="font-family:'MyanmarYinmar',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Yinmar · ယင်းမာ</div></button>
+            <button type="button" class="font-card" data-ff="myanmar_khyay" onclick="pickAiFont('myanmar_khyay', this)" style="font-family:'MyanmarKhyay',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Khyay · ခရေ</div></button>
           </div>
 
           <div class="cap-row" style="margin-bottom:8px;">
@@ -1290,7 +1299,7 @@
           <input type="range" id="aiSubBgOpacity" min="0" max="100" step="5" value="60" oninput="updateAiSubPreview();saveAppState()" style="width:100%;margin-bottom:10px;accent-color:#a855f7;">
 
           <div style="background:rgba(148,163,184,0.16);border:1px solid var(--border);border-radius:14px;padding:16px 10px;text-align:center;margin-bottom:10px;">
-            <span id="aiSubPreviewPill" style="display:inline-block;padding:6px 14px;border-radius:8px;font-family:'Noto Serif Myanmar',serif;font-weight:700;font-size:22px;color:#FFFFFF;background:rgba(0,0,0,0.6);line-height:1.45;">မြန်မာစာတန်း နမူနာ</span>
+            <span id="aiSubPreviewPill" style="display:inline-block;padding:6px 14px;border-radius:8px;font-family:'MyanmarTagu',sans-serif;font-weight:400;font-size:22px;color:#FFFFFF;background:rgba(0,0,0,0.6);line-height:1.45;">မြန်မာစာတန်း နမူနာ</span>
           </div>
 
           <div style="display:flex;align-items:center;gap:10px;">
@@ -1521,7 +1530,7 @@
         </div>
 
         <!-- Manual Mode Steps 1 & 2 (6936.jpg) -->
-        <div id="manualScriptArea" style="display:none;margin-bottom:12px;">
+        <div id="manualScriptArea" style="display:block;margin-bottom:12px;">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
             <span style="width:24px;height:24px;border-radius:99px;background:rgba(249,115,22,0.16);color:#fb923c;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
             <button type="button" class="btn" id="stCopyPromptBtn" style="margin-top:0;flex:1;border-radius:99px;padding:11px 14px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;font-weight:800;" onclick="copyStudioManualPrompt()">📋 Copy prompt</button>
@@ -1718,7 +1727,7 @@
 
 <!-- FULL-SCREEN PRO VIDEO EDITOR OVERLAY -->
 <div id="editorOverlay" class="editor-overlay">
-  <div class="editor-topbar" style="padding:8px 10px;">
+  <div class="editor-topbar">
     <button type="button" class="ed-topbar-ico" onclick="closeEditor()" title="Back">←</button>
     <div id="edProjTitle" style="flex:1;min-width:0;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);">Pro Video Editor</div>
     <button type="button" class="ed-topbar-ico" id="edQuickMute" onclick="toggleEdMute()" title="Original Audio">🔇</button>
@@ -1806,12 +1815,12 @@
         </div>
         <label style="margin-bottom:6px;margin-top:2px;">Font</label>
                         <div class="font-card-grid" style="grid-template-columns:repeat(3,1fr);">
-          <button type="button" class="font-card active" data-ff="noto_serif_bold" onclick="pickCapFont('noto_serif_bold', this)" style="font-family:'Noto Serif Myanmar',serif;font-weight:700;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Serif</div></button>
-          <button type="button" class="font-card" data-ff="noto_sans_bold" onclick="pickCapFont('noto_sans_bold', this)" style="font-family:'Noto Sans Myanmar',sans-serif;font-weight:900;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Bold</div></button>
-          <button type="button" class="font-card" data-ff="myanmar_square" onclick="pickCapFont('myanmar_square', this)" style="font-family:'Myanmar Square',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Square</div></button>
-          <button type="button" class="font-card" data-ff="myanmar_black" onclick="pickCapFont('myanmar_black', this)" style="font-family:'Myanmar Black',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Black Box</div></button>
-          <button type="button" class="font-card" data-ff="cherry_unicode" onclick="pickCapFont('cherry_unicode', this)" style="font-family:'Cherry Unicode',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">Cherry</div></button>
-          <button type="button" class="font-card" data-ff="yoeyar_one" onclick="pickCapFont('yoeyar_one', this)" style="font-family:'YoeYar One',sans-serif;font-weight:400;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;">YoeYar</div></button>
+          <button type="button" class="font-card active" data-ff="myanmar_tagu" onclick="pickCapFont('myanmar_tagu', this)" style="font-family:'MyanmarTagu',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Tagu · တန်ခူး</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_waso" onclick="pickCapFont('myanmar_waso', this)" style="font-family:'MyanmarWaso',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Waso · ဝါဆို</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_sabae" onclick="pickCapFont('myanmar_sabae', this)" style="font-family:'MyanmarSabae',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Sabae · စံပယ်</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_square_light" onclick="pickCapFont('myanmar_square_light', this)" style="font-family:'MyanmarSquareLight',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Square · လေးထောင့်</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_yinmar" onclick="pickCapFont('myanmar_yinmar', this)" style="font-family:'MyanmarYinmar',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Yinmar · ယင်းမာ</div></button>
+          <button type="button" class="font-card" data-ff="myanmar_khyay" onclick="pickCapFont('myanmar_khyay', this)" style="font-family:'MyanmarKhyay',sans-serif;font-weight:400;font-size:15px;">မြန်မာစာ<div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:'Noto Sans Myanmar',sans-serif;">Khyay · ခရေ</div></button>
         </div>
         <div class="cap-row">
           <span class="cap-lbl">Size</span>
@@ -1851,7 +1860,7 @@
         </div>
         <div style="display:none;">
           <select id="fontFamily" onchange="updateLivePreview();saveAppState()">
-            <option value="noto_serif_bold" selected>Noto Serif</option>
+            <option value="noto_serif_bold">Noto Serif</option>
             <option value="padauk_bold">Padauk</option>
             <option value="tharlon">Tharlon</option>
             <option value="noto_sans_bold">Noto Bold</option>
@@ -1867,7 +1876,12 @@
             <option value="myanmar_headone">HeadOne</option>
             <option value="sm08_antivirus">AntiVirus</option>
             <option value="ot_chiangmai">ChiangMai</option>
-            <option value="myanmar_square_light">Square Lt</option>
+            <option value="myanmar_tagu" selected>Tagu</option>
+            <option value="myanmar_waso">Waso</option>
+            <option value="myanmar_sabae">Sabae</option>
+            <option value="myanmar_square_light">Square</option>
+            <option value="myanmar_yinmar">Yinmar</option>
+            <option value="myanmar_khyay">Khyay</option>
           </select>
           <select id="subColor" onchange="updateLivePreview();saveAppState()">
             <option value="#FFFFFF" selected>White</option><option value="#FACC15">Gold</option>
@@ -3334,6 +3348,21 @@ function scrubEditor(val) {
   if (ep) ep.currentTime = parseFloat(val || 0);
 }
 
+function getProjectVideoSrc(p) {
+  if (!p) return "";
+  try {
+    if (window.PenoNative && typeof window.PenoNative.getLocalVideoStreamUrl === "function") {
+      const nativeUrl = window.PenoNative.getLocalVideoStreamUrl(p.id);
+      if (nativeUrl) {
+        p.localUrl = nativeUrl;
+        return nativeUrl;
+      }
+    }
+  } catch (_) {}
+  if (p.localUrl) return p.localUrl;
+  return getApiBase() + "/project_stream/" + p.id;
+}
+
 function selectProject(id) {
   activeProjId = id;
   renderProjects();
@@ -3343,7 +3372,7 @@ function selectProject(id) {
   const p = getActiveProj();
   const ep = document.getElementById("editorPreview");
   if (ep && id) {
-    ep.src = (p && p.localUrl) ? p.localUrl : (getApiBase() + "/project_stream/" + id);
+    ep.src = getProjectVideoSrc(p || { id });
     ep.load();
     updateCanvasAspect();
     updateLivePreview();
@@ -3906,7 +3935,12 @@ function updateLivePreview() {
       myanmar_headone: ["'Myanmar HeadOne', sans-serif", "400", "normal", "0.3px"],
       sm08_antivirus: ["'SM08 AntiVirus', sans-serif", "400", "normal", "0.3px"],
       ot_chiangmai: ["'ChiangMai', sans-serif", "400", "normal", "0.3px"],
-      myanmar_square_light: ["'Square Light', sans-serif", "400", "normal", "0.3px"]
+      myanmar_tagu: ["'MyanmarTagu', sans-serif", "400", "normal", "0.3px"],
+      myanmar_waso: ["'MyanmarWaso', sans-serif", "400", "normal", "0.3px"],
+      myanmar_sabae: ["'MyanmarSabae', sans-serif", "400", "normal", "0.3px"],
+      myanmar_square_light: ["'MyanmarSquareLight', sans-serif", "400", "normal", "0.3px"],
+      myanmar_yinmar: ["'MyanmarYinmar', sans-serif", "400", "normal", "0.3px"],
+      myanmar_khyay: ["'MyanmarKhyay', sans-serif", "400", "normal", "0.3px"]
     };
     const fStyle = fMap[ff] || fMap.noto_serif_bold;
     sub.style.fontFamily = fStyle[0];
@@ -4022,7 +4056,7 @@ function renderProjects() {
   }
   el.innerHTML = projects.map(p => `
     <div class="vid-card ${p.id === activeProjId ? 'selected' : ''}" onclick="openRecapStudio('${escHtml(p.id)}')">
-      <div class="vid-thumb">${p.localUrl ? `<video src="${escHtml(p.localUrl)}#t=0.5" muted playsinline preload="metadata"></video>` : `<video src="${escHtml(getApiBase())}/project_stream/${escHtml(p.id)}#t=0.5" muted playsinline preload="metadata"></video>`}</div>
+      <div class="vid-thumb"><video src="${escHtml(getProjectVideoSrc(p))}#t=0.5" muted playsinline preload="metadata"></video></div>
       <div class="vid-meta">
         <div class="vid-title">${escHtml(p.title)}</div>
         <div class="badges">
@@ -4040,7 +4074,7 @@ function renderProjects() {
       ? `<div style="text-align:center;color:var(--muted);font-size:11px;padding:6px;">${(localStorage.getItem("peno_apk_lang")==="en") ? "No videos yet — paste a link or tap 📁 to choose a file." : "ဗီဒီယို မရှိသေးပါ—Link ထည့်ပါ သို့မဟုတ် 📁 နှိပ်ပြီး ဖိုင်ရွေးပါ။"}</div>`
       : projects.map(p => `
         <div class="vid-card ${p.id === trProjId ? 'selected' : ''}" onclick="openTranslateStudio('${escHtml(p.id)}')">
-          <div class="vid-thumb">${p.localUrl ? `<video src="${escHtml(p.localUrl)}#t=0.5" muted playsinline preload="metadata"></video>` : `<video src="${escHtml(getApiBase())}/project_stream/${escHtml(p.id)}#t=0.5" muted playsinline preload="metadata"></video>`}</div>
+          <div class="vid-thumb"><video src="${escHtml(getProjectVideoSrc(p))}#t=0.5" muted playsinline preload="metadata"></video></div>
           <div class="vid-meta">
             <div class="vid-title">${escHtml(p.title)}</div>
             <div class="badges">
@@ -4185,7 +4219,7 @@ window.__onPenoNativeUploadDone = function(data) {
   const st = document.getElementById(_nativeIsTr ? "trUploadStatus" : "uploadStatus");
   if (pBar) pBar.style.width = "100%";
   if (pWrap) pWrap.style.display = "none";
-  projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl: "", fileName: data.title, audioOnlyMB: data.audio_mb });
+  projects.unshift({ id: data.project_id, title: data.title, duration: data.duration, lines: [], localUrl: data.local_stream_url || "", fileName: data.title, audioOnlyMB: data.audio_mb });
   activeProjId = data.project_id;
   trProjId = data.project_id;
   renderProjects();
@@ -4577,18 +4611,52 @@ async function extractTranscript() {
   }
 }
 
+function _copyTextReliable(txt) {
+  return new Promise((resolve) => {
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        resolve(!!ok);
+      } catch (_) { resolve(false); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => resolve(true)).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+}
+
 async function copyStudioManualPrompt() {
   const p = getActiveProj();
   if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
   const btn = document.getElementById("stCopyPromptBtn");
   if (btn) { btn.disabled = true; btn.innerText = "⏳ Preparing prompt..."; }
   try {
-    const promptTxt = await extractTranscript();
+    let promptTxt = "";
+    const modeVal = (document.getElementById("recapMode")?.value || "recap");
+    const isDub = modeVal === "dub";
+    if (p.lines && p.lines.length > 0) {
+      const numbered = p.lines.map((l, i) => `${i + 1}. ${l}`).join("\n");
+      const modeHint = isDub
+        ? "Rewrite these lines as natural 1st/2nd-person spoken Burmese character DUBBING dialogue (keep pronouns consistent per speaker, NEVER mix ဟေ့ကောင်/မင်း with ရှင်)."
+        : "Rewrite these lines as engaging 3rd-person spoken Burmese movie RECAP narration.";
+      promptTxt = `${modeHint}\n\nRules:\n- Keep the EXACT same ${p.lines.length} numbered lines (1. to ${p.lines.length}.).\n- Write 100% natural spoken Burmese (စကားပြောဟန်), NO literary endings (သည်/၏/၌/၎င်း/မည်/၍).\n- Keep connected Burmese words/particles TOGETHER with NO spaces between syllables (e.g. အဲ့ဒီရဲစခန်းက လူတွေ).\n- Return ONLY the numbered lines.\n\nLines:\n${numbered}`;
+    } else {
+      promptTxt = await extractTranscript();
+    }
     if (promptTxt) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(promptTxt).catch(() => {});
-      }
-      showToast("📋 Prompt ကို Copy ယူပြီးပါပြီ — ChatGPT မှာ Paste ချပါ!");
+      await _copyTextReliable(promptTxt);
+      showToast(`📋 Prompt (${p.lines?.length || 0} lines) ကူးယူပြီးပါပြီ — ChatGPT/Gemini မှာ Paste ချပါ!`);
+    } else {
+      showAlertBox("Prompt ထုတ်မရသေးပါ။", "warn");
     }
   } finally {
     if (btn) { btn.disabled = false; btn.innerText = "📋 Copy prompt"; }
@@ -5423,7 +5491,12 @@ const AI_FONT_CSS = {
   myanmar_headone: ["'Myanmar HeadOne', sans-serif", "400"],
   sm08_antivirus: ["'SM08 AntiVirus', sans-serif", "400"],
   ot_chiangmai: ["'ChiangMai', sans-serif", "400"],
-  myanmar_square_light: ["'Square Light', sans-serif", "400"]
+  myanmar_tagu: ["'MyanmarTagu', sans-serif", "400"],
+  myanmar_waso: ["'MyanmarWaso', sans-serif", "400"],
+  myanmar_sabae: ["'MyanmarSabae', sans-serif", "400"],
+  myanmar_square_light: ["'MyanmarSquareLight', sans-serif", "400"],
+  myanmar_yinmar: ["'MyanmarYinmar', sans-serif", "400"],
+  myanmar_khyay: ["'MyanmarKhyay', sans-serif", "400"]
 };
 function pickAiFont(ff, btn) {
   document.querySelectorAll("#aiFontGrid .font-card").forEach(b => b.classList.remove("active"));
@@ -6249,7 +6322,7 @@ function openStudioSheet(tab, mode) {
   }
   const th = document.getElementById("studioHdrThumb");
   if (th) {
-    const vSrc = p.localUrl || (getApiBase() + "/project_stream/" + p.id);
+    const vSrc = getProjectVideoSrc(p);
     th.innerHTML = `<video src="${escHtml(vSrc)}#t=0.5" muted playsinline preload="metadata"></video>`;
   }
   syncStudioLines();
@@ -6317,7 +6390,7 @@ function pickThumbFromVideo() {
   const vid = document.createElement("video");
   vid.crossOrigin = "anonymous";
   vid.muted = true;
-  vid.src = p.localUrl || (getApiBase() + "/project_stream/" + p.id);
+  vid.src = getProjectVideoSrc(p);
   vid.onloadeddata = () => { vid.currentTime = Math.min(1.5, (vid.duration || 2) / 2); };
   vid.onseeked = () => {
     const cv = document.createElement("canvas");
