@@ -263,7 +263,7 @@
   }
   .modal-bg {
     position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.72);
-    display: none; align-items: center; justify-content: center; padding: 14px;
+    display: none; align-items: center; justify-content: center; padding: max(40px, calc(env(safe-area-inset-top, 32px) + 8px)) 14px 14px 14px;
   }
   .modal-bg.open { display: flex; }
   .modal-card {
@@ -650,7 +650,8 @@
   }
   .settings-screen.open { display: flex; animation: panelFade 0.16s ease-out; }
   .settings-hdr {
-    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    display: flex; align-items: center; gap: 12px;
+    padding: max(40px, calc(env(safe-area-inset-top, 32px) + 8px)) 14px 12px 14px !important;
     background: var(--bg); border-bottom: 1px solid var(--border); flex-shrink: 0;
   }
   .settings-back {
@@ -2624,8 +2625,11 @@ function attachVoicePlayerHooks(aud) {
     _loadingVoiceKey = null;
     renderVoiceLibrary();
   });
+  aud.addEventListener("playing", () => {
+    delete aud.dataset.switching;
+  });
   aud.addEventListener("pause", () => {
-    if (aud.ended || aud.currentTime === 0) return;
+    if (aud.dataset.switching === "1" || aud.ended || aud.currentTime === 0) return;
     _playingVoiceKey = null;
     _loadingVoiceKey = null;
     renderVoiceLibrary();
@@ -2639,13 +2643,21 @@ async function playCustomVoiceById(vid) {
   if (!blob) { showAlertBox("အသံဖိုင် မတွေ့ပါ။", "warn"); return; }
   const aud = document.getElementById("voicePreviewPlayer");
   attachVoicePlayerHooks(aud);
-  aud.pause();
+  aud.dataset.switching = "1";
+  try { aud.pause(); aud.currentTime = 0; } catch (_) {}
   _loadingVoiceKey = null;
   _playingVoiceKey = pKey;
-  renderVoiceLibrary();
   aud.src = URL.createObjectURL(blob);
   aud.style.display = "block";
-  aud.play().catch(() => { _playingVoiceKey = null; renderVoiceLibrary(); });
+  renderVoiceLibrary();
+  aud.play().then(() => {
+    delete aud.dataset.switching;
+    if (_playingVoiceKey !== pKey) { _playingVoiceKey = pKey; renderVoiceLibrary(); }
+  }).catch(() => {
+    delete aud.dataset.switching;
+    _playingVoiceKey = null;
+    renderVoiceLibrary();
+  });
   showToast("🔊 ကိုယ်ပိုင်အသံ ဖွင့်နေပါပြီ");
 }
 
@@ -4261,8 +4273,43 @@ function triggerOnDeviceExportIfReady() {
   const p = getActiveProj();
   if (!p) return false;
   if (window.PenoNative && typeof window.PenoNative.hasLocalVideo === "function" && window.PenoNative.hasLocalVideo(p.id)) {
-    window.PenoNative.exportLocalVideo(p.id, getApiBase(), p.title || "recap");
-    showToast("⚡ ဖုန်းထဲမှာ ဗီဒီယိုနဲ့ မြန်မာအသံ ပေါင်းထုတ်နေပါပြီ...");
+    const _exSt = document.getElementById("exportInlineStatus");
+    const _st = document.getElementById("status");
+    const lines = (p.lines || []).filter(ln => ln && ln.trim());
+    if (!lines.length) {
+      showAlertBox("စာသား (Lines) မရှိသေးပါ — Script အရင်ထုတ်ပါ။", "error");
+      return true;
+    }
+    const msg = "🎙️ မြန်မာအသံဖိုင် အပြည့်အစုံ ဖန်တီးနေပါသည်...";
+    if (_exSt) _exSt.innerText = msg;
+    if (_st) _st.innerText = msg;
+    showToast(msg);
+    const hfCloneUrl = (localStorage.getItem("peno_hf_clone_url") || "").trim();
+    const useClone = !!(document.getElementById("useVoiceClone")?.checked);
+    fetch(getApiBase() + "/project_build_audio/" + encodeURIComponent(p.id), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        lines,
+        voice: document.getElementById("recapVoice")?.value || "thiha_normal",
+        voice_pitch: parseFloat(document.getElementById("voicePitch")?.value || "1.0"),
+        voice_speed: parseFloat(document.getElementById("voiceSpeed")?.value || "1.0"),
+        use_voice_clone: useClone,
+        hf_clone_url: hfCloneUrl,
+        elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
+        gemini_key: localStorage.getItem("peno_gemini_key") || ""
+      })
+    }).then(async r => {
+      if (!r.ok) {
+        const err = await r.text().catch(() => "");
+        throw new Error("Audio Build Error (" + r.status + ") " + err.slice(0, 120));
+      }
+      window.PenoNative.exportLocalVideo(p.id, getApiBase(), p.title || "recap");
+      showToast("⚡ ဖုန်းထဲမှာ ဗီဒီယိုနဲ့ မြန်မာအသံ ပေါင်းထုတ်နေပါပြီ...");
+    }).catch(e => {
+      if (_exSt) _exSt.innerText = "❌ " + e.message;
+      showAlertBox(e.message, "error");
+    });
     return true;
   }
   return false;
@@ -6061,26 +6108,37 @@ async function playCurrentLineVoice(forceRegen) {
   const vkey = document.getElementById("recapVoice")?.value || "nilar_normal";
   const pitch = parseFloat(document.getElementById("voicePitch")?.value || "1.0");
   const speed = parseFloat(document.getElementById("voiceSpeed")?.value || "1.0");
-  const cacheKey = `${p.id}_${_lvIdx}_${vkey}_${pitch}_${speed}`;
+  const hfCloneUrl = (localStorage.getItem("peno_hf_clone_url") || "").trim();
+  const elKey = (localStorage.getItem("peno_eleven_key") || "").trim();
+  const useClone = !!(document.getElementById("useVoiceClone")?.checked) || (!!hfCloneUrl && vkey === "custom_clone");
+  const cacheKey = `${p.id}_${_lvIdx}_${vkey}_${pitch}_${speed}_${useClone ? "c1" : "c0"}_${hfCloneUrl.slice(-10)}`;
   try {
     let url = !forceRegen ? _lvAudioCache[cacheKey] : null;
     if (!url) {
       if (playBtn) playBtn.innerText = "⏳";
-      if (infoEl) infoEl.innerText = "Generating voice...";
+      if (infoEl) infoEl.innerText = useClone ? "🧬 Cloning voice via OpenVoice..." : "Generating voice...";
       const res = await fetch(getApiBase() + "/voice_preview", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          project_id: p.id || "",
+          use_voice_clone: useClone,
           voice: vkey,
           voice_pitch: pitch,
           voice_speed: speed,
           text: text.slice(0, 400),
-          elevenlabs_key: localStorage.getItem("peno_eleven_key") || "",
+          elevenlabs_key: elKey,
           gemini_key: localStorage.getItem("peno_gemini_key") || "",
-          hf_clone_url: localStorage.getItem("peno_hf_clone_url") || ""
+          hf_clone_url: hfCloneUrl
         })
       });
       if (!res.ok) throw new Error("Voice Error (" + res.status + ")");
+      const cloneMode = res.headers.get("X-Peno-Clone-Mode") || "";
+      if (infoEl && useClone) {
+        if (cloneMode === "hf_openvoice") infoEl.innerText = "🧬 Cloned • OpenVoice V2";
+        else if (cloneMode === "elevenlabs") infoEl.innerText = "🧬 Cloned • ElevenLabs";
+        else if (cloneMode === "local_pitch_match") infoEl.innerText = "⚠️ Pitch-match fallback (Colab URL စစ်ပါ)";
+      }
       const blob = await res.blob();
       url = URL.createObjectURL(blob);
       _lvAudioCache[cacheKey] = url;
