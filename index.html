@@ -2609,12 +2609,32 @@ async function renameCustomVoice(vid) {
 let _playingVoiceKey = null;
 let _loadingVoiceKey = null;
 
+async function deleteSavedVoiceFromHub(vid) {
+  if (!vid) return;
+  try {
+    if (_playingVoiceKey === "custom:" + vid) stopVoiceSamplePlayback();
+    const list = getSavedVoicesMeta().filter(v => v.id !== vid);
+    setSavedVoicesMeta(list);
+    if (typeof idbDeleteKey === "function") { try { await idbDeleteKey("voice_blob_" + vid); } catch (_) {} }
+    if (_activeCustomVoiceId === vid) {
+      _activeCustomVoiceId = list.length ? list[0].id : null;
+      saveAppState();
+    }
+    if (typeof filterVoiceHub === "function") filterVoiceHub(_voiceHubMode);
+    if (typeof renderVoiceLibrary === "function") renderVoiceLibrary();
+    showToast("🗑️ အသံဖိုင် ဖျက်လိုက်ပါပြီ");
+  } catch (e) {
+    showToast("❌ ဖျက်မရပါ: " + (e.message || e));
+  }
+}
+
 function stopVoiceSamplePlayback() {
   const aud = document.getElementById("voicePreviewPlayer");
   if (aud) { aud.pause(); aud.currentTime = 0; }
   _playingVoiceKey = null;
   _loadingVoiceKey = null;
   renderVoiceLibrary();
+  if (typeof filterVoiceHub === 'function') filterVoiceHub(_voiceHubMode);
 }
 
 function attachVoicePlayerHooks(aud) {
@@ -3959,11 +3979,17 @@ function updateLivePreview() {
     sub.style.fontWeight = fStyle[1];
     sub.style.fontStyle = fStyle[2];
     sub.style.letterSpacing = fStyle[3];
+    if (subTxtEl) {
+      subTxtEl.style.fontFamily = fStyle[0];
+      subTxtEl.style.fontWeight = fStyle[1];
+      subTxtEl.style.fontStyle = fStyle[2];
+      subTxtEl.style.letterSpacing = fStyle[3];
+    }
     const bg = getSelectedSubBg();
     sub.style.background = (bg === "none") ? "transparent" : bg;
     sub.style.textShadow = (bg === "none") ? "0 1px 4px #000, 0 0 8px #000" : "none";
     const cssFamName = (fStyle[0] || "").split(",")[0].replace(/['"]/g, "").trim();
-    const fontLoaded = !cssFamName || cssFamName === "Noto Serif Myanmar" || (document.fonts && document.fonts.check(`14px "${cssFamName}"`));
+    const fontLoaded = true;
     if (subTxtEl && subImgEl) {
       if (fontLoaded) {
         subTxtEl.style.display = "inline";
@@ -5217,8 +5243,19 @@ async function showVideo(streamUrl, filename, titleText, skipSave) {
       dl.href = _activeBlobUrl;
       return;
     }
+    try {
+      if (activeProjId && window.PenoNative && typeof window.PenoNative.getLocalVideoStreamUrl === "function") {
+        const localSrc = window.PenoNative.getLocalVideoStreamUrl(activeProjId);
+        if (localSrc && player.getAttribute("src") !== localSrc) {
+          player.src = localSrc;
+          player.load();
+          dl.href = localSrc;
+          return;
+        }
+      }
+    } catch (_) {}
     if (!skipSave && st && player.getAttribute("src") === streamUrl) {
-      showAlertBox("Server မှ ယာယီဗီဒီယို သက်တမ်းကုန်သွားပါပြီ (အသစ်ထုတ်သည့် ဗီဒီယိုများကို ဖုန်းထဲတွင် အလိုအလျောက် သိမ်းပေးပါမည်)။", "warn");
+      showToast("ℹ️ ဖိုင်အဟောင်း သက်တမ်းကုန်ပါပြီ — 📁 မှ ပြန်ရွေးနိုင်ပါသည်");
     }
   };
 
@@ -6712,12 +6749,17 @@ function filterVoiceHub(mode, btn) {
   let htmlOut = "";
   if (_voiceHubMode === "custom") {
     const cl = getSavedVoicesMeta();
-    htmlOut = cl.length ? cl.map((v, i) => `
-      <div class="voice-card" onclick="selectCustomVoiceItem('${escHtml(v.id)}');switchNav('recap')">
+    htmlOut = cl.length ? cl.map((v, i) => {
+      const pKey = "custom:" + v.id;
+      const isPlaying = _playingVoiceKey === pKey;
+      return `
+      <div class="voice-card ${isPlaying ? "playing" : ""}" onclick="selectCustomVoiceItem('${escHtml(v.id)}');switchNav('recap')">
         <div class="voice-orb ${ORB_CLASSES[i % ORB_CLASSES.length]}"><span class="orb-mic">🎙️</span></div>
         <div class="voice-info"><div class="voice-name">${escHtml(v.name || "Custom Voice")}</div>${makeWaveHtml()}</div>
-        <button type="button" class="v-act-btn play" onclick="event.stopPropagation();playCustomVoiceById('${escHtml(v.id)}')">▶</button>
-      </div>`).join("") : '<div style="text-align:center;color:var(--muted);padding:16px;">ကိုယ်ပိုင်အသံ မရှိသေးပါ</div>';
+        <button type="button" class="v-act-btn del" title="ဖျက်မည်" onclick="event.stopPropagation();deleteSavedVoiceFromHub('${escHtml(v.id)}')" style="color:#f87171;border-color:rgba(248,113,113,0.35);">🗑️</button>
+        <button type="button" class="v-act-btn play" onclick="event.stopPropagation();playCustomVoiceById('${escHtml(v.id)}')">${isPlaying ? "⏸" : "▶"}</button>
+      </div>`;
+    }).join("") : '<div style="text-align:center;color:var(--muted);padding:16px;">ကိုယ်ပိုင်အသံ မရှိသေးပါ</div>';
   } else {
     const mmSet = new Set(["nilar_normal", "thiha_normal", "en_female", "en_male", "th_female", "th_male", "zh_female", "zh_male", "ja_female", "ja_male", "ko_female", "ko_male"]);
     const opts = Array.from(sel.options).filter(o => {
