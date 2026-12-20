@@ -1634,6 +1634,15 @@ body { padding-top: 0 !important; }
           <button type="button" class="ed-topbar-ico" id="stPreviewVoiceBtn" onclick="previewVoice()" title="Preview Voice" style="width:38px;height:38px;flex-shrink:0;">🔊</button>
           <button type="button" class="ed-export-btn" id="stGenVoicesBtn" onclick="generateStudioVoices()" style="height:38px;padding:0 12px;flex-shrink:0;white-space:nowrap;" data-my="🎙️ ထုတ်" data-en="🎙️ Generate">🎙️ ထုတ်</button>
         </div>
+        <div id="stVoiceProgressWrap" style="display:none;margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.28);">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:#fb923c;margin-bottom:5px;">
+            <span id="stVoiceProgressMsg">⏳ အသံထုတ်နေသည်...</span>
+            <span id="stVoiceProgressSec">0s</span>
+          </div>
+          <div style="height:4px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+            <div id="stVoiceProgressBar" style="width:12%;height:100%;background:linear-gradient(90deg,#f97316,#38bdf8);border-radius:99px;transition:width 0.4s;"></div>
+          </div>
+        </div>
         <audio id="stVoicePreviewAudio" controls style="display:none;width:100%;height:34px;margin-bottom:8px;border-radius:10px;"></audio>
         <div style="display:none;">
           <input type="range" id="stSpeedRange" min="0.85" max="1.35" step="0.05" value="1.00">
@@ -6835,11 +6844,22 @@ function syncStudioLines() {
       </div>
       <textarea oninput="updateLine(${idx}, this.value)">${escHtml(txt)}</textarea>
     </div>`).join("") + `</div>`) : emptyMsg;
+  const _vs = (p && p._voiceStatus) ? p._voiceStatus : "idle";
+  const _vsIcon = _vs === "done" ? "✓" : _vs === "generating" ? "⏳" : _vs === "fallback" ? "!" : _vs === "error" ? "✕" : "○";
+  const _vsBg = _vs === "done" ? "#16a34a" : _vs === "generating" ? "#f97316" : _vs === "fallback" ? "#eab308" : _vs === "error" ? "#ef4444" : "rgba(255,255,255,0.16)";
+  const _vb = document.getElementById("studioVoicedBadge");
+  if (_vb && p) {
+    if (_vs === "done") { _vb.innerText = `✓ ${n}/${n} voiced`; _vb.style.color = "#22c55e"; }
+    else if (_vs === "generating") { _vb.innerText = "⏳ Generating..."; _vb.style.color = "#fb923c"; }
+    else if (_vs === "fallback") { _vb.innerText = "⚠️ Fallback (Clone မရ)"; _vb.style.color = "#facc15"; }
+    else if (_vs === "error") { _vb.innerText = "✕ Error"; _vb.style.color = "#ef4444"; }
+    else { _vb.innerText = n ? "○ မထုတ်ရသေးပါ" : "0 lines"; _vb.style.color = "var(--muted)"; }
+  }
   const voiceHtml = (p && n) ? (`<div class="lines-grid">` + p.lines.map((txt, idx) => `
     <div class="line-card" onclick="if(!_stLineEditOn)openLineVoiceModal(${idx})" style="cursor:pointer;">
       <div class="line-card-head">
         <span class="line-num">${idx + 1}</span>
-        <span class="line-ok">✓</span>
+        <span class="line-ok" style="background:${_vsBg};">${_vsIcon}</span>
       </div>
       <textarea ${_stLineEditOn ? '' : 'readonly'} style="cursor:${_stLineEditOn ? 'text' : 'pointer'};" oninput="updateLine(${idx}, this.value)">${escHtml(txt)}</textarea>
     </div>`).join("") + `</div>`) : emptyMsg;
@@ -6903,6 +6923,11 @@ async function generateStudioVoices() {
   const btn = document.getElementById("stGenVoicesBtn");
   const badge = document.getElementById("studioVoicedBadge");
   const st = document.getElementById("status");
+  const pw = document.getElementById("stVoiceProgressWrap");
+  const pm = document.getElementById("stVoiceProgressMsg");
+  const ps = document.getElementById("stVoiceProgressSec");
+  const pb = document.getElementById("stVoiceProgressBar");
+  const stAud = document.getElementById("stVoicePreviewAudio");
   if (!p || !p.lines || !p.lines.length) {
     showAlertBox("Script စာသား မရှိသေးပါ — ဗီဒီယိုကို AI စာသား အရင်ထုတ်ပေးပါ။", "warn");
     return;
@@ -6911,20 +6936,35 @@ async function generateStudioVoices() {
   const useClone = !!document.getElementById("useVoiceClone")?.checked;
   const selVoiceVal = document.getElementById("recapVoice")?.value || "";
   if ((useCustom && _activeCustomVoiceId) || selVoiceVal.startsWith("custom_")) {
+    p._voiceStatus = "done";
+    syncStudioLines();
     if (st) st.innerText = "🎤 ကိုယ်ပိုင်အသံဖိုင် တိုက်ရိုက်သုံးရန် အသင့်ဖြစ်ပါပြီ!";
-    if (badge) { badge.innerText = `✓ Custom Voice`; badge.style.color = "#22c55e"; }
+    if (badge) { badge.innerText = "✓ Custom Voice"; badge.style.color = "#22c55e"; }
     if (_activeCustomVoiceId) playCustomVoiceById(_activeCustomVoiceId);
     showToast("🎤 ကိုယ်ပိုင်အသံဖြင့် ဗီဒီယိုထုတ်ရန် အသင့်ဖြစ်ပါပြီ!");
     return;
   }
-  if (btn) { btn.disabled = true; btn.innerText = "⏳ အသံစစ်ဆေး ထုတ်နေပါတယ်..."; }
-  if (badge) { badge.innerText = "⏳ Generating..."; badge.style.color = "var(--accent-cyan)"; }
-  if (st) st.innerText = useClone ? "🧬 Voice Clone အသံ စမ်းသပ်ထုတ်နေပါတယ်..." : "🎙️ AI အသံ ထုတ်နေပါတယ်...";
+  p._voiceStatus = "generating";
+  syncStudioLines();
+  if (btn) { btn.disabled = true; btn.innerText = "⏳ ထုတ်နေသည်..."; }
+  if (badge) { badge.innerText = "⏳ Generating..."; badge.style.color = "#fb923c"; }
+  if (pw) pw.style.display = "block";
+  if (pm) pm.innerText = useClone ? "🧬 Voice Clone အသံ စမ်းသပ်ထုတ်နေသည်..." : "🎙️ AI အသံ ထုတ်နေသည်...";
+  if (ps) ps.innerText = "0s";
+  if (pb) pb.style.width = "10%";
+  const _t0 = Date.now();
+  const _timer = setInterval(() => {
+    const sec = Math.floor((Date.now() - _t0) / 1000);
+    if (ps) ps.innerText = sec + "s";
+    if (pb) pb.style.width = Math.min(92, 10 + sec * 3) + "%";
+  }, 1000);
   try {
     if (useClone) {
+      if (pm) pm.innerText = "🧬 Sample အသံဖိုင် ပို့နေသည်...";
       const okSamp = await ensureVoiceSampleUploaded(p.id);
       if (!okSamp) throw new Error("အသံနမူနာဖိုင် မတွေ့ပါ — ကိုယ်ပိုင်အသံ အရင်ရွေးချယ်ပါ။");
       p._sampleUploaded = true;
+      if (pm) pm.innerText = "🧬 OpenVoice V2 Server မှာ Clone လုပ်နေသည်...";
     }
     const res = await fetch(getApiBase() + "/voice_preview", {
       method: "POST",
@@ -6946,22 +6986,33 @@ async function generateStudioVoices() {
       try { const j = await res.json(); if (j.detail) msg = j.detail; } catch(_) {}
       throw new Error(msg);
     }
+    const cloneMode = res.headers.get("X-Peno-Clone-Mode") || "";
     const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
     const aud = document.getElementById("voicePreviewPlayer");
-    if (aud) {
-      aud.src = URL.createObjectURL(blob);
-      aud.style.display = "block";
-      aud.play().catch(() => {});
+    if (aud) { aud.src = url; aud.style.display = "block"; }
+    if (stAud) { stAud.src = url; stAud.style.display = "block"; stAud.play().catch(() => {}); }
+    if (pb) pb.style.width = "100%";
+    if (useClone && cloneMode && cloneMode !== "hf_openvoice" && cloneMode !== "elevenlabs") {
+      p._voiceStatus = "fallback";
+      syncStudioLines();
+      showToast("⚠️ Clone မရလို့ Fallback အသံ ထွက်လာပါတယ် (" + cloneMode + ")");
+      if (st) st.innerText = "⚠️ Clone server မရလို့ fallback အသံ သုံးထားပါတယ်။";
+    } else {
+      p._voiceStatus = "done";
+      syncStudioLines();
+      if (st) st.innerText = `✅ စာကြောင်း ${p.lines.length} ခုအတွက် အသံအသင့်ဖြစ်ပါပြီ!`;
+      showToast(`🎙️ အသံအသင့်ဖြစ်ပါပြီ! (${cloneMode || "OK"})`);
     }
-    if (badge) { badge.innerText = `✓ ${p.lines.length}/${p.lines.length} All voiced`; badge.style.color = "#22c55e"; }
-    if (st) st.innerText = `✅ စာကြောင်း ${p.lines.length} ခုအတွက် အသံအသင့်ဖြစ်ပါပြီ!`;
-    showToast(`🎙️ စာကြောင်း ${p.lines.length} ခုအတွက် အသံအသင့်ဖြစ်ပါပြီ!`);
   } catch (e) {
-    if (badge) { badge.innerText = "❌ Error"; badge.style.color = "#ef4444"; }
+    p._voiceStatus = "error";
+    syncStudioLines();
     if (st) st.innerText = "❌ " + e.message;
     showAlertBox(e.message, "error");
   } finally {
-    if (btn) { btn.disabled = false; btn.innerText = "🎙️ အသံထုတ်မည် (Generate Voices)"; }
+    clearInterval(_timer);
+    if (pw) setTimeout(() => { pw.style.display = "none"; }, 1200);
+    if (btn) { btn.disabled = false; btn.innerText = "🎙️ ထုတ်"; }
   }
 }
 
