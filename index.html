@@ -888,6 +888,55 @@ body { padding-top: 0 !important; }
   75%  { left: 10%; top: 64%; }
   100% { left: 42%; top: 38%; }
 }
+
+/* Studio Manual Toggle Switch (7613.mp4) */
+.st-manual-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.st-manual-lbl input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.st-toggle-track {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+.st-toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+  transition: transform 0.2s;
+}
+.st-manual-lbl input:checked + .st-toggle-track {
+  background: #f97316;
+  border-color: #ea580c;
+}
+.st-manual-lbl input:checked + .st-toggle-track::after {
+  transform: translateX(20px);
+}
+
 </style>
 </head>
 <body>
@@ -1506,61 +1555,56 @@ body { padding-top: 0 !important; }
           <span>🗣️</span><span id="stVoicesHeardTxt">1 voices heard · the prompt says who speaks to whom</span>
         </div>
 
-        <!-- RECAP V2: FULL MOVIE -> ~15 MIN STORY RECAP -->
-        <div id="recapV2Bar" style="margin-bottom:10px;padding:10px;border-radius:14px;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.28);">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
-            <span style="font-size:12px;font-weight:800;color:#fb923c;">🎬 Full Movie Recap (v2)</span>
-            <span id="recapV2Status" style="font-size:10.5px;color:var(--muted);">အစအဆုံး ဇာတ်လမ်း</span>
+        <!-- RECAP DURATION ROW (Shown ONLY in Narr/Recap mode; uses single top-right language picker) -->
+        <div id="recapV2Bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 10px;border-radius:12px;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.24);">
+          <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+            <span style="font-size:11.5px;font-weight:800;color:#fb923c;white-space:nowrap;">🎬 Recap အရှည်</span>
+            <span id="recapV2Status" style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Transcript → အကျဉ်းချုံး</span>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-            <select id="recapV2Minutes" style="margin:0;padding:7px 9px;font-size:11.5px;border-radius:10px;background:var(--input-bg);color:var(--text);border:1px solid var(--border);">
-              <option value="3">⏱ 3 မိနစ်စာ</option>
-              <option value="5">⏱ 5 မိနစ်စာ</option>
-              <option value="10">⏱ 10 မိနစ်စာ</option>
-              <option value="15" selected>⏱ 15 မိနစ်စာ</option>
-            </select>
-            <select id="recapV2Lang" style="margin:0;padding:7px 9px;font-size:11.5px;border-radius:10px;background:var(--input-bg);color:var(--text);border:1px solid var(--border);">
-              <option value="my" selected>🇲🇲 မြန်မာ</option>
-              <option value="en">🇺🇸 English</option>
-            </select>
-          </div>
-          <button type="button" id="recapV2Btn" class="btn" onclick="runFullRecapV2()" style="margin:0;padding:9px 12px;font-size:12.5px;border-radius:99px;background:linear-gradient(135deg,#f97316,#ea580c);">✨ Full Recap ထုတ်မည်</button>
+          <select id="recapV2Minutes" style="margin:0;width:auto;min-width:118px;padding:6px 10px;font-size:11.5px;font-weight:700;border-radius:99px;background:var(--input-bg);color:var(--text);border:1px solid rgba(249,115,22,0.35);">
+            <option value="3">⏱ 3 မိနစ်စာ</option>
+            <option value="5">⏱ 5 မိနစ်စာ</option>
+            <option value="10">⏱ 10 မိနစ်စာ</option>
+            <option value="15" selected>⏱ 15 မိနစ်စာ</option>
+          </select>
         </div>
 
-        <!-- Auto Mode Processing Progress & Info (6935.jpg) -->
+        <!-- Auto Mode Processing Progress & Info -->
         <div id="stAutoProgressWrap" style="display:none;margin-bottom:10px;">
           <div style="height:3px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden;margin-bottom:6px;">
             <div id="stAutoProgressBar" style="width:28%;height:100%;background:linear-gradient(90deg,#f97316,#fb923c);border-radius:99px;transition:width 0.3s;"></div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);">
-            <span id="stAutoProgressMsg">Who speaks · Getting ready to listen...</span>
+            <span id="stAutoProgressMsg">Getting ready...</span>
             <button type="button" onclick="cancelStudioAutoProgress()" style="background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:0 4px;">✕</button>
           </div>
         </div>
         <div id="stAutoInfoNotice" style="display:none;margin-bottom:12px;padding:8px 10px;border-radius:10px;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.22);font-size:11.5px;color:var(--text);line-height:1.45;gap:8px;align-items:flex-start;">
           <span style="color:#fb923c;font-weight:800;flex-shrink:0;">ⓘ</span>
-          <span data-my="ခဏစောင့်ပေးပါ... အားလုံးအဆင်သင့်ဖြစ်တာနဲ့ Prompt ထုတ်နိုင်ပါပြီ။" data-en="Please wait while we're getting everything ready. You'll be able to generate your prompt once the process is complete.">Please wait while we're getting everything ready. You'll be able to generate your prompt once the process is complete.</span>
+          <span id="stAutoInfoNoticeTxt">ခဏစောင့်ပေးပါ... Transcript ထုတ်ပြီးတာနဲ့ ဆက်လက်လုပ်ဆောင်ပေးနေပါတယ်။</span>
         </div>
 
-        <!-- Hero Row: Auto Mode / Open AI Pill + Manual Toggle (6935.jpg / 6936.jpg) -->
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <button type="button" class="st-hero-btn" id="stAutoModeBtn" onclick="runStudioAutoMode()" style="flex:1;justify-content:center;gap:8px;border-radius:99px;padding:12px 16px;">
+        <!-- Hero Row: Auto Mode / Open ChatGPT Pill + Manual Toggle Switch (7613.mp4) -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <button type="button" class="st-hero-btn" id="stAutoModeBtn" onclick="onHeroStudioBtnClick()" style="flex:1;justify-content:center;gap:8px;border-radius:99px;padding:12px 16px;">
             <span id="stHeroBtnContent" style="display:inline-flex;align-items:center;gap:8px;">
               <span>✨</span>
               <span>Auto Mode</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.85;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#38bdf8" style="opacity:0.9;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
             </span>
           </button>
-          <input type="checkbox" id="manualScriptToggle" style="display:none;">
+          <label class="st-manual-lbl" title="Manual Mode">
+            <span>Manual</span>
+            <input type="checkbox" id="manualScriptToggle" onchange="toggleStudioManualMode(this.checked)">
+            <span class="st-toggle-track"></span>
+          </label>
         </div>
 
         <div id="stModeHelperText" style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
-          <span data-my="ChatGPT / Gemini မှ Script စာသားကို အလိုအလျောက် ထုတ်ပေးပါမည်။" data-en="Auto-generates script lines using ChatGPT / Gemini.">ChatGPT / Gemini မှ Script စာသားကို အလိုအလျောက် ထုတ်ပေးပါမည်။</span>
+          App ထဲကနေ အလိုအလျောက် စာသားထုတ်ပေးပါမည်။ ကိုယ်တိုင် Copy/Paste လုပ်ချင်ရင် Manual ခလုတ်ကို ဖွင့်ပါ။
         </div>
 
-        <!-- Manual Mode Steps 1 & 2 (6936.jpg) -->
-        <div id="manualScriptArea" style="display:block;margin-bottom:12px;">
+        <!-- Manual Mode Steps 1 & 2 (Hidden when Manual is OFF) -->
+        <div id="manualScriptArea" style="display:none;margin-bottom:12px;">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
             <span style="width:24px;height:24px;border-radius:99px;background:rgba(249,115,22,0.16);color:#fb923c;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
             <button type="button" class="btn" id="stCopyPromptBtn" style="margin-top:0;flex:1;border-radius:99px;padding:11px 14px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;font-weight:800;" onclick="copyStudioManualPrompt()">📋 Copy prompt</button>
@@ -1720,9 +1764,11 @@ body { padding-top: 0 !important; }
       <button type="button" class="ed-topbar-ico" onclick="closeLineVoiceModal()" style="width:32px;height:32px;">✕</button>
     </div>
 
-    <div style="position:relative;background:var(--input-bg);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:12px;">
-      <textarea id="lvLineText" readonly oninput="onLvTextChange(this.value)" style="border:none;background:transparent;padding:0;min-height:92px;font-size:14px;line-height:1.55;resize:none;"></textarea>
-      <button type="button" id="lvEditBtn" onclick="toggleLvTextEdit()" title="Edit text" style="position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;">✏️</button>
+    <div style="background:var(--input-bg);border:1px solid var(--border);border-radius:16px;padding:12px 12px 8px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;">
+      <textarea id="lvLineText" readonly oninput="onLvTextChange(this.value)" style="border:none;background:transparent;padding:0;min-height:92px;font-size:14px;line-height:1.55;resize:none;width:100%;"></textarea>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" id="lvEditBtn" onclick="toggleLvTextEdit()" title="Edit text" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">✏️</button>
+      </div>
     </div>
 
     <div id="lvVoiceMeta" style="font-size:12px;color:#22c55e;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px;">
@@ -3476,15 +3522,20 @@ function syncStudioNarrDubUI() {
   const mPill = document.getElementById("studioModePill");
   const nBtn = document.getElementById("stModeNarrBtn");
   const dBtn = document.getElementById("stModeDubBtn");
+  const rv2Bar = document.getElementById("recapV2Bar");
   const sel = document.getElementById("recapMode");
   const cur = sel?.value || "recap";
+  const isDub = cur === "dub";
   if (wrap) wrap.style.display = isTr ? "none" : "inline-flex";
   if (mPill) {
     mPill.style.display = isTr ? "inline-flex" : "none";
     mPill.innerText = "🌐 Translate";
   }
-  if (nBtn) nBtn.classList.toggle("active", cur !== "dub");
-  if (dBtn) dBtn.classList.toggle("active", cur === "dub");
+  if (nBtn) nBtn.classList.toggle("active", !isDub);
+  if (dBtn) dBtn.classList.toggle("active", isDub);
+  if (rv2Bar) rv2Bar.style.display = (isTr || isDub) ? "none" : "flex";
+  const isMan = !!document.getElementById("manualScriptToggle")?.checked;
+  toggleStudioManualMode(isMan);
 }
 
 function setStudioNarrDub(mode) {
@@ -4798,7 +4849,7 @@ async function runFullRecapV2() {
   const btn = document.getElementById("recapV2Btn");
   const st = document.getElementById("recapV2Status");
   const targetMin = parseInt(document.getElementById("recapV2Minutes")?.value || "15", 10);
-  const lang = document.getElementById("recapV2Lang")?.value || "my";
+  const lang = document.getElementById("recapLang")?.value || "my";
   if (btn) { btn.disabled = true; btn.innerText = `⏳ ${targetMin} min Recap စစ်ဆေးနေသည်...`; }
   if (st) st.innerText = "Gemini 2.5 Flash ဖြင့် အစအဆုံး ဖတ်နေသည်";
   try {
@@ -4842,7 +4893,7 @@ async function runFullRecapV2() {
     if (st) st.innerText = "❌ Error";
     showAlertBox(e.message || String(e), "error");
   } finally {
-    if (btn) { btn.disabled = false; btn.innerText = "✨ Full Recap ထုတ်မည်"; }
+    if (btn) { btn.disabled = false; }
   }
 }
 
@@ -4855,14 +4906,26 @@ async function copyStudioManualPrompt() {
     let promptTxt = "";
     const modeVal = (document.getElementById("recapMode")?.value || "recap");
     const isDub = modeVal === "dub";
-    if (p.lines && p.lines.length > 0) {
+    const targetMin = parseInt(document.getElementById("recapV2Minutes")?.value || "15", 10);
+    const targetLang = document.getElementById("recapLang")?.value || "my";
+    if (!p.lines || p.lines.length === 0) {
+      showToast("⏳ Transcript အရင်ထုတ်ပေးနေပါတယ်...");
+      const tr = await extractTranscript();
+      if (!tr && (!p.lines || p.lines.length === 0)) {
+        showAlertBox("Transcript ထုတ်မရသေးပါ။", "warn");
+        return;
+      }
+      if (!p.lines || p.lines.length === 0) {
+        promptTxt = tr;
+      }
+    }
+    if (!promptTxt && p.lines && p.lines.length > 0) {
       const numbered = p.lines.map((l, i) => `${i + 1}. ${l}`).join("\n");
-      const modeHint = isDub
-        ? "Rewrite these lines as natural 1st/2nd-person spoken Burmese character DUBBING dialogue (keep pronouns consistent per speaker, NEVER mix ဟေ့ကောင်/မင်း with ရှင်)."
-        : "Rewrite these lines as engaging 3rd-person spoken Burmese movie RECAP narration.";
-      promptTxt = `${modeHint}\n\nRules:\n- Keep the EXACT same ${p.lines.length} numbered lines (1. to ${p.lines.length}.).\n- Write 100% natural spoken Burmese (စကားပြောဟန်), NO literary endings (သည်/၏/၌/၎င်း/မည်/၍).\n- Keep connected Burmese words/particles TOGETHER with NO spaces between syllables (e.g. အဲ့ဒီရဲစခန်းက လူတွေ).\n- Return ONLY the numbered lines.\n\nLines:\n${numbered}`;
-    } else {
-      promptTxt = await extractTranscript();
+      if (isDub) {
+        promptTxt = `You are a professional movie DUBBING translator. Translate/rewrite EVERY character line below into natural 1st/2nd-person spoken dialogue in language '${targetLang}'.\n\nRules:\n- Do NOT summarize or skip lines. Keep the EXACT same ${p.lines.length} numbered lines (1. to ${p.lines.length}.).\n- Every line must sound like the character speaking directly (consistent pronouns per speaker).\n- For Burmese: 100% natural spoken Burmese (စကားပြောဟန်), NO literary endings (သည်/၏/၌/၎င်း/မည်/၍), keep connected words/particles together.\n- Return ONLY the numbered lines.\n\nTranscript:\n${numbered}`;
+      } else {
+        promptTxt = `You are a movie RECAP storyteller. Summarize the ENTIRE movie transcript below into an engaging ${targetMin}-minute 3rd-person story recap narration in language '${targetLang}'.\n\nRules:\n- Summarize the full plot clearly from start to finish (do NOT translate every dialogue line-by-line).\n- Number each narration segment clearly (1., 2., 3., ...).\n- For Burmese: 100% natural spoken Burmese (စကားပြောဟန်), NO literary endings (သည်/၏/၌/၎င်း/မည်/၍), keep connected words/particles together.\n- Return ONLY the numbered narration paragraphs.\n\nTranscript:\n${numbered}`;
+      }
     }
     if (promptTxt) {
       await _copyTextReliable(promptTxt);
@@ -6552,10 +6615,17 @@ function toggleStudioManualMode(on) {
       hero.innerHTML = `<span>✨</span><span>Auto Mode</span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.85;"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4.04 14.03A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.85-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.39-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#38bdf8" style="opacity:0.9;"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>`;
     }
   }
+  const isDub = (document.getElementById("recapMode")?.value || "recap") === "dub";
   if (helper) {
-    helper.innerText = on
-      ? "Open ChatGPT / Gemini here, paste each prompt and send it yourself."
-      : "ChatGPT / Gemini answers every prompt by itself, inside the app. Turn on Manual to copy and paste yourself.";
+    if (on) {
+      helper.innerText = isDub
+        ? "Manual (Dub): Transcript ကို ဇာတ်ကောင်စကားပြော prompt ထုတ်ပြီး ChatGPT / Gemini မှာ ကိုယ်တိုင် Paste လုပ်ပါ။"
+        : "Manual (Recap): Transcript အရင်ထုတ်ပြီး တစ်ပုဒ်လုံး အကျဉ်းချုံး prompt ကို ChatGPT / Gemini မှာ ကိုယ်တိုင် Paste လုပ်ပါ။";
+    } else {
+      helper.innerText = isDub
+        ? "Auto (Dub): ဇာတ်ကောင်တွေရဲ့ စကားတွေကို အကုန် ပြန်ပြောပေးပါမည်။ ကိုယ်တိုင် Copy/Paste လုပ်ချင်ရင် Manual ဖွင့်ပါ။"
+        : "Auto (Recap): Transcript အရင်ထုတ်ပြီး ဇာတ်လမ်းတစ်ပုဒ်လုံးကို အကျဉ်းချုံး ရှင်းပြပေးပါမည်။ ကိုယ်တိုင် Copy/Paste လုပ်ချင်ရင် Manual ဖွင့်ပါ။";
+    }
   }
 }
 function onHeroStudioBtnClick() {
@@ -6583,13 +6653,26 @@ function cancelStudioAutoProgress() {
 }
 async function runStudioAutoMode() {
   _stAutoCanceled = false;
-  setStudioAutoProgress(true, "Who speaks · Getting ready to listen...", 28);
+  const p = getActiveProj();
+  const isDub = (document.getElementById("recapMode")?.value || "recap") === "dub";
+  const targetMin = parseInt(document.getElementById("recapV2Minutes")?.value || "15", 10);
   try {
     if (_studioMode === "translate") {
+      setStudioAutoProgress(true, "Translating subtitles...", 35);
       await runVideoTranslate();
       syncStudioLines();
-    } else {
+    } else if (isDub) {
+      setStudioAutoProgress(true, "Dub mode · ဇာတ်ကောင်စကားများကို ခွဲခြမ်းနေသည်...", 35);
       await analyzeProject();
+      syncStudioLines();
+    } else {
+      if (!p || !p.lines || p.lines.length === 0) {
+        setStudioAutoProgress(true, "Step 1/2 · Transcript အရင်ထုတ်နေသည်...", 25);
+        try { await extractTranscript(); } catch (_) {}
+        if (_stAutoCanceled) return;
+      }
+      setStudioAutoProgress(true, `Step 2/2 · ${targetMin} min Recap အကျဉ်းချုံးနေသည်...`, 68);
+      await runFullRecapV2();
       syncStudioLines();
     }
   } finally {
@@ -6620,6 +6703,8 @@ function openStudioSheet(tab, mode) {
     const vSrc = getProjectVideoSrc(p);
     th.innerHTML = `<video src="${escHtml(vSrc)}#t=0.5" muted playsinline preload="metadata"></video>`;
   }
+  const mt = document.getElementById("manualScriptToggle");
+  if (mt) { mt.checked = false; toggleStudioManualMode(false); }
   syncStudioLines();
   switchStudioTab(tab || "script");
   document.getElementById("studioSheetBg").classList.add("open");
