@@ -1631,9 +1631,10 @@ body { padding-top: 0 !important; }
           <button type="button" class="picker-trigger" style="flex:1;min-width:0;overflow:hidden;border-radius:99px;padding:0 12px;height:38px;" onclick="openVoiceLibrarySheet('recapVoice','recapVoiceBtn')">
             <span class="lbl" id="studioVoiceLbl" style="min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;">🌸 နီလာ (နူးညံ့သံ)</span><span style="flex-shrink:0;margin-left:4px;">▾</span>
           </button>
-          <button type="button" class="ed-topbar-ico" onclick="previewVoice()" title="Preview Voice" style="width:38px;height:38px;flex-shrink:0;">🔊</button>
+          <button type="button" class="ed-topbar-ico" id="stPreviewVoiceBtn" onclick="previewVoice()" title="Preview Voice" style="width:38px;height:38px;flex-shrink:0;">🔊</button>
           <button type="button" class="ed-export-btn" id="stGenVoicesBtn" onclick="generateStudioVoices()" style="height:38px;padding:0 12px;flex-shrink:0;white-space:nowrap;" data-my="🎙️ ထုတ်" data-en="🎙️ Generate">🎙️ ထုတ်</button>
         </div>
+        <audio id="stVoicePreviewAudio" controls style="display:none;width:100%;height:34px;margin-bottom:8px;border-radius:10px;"></audio>
         <div style="display:none;">
           <input type="range" id="stSpeedRange" min="0.85" max="1.35" step="0.05" value="1.00">
           <span id="stPitchVal">1.00x</span><span id="stSpeedVal">1.00x</span>
@@ -3154,7 +3155,9 @@ let mediaRec = null, recChunks = [];
 
 async function previewVoice() {
   const btn = document.getElementById("vpBtn");
+  const stBtn = document.getElementById("stPreviewVoiceBtn");
   const aud = document.getElementById("voicePreviewPlayer");
+  const stAud = document.getElementById("stVoicePreviewAudio");
   const p = getActiveProj();
   const useCustom = !!document.getElementById("useCustomAudio")?.checked;
   const useClone = !!document.getElementById("useVoiceClone")?.checked;
@@ -3165,8 +3168,9 @@ async function previewVoice() {
   const _selVoice = document.getElementById("recapVoice")?.value || "nilar_normal";
   const _isForeignV = /^(en_|th_|zh_|ja_|ko_)/.test(_selVoice);
   const sampleText = (!useClone && _isForeignV) ? getPreviewSampleTextForVoice(_selVoice) : ((p && p.lines && p.lines[0]) ? p.lines[0].slice(0, 140) : getPreviewSampleTextForVoice(_selVoice));
-  btn.disabled = true;
-  btn.innerText = useClone ? "⏳ Voice Clone စမ်းနေပါတယ်..." : "⏳ အသံနမူနာ ထုတ်နေပါတယ်...";
+  if (btn) { btn.disabled = true; btn.innerText = useClone ? "⏳ Voice Clone စမ်းနေပါတယ်..." : "⏳ အသံနမူနာ ထုတ်နေပါတယ်..."; }
+  if (stBtn) { stBtn.disabled = true; stBtn.innerText = "⏳"; }
+  showToast(useClone ? "⏳ Voice Clone စမ်းနေပါတယ်..." : "⏳ အသံနမူနာ ထုတ်နေပါတယ်...");
   try {
     let projId = p ? p.id : "";
     if (useClone) {
@@ -3202,8 +3206,8 @@ async function previewVoice() {
   } catch (e) {
     showAlertBox(e.message, "error");
   } finally {
-    btn.disabled = false;
-    btn.innerText = "🔊 အသံစမ်းမည်";
+    if (btn) { btn.disabled = false; btn.innerText = "🔊 အသံစမ်းမည်"; }
+    if (stBtn) { stBtn.disabled = false; stBtn.innerText = "🔊"; }
   }
 }
 
@@ -4954,7 +4958,7 @@ async function copyStudioManualPrompt() {
       if (isDub) {
         promptTxt = `You are a professional movie DUBBING translator. Translate/rewrite EVERY character line below into natural 1st/2nd-person spoken dialogue in language '${targetLang}'.\n\nRules:\n- Do NOT summarize or skip lines. Keep the EXACT same ${p.lines.length} numbered lines (1. to ${p.lines.length}.).\n- Every line must sound like the character speaking directly (consistent pronouns per speaker).\n- For Burmese: 100% natural spoken Burmese (စကားပြောဟန်), NO literary endings (သည်/၏/၌/၎င်း/မည်/၍), keep connected words/particles together.\n- Return ONLY the numbered lines.\n\nTranscript:\n${numbered}`;
       } else {
-        promptTxt = `You are a movie RECAP storyteller. Summarize the ENTIRE movie transcript below into an engaging ${targetMin}-minute 3rd-person story recap narration in language '${targetLang}'.\n\nRules:\n- Summarize the full plot clearly from start to finish (do NOT translate every dialogue line-by-line).\n- Number each narration segment clearly (1., 2., 3., ...).\n- For Burmese: 100% natural spoken Burmese (စကားပြောဟန်), NO literary endings (သည်/၏/၌/၎င်း/မည်/၍), keep connected words/particles together.\n- Return ONLY the numbered narration paragraphs.\n\nTranscript:\n${numbered}`;
+        promptTxt = `You are a viral YouTube/TikTok MOVIE RECAP storyteller. Turn the ENTIRE movie transcript below into ONE gripping, tightly connected ~${targetMin}-minute 3rd-person story recap narration in language '${targetLang}'.\n\nStorytelling Rules:\n- Start paragraph 1 with a strong HOOK (mystery, twist, or high-stakes moment — never a boring intro).\n- Connect EVERY paragraph smoothly to the previous one using cause-and-effect transitions (e.g. ဒါပေမဲ့ / အဲ့ဒီအချိန်မှာပဲ / မထင်မှတ်ထားတဲ့ / ဒီလိုနဲ့ / တကယ်တမ်းတော့ / ဒါကြောင့်ပဲ).\n- Keep character names, relationships, and motivations consistent from start to finish.\n- Focus on conflict, suspense, twists, humor, and emotional payoff — skip dry, boring scene-by-scene listing.\n- Number each smooth narration paragraph clearly (1., 2., 3., ...).\n- For Burmese: 100% natural spoken Burmese (စကားပြောဟန်), NO literary endings (သည်/၏/၌/၎င်း/မည်/၍), keep connected words/particles together.\n- Return ONLY the numbered narration paragraphs.\n\nTranscript:\n${numbered}`;
       }
     }
     if (promptTxt) {
