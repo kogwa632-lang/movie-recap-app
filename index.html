@@ -1498,6 +1498,27 @@ body { padding-top: 0 !important; }
           <span>🗣️</span><span id="stVoicesHeardTxt">1 voices heard · the prompt says who speaks to whom</span>
         </div>
 
+        <!-- RECAP V2: FULL MOVIE -> ~15 MIN STORY RECAP -->
+        <div id="recapV2Bar" style="margin-bottom:10px;padding:10px;border-radius:14px;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.28);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:800;color:#fb923c;">🎬 Full Movie Recap (v2)</span>
+            <span id="recapV2Status" style="font-size:10.5px;color:var(--muted);">အစအဆုံး ဇာတ်လမ်း</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+            <select id="recapV2Minutes" style="margin:0;padding:7px 9px;font-size:11.5px;border-radius:10px;background:var(--input-bg);color:var(--text);border:1px solid var(--border);">
+              <option value="3">⏱ 3 မိနစ်စာ</option>
+              <option value="5">⏱ 5 မိနစ်စာ</option>
+              <option value="10">⏱ 10 မိနစ်စာ</option>
+              <option value="15" selected>⏱ 15 မိနစ်စာ</option>
+            </select>
+            <select id="recapV2Lang" style="margin:0;padding:7px 9px;font-size:11.5px;border-radius:10px;background:var(--input-bg);color:var(--text);border:1px solid var(--border);">
+              <option value="my" selected>🇲🇲 မြန်မာ</option>
+              <option value="en">🇺🇸 English</option>
+            </select>
+          </div>
+          <button type="button" id="recapV2Btn" class="btn" onclick="runFullRecapV2()" style="margin:0;padding:9px 12px;font-size:12.5px;border-radius:99px;background:linear-gradient(135deg,#f97316,#ea580c);">✨ Full Recap ထုတ်မည်</button>
+        </div>
+
         <!-- Auto Mode Processing Progress & Info (6935.jpg) -->
         <div id="stAutoProgressWrap" style="display:none;margin-bottom:10px;">
           <div style="height:3px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden;margin-bottom:6px;">
@@ -4705,6 +4726,59 @@ function _copyTextReliable(txt) {
       fallback();
     }
   });
+}
+
+function fmtRecapTs(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}` : `${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;
+}
+
+async function runFullRecapV2() {
+  const p = getActiveProj();
+  if (!p) { showAlertBox("အပေါ်မှာ ဗီဒီယို အရင်ထည့်ပေးပါ။", "warn"); return; }
+  const btn = document.getElementById("recapV2Btn");
+  const st = document.getElementById("recapV2Status");
+  const targetMin = parseInt(document.getElementById("recapV2Minutes")?.value || "15", 10);
+  const lang = document.getElementById("recapV2Lang")?.value || "my";
+  if (btn) { btn.disabled = true; btn.innerText = `⏳ ${targetMin} min Recap စစ်ဆေးနေသည်...`; }
+  if (st) st.innerText = "Gemini 2.5 Flash ဖြင့် အစအဆုံး ဖတ်နေသည်";
+  try {
+    const res = await fetch(getApiBase() + "/project_recap_v2/" + encodeURIComponent(p.id), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        target_minutes: targetMin,
+        language: lang,
+        gemini_key: localStorage.getItem("peno_gemini_key") || ""
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || ("Recap Error (" + res.status + ")"));
+    p.recap_scenes = data.scenes || [];
+    p.lines = data.lines || [];
+    // Auto-match narration voice language
+    const vSel = document.getElementById("recapVoice");
+    if (vSel) {
+      if (lang === "en" && !String(vSel.value).startsWith("en_")) vSel.value = "en_male";
+      else if (lang === "my" && String(vSel.value).startsWith("en_")) vSel.value = "thiha_normal";
+    }
+    renderProjects();
+    renderLinesEditor();
+    if (typeof syncStudioLines === "function") syncStudioLines();
+    if (typeof renderProEditorMeta === "function") renderProEditorMeta();
+    saveAppState();
+    const okMsg = `✅ ${targetMin} min Recap (${p.lines.length} scenes • ${lang === "en" ? "EN" : "MY"}) အသင့်ဖြစ်ပါပြီ!`;
+    if (st) st.innerText = `${p.lines.length} scenes · ${lang.toUpperCase()}`;
+    showToast(okMsg);
+  } catch (e) {
+    if (st) st.innerText = "❌ Error";
+    showAlertBox(e.message || String(e), "error");
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerText = "✨ Full Recap ထုတ်မည်"; }
+  }
 }
 
 async function copyStudioManualPrompt() {
