@@ -4344,13 +4344,21 @@ window.__onPenoNativeExportProgress = function(pct, msg) {
   const st = document.getElementById("status");
   if (st) st.innerText = msg || `${pct}%`;
 };
-window.__onPenoNativeExportDone = function(outName) {
-  const msg = `✅ Gallery (Movies/PENO/${outName}) ထဲ သိမ်းပြီးပါပြီ!`;
+window.__onPenoNativeExportDone = function(res) {
+  let msg = "✅ Export ပြီးပါပြီ!";
+  if (res && typeof res === "object" && res.vault_saved) {
+    msg = `✅ App ထဲက မှတ်တမ်းမှာ သိမ်းပြီးပါပြီ! (${res.file_name || "Recap MP4"})`;
+  } else if (typeof res === "string") {
+    msg = `✅ Gallery (Movies/PENO/${res}) ထဲ သိမ်းပြီးပါပြီ!`;
+  }
   const _exSt = document.getElementById("exportInlineStatus");
   if (_exSt) _exSt.innerText = msg;
   const st = document.getElementById("status");
   if (st) st.innerText = msg;
   showToast(msg);
+  if (typeof closeEditorModal === "function") try { closeEditorModal(); } catch (_) {}
+  if (typeof switchNav === "function") switchNav("history");
+  if (typeof renderHistoryPanel === "function") renderHistoryPanel();
   showAlertBox(msg, "ok");
 };
 window.__onPenoNativeExportError = function(msg) {
@@ -4393,8 +4401,14 @@ function triggerOnDeviceExportIfReady() {
         const err = await r.text().catch(() => "");
         throw new Error("Audio Build Error (" + r.status + ") " + err.slice(0, 120));
       }
-      window.PenoNative.exportLocalVideo(p.id, getApiBase(), p.title || "recap");
-      showToast("⚡ ဖုန်းထဲမှာ ဗီဒီယိုနဲ့ မြန်မာအသံ ပေါင်းထုတ်နေပါပြီ...");
+      const scenesJson = JSON.stringify(Array.isArray(p.recap_scenes) ? p.recap_scenes : []);
+      if (typeof window.PenoNative.exportLocalVideoWithScenes === "function") {
+        window.PenoNative.exportLocalVideoWithScenes(p.id, getApiBase(), p.title || "recap", scenesJson);
+        showToast("✂ ဖုန်းထဲမှာ Scene ဖြတ်ဆက် + မြန်မာအသံ ပေါင်းထုတ်နေပါပြီ...");
+      } else {
+        window.PenoNative.exportLocalVideo(p.id, getApiBase(), p.title || "recap");
+        showToast("⚡ ဖုန်းထဲမှာ ဗီဒီယိုနဲ့ မြန်မာအသံ ပေါင်းထုတ်နေပါပြီ...");
+      }
     }).catch(e => {
       if (_exSt) _exSt.innerText = "❌ " + e.message;
       showAlertBox(e.message, "error");
@@ -5279,11 +5293,42 @@ async function renderHistoryPanel() {
   const box = document.getElementById("historyList");
   const cnt = document.getElementById("historyCountBadge");
   if (!box) return;
+  let vaultCards = [];
+  if (_historyCat === "recap" && window.PenoNative && typeof window.PenoNative.listVaultExports === "function") {
+    try {
+      const vList = JSON.parse(window.PenoNative.listVaultExports() || "[]");
+      vaultCards = vList.map(item => {
+        const vid = escHtml(item.id || "");
+        const vUrl = escHtml(item.stream_url || "");
+        const vTitle = escHtml(item.title || item.file_name || "Recap Video");
+        const vSize = escHtml(item.size_mb || "0") + " MB";
+        const vDur = typeof fmtTime === "function" ? fmtTime(Number(item.duration || 0)) : "";
+        return `
+      <div style="background:var(--input-bg);border:1px solid rgba(249,115,22,0.45);border-radius:14px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.22);margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#f97316,#ea580c);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎬</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${vTitle}</div>
+              <span style="background:rgba(249,115,22,0.18);color:#fb923c;border:1px solid rgba(249,115,22,0.45);padding:2px 7px;border-radius:99px;font-size:9.5px;font-weight:800;">App ထဲသိမ်းပြီး</span>
+            </div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:3px;">⏱ ${vDur} • 💾 ${vSize}</div>
+          </div>
+          <button type="button" class="del-btn" onclick="deleteVaultMovie('${vid}')" title="ဖျက်မည်">🗑️</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;">
+          <button type="button" class="btn btn-sec" style="margin-top:0;padding:7px;font-size:11px;border-radius:9px;" onclick="playVaultVideo('${vUrl}','${vTitle}')">▶️ App ထဲကြည့်</button>
+          <button type="button" class="btn" style="margin-top:0;padding:7px;font-size:11px;border-radius:9px;background:#16a34a;" onclick="saveVaultMovieToGallery('${vid}')">💾 Gallery သိမ်း</button>
+        </div>
+      </div>`;
+      });
+    } catch (_) {}
+  }
   let allList = [];
   try { allList = JSON.parse(localStorage.getItem("peno_saved_videos") || "[]"); } catch (_) {}
   const filtered = allList.map((v, origIdx) => ({ v, origIdx })).filter(item => inferHistoryCat(item.v) === _historyCat);
-  if (cnt) cnt.innerText = filtered.length;
-  if (!filtered.length) {
+  if (cnt) cnt.innerText = vaultCards.length + filtered.length;
+  if (!vaultCards.length && !filtered.length) {
     const lbl = _historyCat === "translate" ? "Movie Translate" : (_historyCat === "ai" ? "AI Video" : "Movie Recap");
     box.innerHTML = `<div style="text-align:center;padding:28px 12px;color:var(--muted);font-size:12px;">
       <div style="font-size:32px;margin-bottom:6px;">🎬</div>
@@ -5319,7 +5364,34 @@ async function renderHistoryPanel() {
         </div>
       </div>`;
   }));
-  box.innerHTML = cards.join("");
+  box.innerHTML = vaultCards.join("") + cards.join("");
+}
+function playVaultVideo(streamUrl, title) {
+  if (!streamUrl) { showAlertBox("ဗီဒီယို stream မတွေ့ပါ။", "error"); return; }
+  const player = document.getElementById("videoPlayer");
+  const box = document.getElementById("resultBox");
+  const pTitle = document.getElementById("playerTitle");
+  if (pTitle) pTitle.innerText = "🎬 " + (title || "Recap Video");
+  if (player) { player.src = streamUrl; player.load(); player.play().catch(() => {}); }
+  if (box) { box.style.display = "block"; box.scrollIntoView({ behavior: "smooth", block: "center" }); }
+}
+function saveVaultMovieToGallery(exportId) {
+  if (!window.PenoNative || typeof window.PenoNative.saveVaultToGallery !== "function") return;
+  try {
+    const r = JSON.parse(window.PenoNative.saveVaultToGallery(exportId) || "{}");
+    if (r.ok) { showToast("✅ Gallery ထဲ Save ပြီး: " + r.path); showAlertBox("✅ " + r.path + " ထဲ Save ပြီးပါပြီ!", "ok"); }
+    else showAlertBox(r.error || "Save မရပါ။", "error");
+  } catch (e) { showAlertBox(String(e), "error"); }
+}
+function deleteVaultMovie(exportId) {
+  if (!confirm("ဒီဗီဒီယိုကို App ထဲမှ ဖျက်မှာသေချာလား?")) return;
+  try {
+    if (window.PenoNative && typeof window.PenoNative.deleteVaultExport === "function") {
+      window.PenoNative.deleteVaultExport(exportId);
+    }
+  } catch (_) {}
+  renderHistoryPanel();
+  showToast("🗑️ ဖျက်ပြီးပါပြီ");
 }
 
 async function playHistoryVideo(url, fname) {
