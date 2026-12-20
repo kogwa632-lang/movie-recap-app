@@ -2374,7 +2374,17 @@ const PERSIST_CHECKS = ["useCustomAudio", "alwaysMyVoice", "useVoiceClone", "opt
 function saveAppState() {
   try {
     const cleanProjs = projects.map(p => ({
-      id: p.id, title: p.title, duration: p.duration, lines: p.lines || []
+      id: p.id,
+      title: p.title,
+      duration: p.duration,
+      lines: p.lines || [],
+      recap_scenes: p.recap_scenes || [],
+      localUrl: p.localUrl || "",
+      fileName: p.fileName || p.title || "",
+      youtube_url: p.youtube_url || "",
+      gemini_file_uri: p.gemini_file_uri || "",
+      gemini_mime: p.gemini_mime || "",
+      gemini_uploaded_at: p.gemini_uploaded_at || 0
     }));
     localStorage.setItem("peno_projects_v1", JSON.stringify(cleanProjs));
     localStorage.setItem("peno_active_proj_id", activeProjId || "");
@@ -4752,13 +4762,22 @@ async function runFullRecapV2() {
       body: JSON.stringify({
         target_minutes: targetMin,
         language: lang,
-        gemini_key: localStorage.getItem("peno_gemini_key") || ""
+        gemini_key: localStorage.getItem("peno_gemini_key") || "",
+        gemini_file_uri: p.gemini_file_uri || "",
+        gemini_mime: p.gemini_mime || "",
+        youtube_url: p.youtube_url || "",
+        duration: Number(p.duration || 0)
       })
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.detail || ("Recap Error (" + res.status + ")"));
     p.recap_scenes = data.scenes || [];
     p.lines = data.lines || [];
+    if (data.gemini_file_uri) {
+      p.gemini_file_uri = data.gemini_file_uri;
+      p.gemini_mime = data.gemini_mime || "audio/mp4";
+      p.gemini_uploaded_at = data.gemini_uploaded_at || Date.now();
+    }
     // Auto-match narration voice language
     const vSel = document.getElementById("recapVoice");
     if (vSel) {
@@ -6508,9 +6527,44 @@ function switchStudioTab(tab) {
   });
   syncStudioLines();
 }
+function _unwrapRecapLineText(rawTxt) {
+  const s = String(rawTxt || "").trim();
+  if (s.startsWith("{") && s.includes('"text"')) {
+    try {
+      const obj = JSON.parse(s.replace(/,+$/, ""));
+      if (obj && obj.text) return { text: String(obj.text).trim(), start: Number(obj.start), end: Number(obj.end) };
+    } catch (_) {
+      const mT = s.match(/"text"\s*:\s*"((?:\\.|[^"\\])*)"/);
+      const mS = s.match(/"start"\s*:\s*([0-9.]+)/);
+      const mE = s.match(/"end"\s*:\s*([0-9.]+)/);
+      if (mT) return { text: mT[1].replace(/\\"/g, '"').trim(), start: mS ? Number(mS[1]) : NaN, end: mE ? Number(mE[1]) : NaN };
+    }
+  }
+  return null;
+}
+
 function syncStudioLines() {
   const p = getActiveProj();
+  if (p && Array.isArray(p.lines) && p.lines.length) {
+    let fixedAny = false;
+    p.lines = p.lines.map((ln, idx) => {
+      const u = _unwrapRecapLineText(ln);
+      if (u && u.text) {
+        fixedAny = true;
+        if (!Array.isArray(p.recap_scenes)) p.recap_scenes = [];
+        if (!p.recap_scenes[idx]) p.recap_scenes[idx] = { start: isNaN(u.start) ? 0 : u.start, end: isNaN(u.end) ? 0 : u.end, text: u.text };
+        else p.recap_scenes[idx].text = u.text;
+        return u.text;
+      }
+      return ln;
+    });
+    if (fixedAny && typeof saveAppState === "function") saveAppState();
+  }
   const n = p ? p.lines.length : 0;
+  const metaEl = document.getElementById("studioHdrSub");
+  if (metaEl && p) metaEl.innerText = `${fmtTime(p.duration)} • ${n} lines`;
+  const chipEl = document.getElementById("edChipLines");
+  if (chipEl) chipEl.innerText = `${n} lines`;
   const vBtn = document.getElementById("recapVoiceBtn");
   const vLbl = document.getElementById("studioVoiceLbl");
   if (vBtn && vLbl) vLbl.innerText = vBtn.querySelector(".lbl")?.innerText || "Voice";
