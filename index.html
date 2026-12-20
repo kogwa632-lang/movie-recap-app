@@ -364,11 +364,11 @@
     align-items: center; justify-content: center;
   }
   .line-card textarea {
-    background: transparent; border: none; padding: 0; font-size: 11px; line-height: 1.4;
-    height: 52px; min-height: 52px; max-height: 110px; resize: none; color: var(--text);
+    background: transparent; border: none; padding: 0; font-size: 11px; line-height: 1.5;
+    height: 82px; min-height: 82px; max-height: 150px; resize: none; color: var(--text);
     transition: height 0.16s ease;
   }
-  .line-card textarea:focus { height: 92px; }
+  .line-card textarea:focus { height: 120px; }
   .choice-card {
     display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px;
     background: var(--input-bg); border: 1px solid var(--border); cursor: pointer; margin-top: 10px;
@@ -3538,14 +3538,44 @@ function syncStudioNarrDubUI() {
   toggleStudioManualMode(isMan);
 }
 
+function _ensureSplitLines(p) {
+  if (!p) return;
+  if (!Array.isArray(p.narr_lines)) p.narr_lines = Array.isArray(p.lines) ? [...p.lines] : [];
+  if (!Array.isArray(p.narr_scenes)) p.narr_scenes = Array.isArray(p.recap_scenes) ? [...p.recap_scenes] : [];
+  if (!Array.isArray(p.dub_lines)) p.dub_lines = [];
+  if (!Array.isArray(p.dub_scenes)) p.dub_scenes = [];
+}
+
 function setStudioNarrDub(mode) {
   const sel = document.getElementById("recapMode");
-  if (sel) sel.value = (mode === "dub") ? "dub" : "recap";
-  _studioMode = (mode === "dub") ? "dub" : "recap";
+  const prevMode = (sel?.value === "dub") ? "dub" : "recap";
+  const nextMode = (mode === "dub") ? "dub" : "recap";
+  const p = getActiveProj();
+  if (p) {
+    _ensureSplitLines(p);
+    // Save current visible lines into the tab we are leaving
+    if (prevMode === "dub") {
+      p.dub_lines = Array.isArray(p.lines) ? [...p.lines] : [];
+      p.dub_scenes = Array.isArray(p.recap_scenes) ? [...p.recap_scenes] : [];
+    } else {
+      p.narr_lines = Array.isArray(p.lines) ? [...p.lines] : [];
+      p.narr_scenes = Array.isArray(p.recap_scenes) ? [...p.recap_scenes] : [];
+    }
+    // Load the target tab's own separate lines
+    if (nextMode === "dub") {
+      p.lines = [...p.dub_lines];
+      p.recap_scenes = [...p.dub_scenes];
+    } else {
+      p.lines = [...p.narr_lines];
+      p.recap_scenes = [...p.narr_scenes];
+    }
+  }
+  if (sel) sel.value = nextMode;
+  _studioMode = nextMode;
   syncStudioNarrDubUI();
   const hint = document.getElementById("studioScriptStatusTxt");
   if (hint) {
-    hint.innerText = (mode === "dub")
+    hint.innerText = (nextMode === "dub")
       ? "🎙️ Dub — ဇာတ်ကောင်တွေ ကိုယ်တိုင်ပြောသလို ပြန်ပေးပါမည်"
       : "📖 Narr — ဇာတ်ကြောင်းကို ပြန်ပြောပြသလို ထုတ်ပေးပါမည်";
   }
@@ -6765,10 +6795,31 @@ function syncStudioLines() {
   const pb = document.getElementById("studioPartsBadge");
   const langCode = (document.getElementById(_studioMode === "translate" ? "trTargetLang" : "recapLang")?.value || "my").toUpperCase();
   if (pb) pb.innerText = `cc ${langCode} · ${n} parts ▾`;
+  const _curSlot = (document.getElementById("recapMode")?.value === "dub") ? "dub" : "recap";
+  if (p) {
+    _ensureSplitLines(p);
+    if (_curSlot === "dub") {
+      p.dub_lines = Array.isArray(p.lines) ? [...p.lines] : [];
+      p.dub_scenes = Array.isArray(p.recap_scenes) ? [...p.recap_scenes] : [];
+    } else {
+      p.narr_lines = Array.isArray(p.lines) ? [...p.lines] : [];
+      p.narr_scenes = Array.isArray(p.recap_scenes) ? [...p.recap_scenes] : [];
+    }
+  }
   const stTxt = document.getElementById("studioScriptStatusTxt");
-  if (stTxt && p) stTxt.innerText = n ? `All ${n} subtitle lines are in the prompt · 0:00–${fmtTime(p.duration)}` : "Ready to generate AI script";
+  if (stTxt && p) {
+    if (n) {
+      stTxt.innerText = (_curSlot === "dub")
+        ? `Dub · ${n} character lines · 0:00–${fmtTime(p.duration)}`
+        : `Recap · ${n} narration scenes · 0:00–${fmtTime(p.duration)}`;
+    } else {
+      stTxt.innerText = (_curSlot === "dub")
+        ? "Dub အတွက် စာသား မရှိသေးပါ — Auto Mode နှိပ်ပါ"
+        : "Recap အတွက် စာသား မရှိသေးပါ — Auto Mode နှိပ်ပါ";
+    }
+  }
   const vh = document.getElementById("stVoicesHeardLine");
-  if (vh) vh.style.display = (n || document.getElementById("manualScriptToggle")?.checked) ? "flex" : "none";
+  if (vh) vh.style.display = (n > 0) ? "flex" : "none";
   const eLbl = document.getElementById("studioEditorReadyLbl");
   if (eLbl) eLbl.innerText = n ? `✓ All ${n} voices are ready` : "⚠️ Script အရင်ထုတ်ပါ";
   const emptyMsg = `<div style="text-align:center;color:var(--muted);padding:18px;font-size:11.5px;">Script စာသား မရှိသေးပါ — ✨ Script Tab မှာ AI စာသားထုတ်ပါ</div>`;
